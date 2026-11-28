@@ -136,7 +136,7 @@ Wenn CI nach einem Release rot ist, gilt das Repository noch nicht als sauber ve
 ## Changelog
 
 ### 1.5.0 (2026-11-28)
-- LLM-Installationshilfe-Standard (T-20260927-369457094) wieder aufgenommen: Schritt 5 (`SKILL.md`, `llm.txt`, maschinenlesbare Installationshilfe in `llms.txt`/`SKILL.md`), Schritt 6 (README-Abschnitt `Mit deinem LLM installieren / Install with your LLM`) und beide Checklistenpunkte. Der Stand vom 2026-10-31 war durch eine OneDrive-Konfliktkopie verloren gegangen; Reißverschluss-Merge mit dem Namens-Gate aus 1.4.0 (DE und EN, übrige Sprachfassungen folgen separat).
+- LLM-Installationshilfe-Standard wieder aufgenommen: Schritt 5 (`SKILL.md`, `llm.txt`, maschinenlesbare Installationshilfe in `llms.txt`/`SKILL.md`), Schritt 6 (README-Abschnitt `Mit deinem LLM installieren / Install with your LLM`) und beide Checklistenpunkte. Der Stand vom 2026-10-31 war in einer nicht übernommenen lokalen Fassung verblieben und wurde zurückgeführt; Reißverschluss-Merge mit dem Namens-Gate aus 1.4.0 (DE und EN, übrige Sprachfassungen folgen separat).
 
 ### 1.4.0 (2026-11-22)
 - Step 3 und Abschluss-Checkliste um das mechanische Namens-Gate für Neuanlagen ergänzt (`kein "ellmos"`, case-insensitiv mit Abbruch-Hinweis und Bestandsschutz für bestehende Repos/Org).

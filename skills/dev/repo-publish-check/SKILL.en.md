@@ -80,7 +80,7 @@ as license attribution, a privacy notice, or a more accurate description.
      * Place under `assets/banner.png` (or `banner.svg`); verify file existence and
        size on disk directly (never rely solely on model success output).
      * Embed centered at the top of `README.md`.
-   - **LLM installation aid & copy prompt (public gate standard, T-20260927-369457094):**
+   - **LLM installation aid & copy prompt (public gate standard):**
      * Check that `llms.txt` (and/or `SKILL.md`/`AGENTS.md`) contains a machine-readable installation aid (prerequisites, install command, verification command, minimal example).
      * Check that `README.md` has a section `Mit deinem LLM installieren / Install with your LLM` with a copyable, safe installation prompt in a fenced code block (` ```text `) (no unvetted `curl|sh` pipes, isolated environment, reference to `llms.txt` and `SKILL.md`).
 8. **Conclude and visual inspection:**

@@ -114,7 +114,7 @@ Lizenzangabe, ein Datenschutzhinweis oder eine präzisere Beschreibung.
        -Größe direkt auf der Festplatte verifizieren (nicht allein auf die
        Erfolgsmeldung des Modells verlassen).
      * Banner im `README.md` oben (zentriert) einbinden.
-   - **LLM-Installationshilfe & Kopier-Prompt (Public-Gate-Standard, T-20260927-369457094):**
+   - **LLM-Installationshilfe & Kopier-Prompt (Public-Gate-Standard):**
      * Prüfe, ob `llms.txt` (und/oder `SKILL.md`/`AGENTS.md`) eine maschinenlesbare Installationshilfe enthält (Voraussetzungen, Installationsbefehl, Verifikationsbefehl, Minimalbeispiel).
      * Prüfe, ob `README.md` einen Abschnitt `Mit deinem LLM installieren / Install with your LLM` mit kopierbarem, sicherem Installationsprompt im gefencten Codeblock (` ```text `) enthält (keine ungeprüften `curl|sh`-Pipes, isolierte Umgebung, Verweis auf `llms.txt` und `SKILL.md`).
 

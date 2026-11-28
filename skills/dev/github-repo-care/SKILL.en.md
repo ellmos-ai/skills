@@ -137,7 +137,7 @@ If CI is red after a release, the repository is not cleanly published yet. For a
 ## Changelog
 
 ### 1.5.0 (2026-11-28)
-- Reinstated the LLM installation aid standard (T-20260927-369457094): step 5 (`SKILL.md`, `llm.txt`, machine-readable installation aid in `llms.txt`/`SKILL.md`), step 6 (README section `Mit deinem LLM installieren / Install with your LLM`) and both checklist items. The 2026-10-31 state had been lost through a OneDrive conflict copy; zipper-merged with the naming gate from 1.4.0 (DE and EN, other language versions follow separately).
+- Reinstated the LLM installation aid standard: step 5 (`SKILL.md`, `llm.txt`, machine-readable installation aid in `llms.txt`/`SKILL.md`), step 6 (README section `Mit deinem LLM installieren / Install with your LLM`) and both checklist items. The 2026-10-31 state had remained in a local version that was never taken over and is brought back here; zipper-merged with the naming gate from 1.4.0 (DE and EN, other language versions follow separately).
 
 ### 1.4.0 (2026-11-22)
 - Added the mechanical naming gate for new creations to Step 3 and the final checklist (case-insensitive check rejecting `ellmos` in new repo/package names with hint, while keeping existing repos/org grandfathered).
