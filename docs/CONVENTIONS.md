@@ -211,8 +211,8 @@ BACH (Quelle)  ──export──>  .SKILLS (Bibliothek)  ──publish──>  
 
 > Modell aus T-20260830-577766355 (Nachfolger von T-20260730-02, Nutzerentscheid B:
 > kein History-Rewrite/Force-Push). Private Varianten oeffentlicher Skills leben NIE
-> in diesem Repository, sondern im lokalen No-Push-Maintainer-Stand
-> (`skills-maintainer-private`, Remote `no_push://private-content`).
+> in diesem Repository, sondern in einem separaten, nicht oeffentlichen
+> Maintainer-Repository.
 
 **Drei Variant-Arten** (kontrollierte Werte fuer `variant_kind`):
 
