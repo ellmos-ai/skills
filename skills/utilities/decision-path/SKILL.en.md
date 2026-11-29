@@ -135,7 +135,7 @@ Dependencies are **derived strictly from source text**, never invented. Edges ca
 
 1. **Monospace & Terminal-Optimized:** Maximum line width **100 columns**. No wide tables that wrap and break terminal layout.
 2. **Character Set & Purity:** Pure ASCII. Inside the graph code fence, no emojis (🟢🟡🔴) may appear; confidence is represented exclusively via ASCII markers (`!`, `~`, `?`).
-3. **Node IDs:** Only existing identifiers (`PD-A`, `MD-A`, `BH-A`, `VM-A`, `QR-A`, `CL-A`, `MO-A`, `D-001`, `732597768`). Never invent synthetic IDs! If an item lacks an abbreviation, its item number is used. Follow-up internal steps are represented as unnumbered edge annotations `(...)`.
+3. **Node IDs:** Only existing identifiers (e.g. `DO-A`, `SZ-A`, `JB-A`, `D-001`). Never invent synthetic IDs! If an item lacks an abbreviation, its item number is used. Follow-up internal steps are represented as unnumbered edge annotations `(...)`.
 4. **Layered Structure:**
    - `LEVEL 0 - independent`: Root nodes, unblocked items, external triggers.
    - `LEVEL 1 - depends on exactly one`: Direct follow-ups.
@@ -146,52 +146,52 @@ Dependencies are **derived strictly from source text**, never invented. Edges ca
 
 ---
 
-## Example (Pilot Dataset: Ticket-Master 2026-09-13)
+## Example (Fictitious Case: Club Website Relaunch)
 
-Real excerpt from the Ticket-Master decision briefing (`732597768`, `MO-A`, `CL-A`, `QR-A`, `387521104`, `CL-B`):
+Fictitious excerpt (same scenario as the example in [decision-draw](../decision-draw/SKILL.en.md)) with the nodes `D-001`, `AB-A`, `JB-A`, `DO-A`, `D-002`, `SZ-A`:
 
 ```
 ====================================================================================================
-DECISION-PATH: DEPENDENCY GRAPH (Pilot Ticket-Master 2026-09-13)
+DECISION-PATH: DEPENDENCY GRAPH (Example: club website relaunch)
 ====================================================================================================
 
 LEVEL 0 - independent (Root decisions & external blockers)
-  [732597768] Resolve GitHub billing issue                  [S+ E:resolve U+! Z+ W-]
+  [D-001] Resolve hosting contract                          [S+ E:resolve U+! Z+ W-]
       |  unlocks
-      +--> [MO-A] Release Wave 2                            [S+ E:A       U+~ Z+ W-]
+      +--> [AB-A] Release department pages                  [S+ E:A       U+~ Z+ W-]
 
-  [CL-A] clutch admin merge PR #6 & PR #8                   [S+ E:A       U+! Z+ W-]
+  [JB-A] Annual report via admin merge (PR #6 & PR #8)      [S+ E:A       U+! Z+ W-]
       |  blocked by: [Gate "1 Approving Review" (self-approval impossible)]
-      --> (follow-up decision: set branch protection to 0 or bot)
+      --> (follow-up decision: set branch protection to 0 or add a second account)
 
-  [QR-A] Queue rename NTFS junction (_TICKETS -> TICKETS)   [S+ E:B       U+! Z+ W-]
-      +--> [387521104] Night window runs                    (documented: only under B)
+  [DO-A] Switch domain redirect (old -> new)                [S+ E:B       U+! Z+ W-]
+      +--> [D-002] Night-window move runs                   (documented: only under B)
 
-  [CL-B] Review gate pilot: Mac signing key                 [S+ E:Step1   U+~ Z+ W-]
-      --> (follow-up steps 2-4: model automation after key provisioning)
+  [SZ-A] Pilot: access key for the web server               [S+ E:Step1 U+~ Z+ W-]
+      --> (follow-up steps 2-4: update automation after key provisioning)
 
 LEVEL 1 - depends on exactly one precursor
-  [MO-A] Release Wave 2                                     [S+ E:A       U+~ Z+ W-]
-      |  requires: [732597768] (billing resolved, remote CI gates active again)
-      |  requires: [Gate PRIVATE.txt "green remote CI"]
+  [AB-A] Release department pages                           [S+ E:A       U+~ Z+ W-]
+      |  requires: [D-001] (contract resolved, remote checks active again)
+      |  requires: [Gate "green remote check"]
       --> (follow-up step: toggling visibility remains user-only action)
 
 LEVEL 2 - depends on multiple / deep chain
-  [387521104] Autonomous migration run in night window      [S+ E:B       U+! Z+ W-]
-      |  requires: [QR-A]=B (NTFS junction established)
-      |  requires: (junction set on the second host via transfer ticket -
-      |             ticket number not stated in the briefing)
+  [D-002] Autonomous move run in night window               [S+ E:B       U+! Z+ W-]
+      |  requires: [DO-A]=B (redirect set)
+      |  requires: (redirect set on the second domain via transfer ticket -
+      |              ticket number not stated in the briefing)
 
 ----------------------------------------------------------------------------------------------------
 CONTRADICTIONS & GATE COLLISIONS
 ----------------------------------------------------------------------------------------------------
-  [MO-A]=B  X  [Gate PRIVATE.txt "green remote CI"]
-               Conflict: Option B would release Wave 2 based solely on local tests,
-               even though two module contracts explicitly demand green remote CI.
-               Resolution: Recommendation A forces [732597768] (billing) first, resolving collision.
+  [AB-A]=B  X  [Gate "green remote check"]
+               Conflict: Option B would release the department pages based solely on local tests,
+               even though two contracts explicitly demand a green remote check.
+               Resolution: Recommendation A forces [D-001] (contract) first, resolving collision.
 
-  [CL-A]=StatusQuo  X  [Gate "1 Approving Review" (self-approval impossible)]
-               Conflict: master demands 1 review, but sole repository account is lukisch.
+  [JB-A]=StatusQuo  X  [Gate "1 Approving Review" (self-approval impossible)]
+               Conflict: master demands 1 review, but the sole repository account is the board's.
                Resolution: Recommendation A (admin merge) legitimately breaks the dead end.
 
 ----------------------------------------------------------------------------------------------------
@@ -207,7 +207,7 @@ LEGEND & RATING KEY
     |      vertical hierarchy line / attribute mapping
     [ID]   decision node (item abbreviation or item number from briefing)
     [Gate]  external gate / rule / contract - NOT a decision node
-    =Opt   specific option for a node (e.g. [MO-A]=B)
+    =Opt   specific option for a node (e.g. [AB-A]=B)
     (...)  unnumbered edge annotation / follow-up step (no invented synthetic ID)
 
   Node Assessment [S E U Z W]:

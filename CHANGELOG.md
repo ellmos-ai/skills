@@ -5,6 +5,7 @@
 - Packaging: `pip install .[dev]` works again (SPDX `license = "MIT"`, `setuptools>=77.0.0`, `packages = []`, new `dev` extra with pytest, jsonschema and ruff).
 - Hygiene: `MARKETING-LOG.txt` is no longer tracked (internal agent log, now in `.gitignore`); the badge, `llms.txt` entry, project URL and the tests that referred to it are removed, and the repo privacy gate treats a tracked marketing/status log as a blocking finding.
 - Hygiene: the `decision-draw` examples (short and detailed form, German and English) now use a fictitious club-website case instead of real internal decisions; `github-repo-care` and `repo-publish-check` no longer name a private repo or internal folders.
+- Hygiene: the `decision-path` example graph and its node-ID rule (German and English) use the same fictitious club-website case instead of an excerpt of real internal decisions.
 
 - Docs: `skill-extractor` (all language versions) and `agent-config-sync` name the current `skill_sync.py` command form (`deploy --provider claude <name>`; writing needs `--apply --confirm DEPLOY`).
 
