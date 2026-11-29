@@ -183,7 +183,7 @@ und Argumente durchreicht). Konvention: Command = dünner Einstieg, Inhalt lebt 
 ### 7. Registrieren und testen
 
 - In der Bibliothek ablegen (richtige Kategorie) und ins Deployment ausrollen (hier:
-  `python skill_sync.py deploy <name>` — Erstinstallation braucht den expliziten Namen).
+  `python skill_sync.py deploy --provider claude <name> --apply --confirm DEPLOY` — Erstinstallation braucht den expliziten Namen).
 - Trigger-Test: 2–3 realistische Prompts formulieren, die den Skill auslösen sollten, und prüfen,
   ob die description greift.
 - Für einen vollen Eval-Loop (Testfälle, Baseline-Vergleich, Beschreibungs-Optimierung) den

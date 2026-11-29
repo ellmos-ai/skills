@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased] - 2026-11-29
+
+- Docs: `skill-extractor` (all language versions) and `agent-config-sync` name the current `skill_sync.py` command form (`deploy --provider claude <name>`; writing needs `--apply --confirm DEPLOY`).
+
 ## [Unreleased] - 2026-11-15
 
 - **Trigger first in the skill list (T-20261115-110755565):** Claude Code caps every entry of the skill list and, on overflow of the total budget, drops whole descriptions of the least-used skills (code.claude.com/docs/en/skills, "Skill descriptions are cut short"). Rule added: the trigger ("Use when ..." with 2-3 example phrasings) belongs in the first 250 characters of the `description` (`docs/CONVENTIONS.md`, `ellmos-skill-creator` 0.3.1). `testing/skill_frontmatter_gate.py` additionally reports skills whose trigger starts only after the first 250 characters (`skills_ausloeser_zu_spaet`, a hint that never blocks). No existing description is changed here.

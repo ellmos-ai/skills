@@ -90,7 +90,7 @@ Si el skill se va a invocar directamente de forma regular, crea un comando de ba
 
 ### 7. Registrar y probar
 
-- Guardar en la biblioteca (categoría correcta) y desplegar en el entorno (aquí: `python skill_sync.py deploy <name>` — la instalación inicial requiere el nombre explícito).
+- Guardar en la biblioteca (categoría correcta) y desplegar en el entorno (aquí: `python skill_sync.py deploy --provider claude <name> --apply --confirm DEPLOY` — la instalación inicial requiere el nombre explícito).
 - Prueba de activación: Formular 2 o 3 prompts realistas que deberían activar el skill y verificar si la descripción surte efecto.
 - Para un bucle de evaluación completo (casos de prueba, comparación con línea base, optimización de descripción), usa `skill-creator` si está instalado — este skill es el extractor, no el laboratorio de pruebas.
 - Mantenimiento de índice/enrutamiento: Actualizar los skills de búsqueda/índice de skills si existen (aquí: `code-skill-index`, tabla de enrutamiento de `skill-finder`).
