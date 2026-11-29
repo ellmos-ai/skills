@@ -63,16 +63,16 @@ The short form does not include concept, interplay, implementation tracks, a bou
 
 The technical mapping (code, source, assumed variant) stays in the background and is only needed when booking via `decision-briefing` Phase 4. If the short form is stored as a file, the mapping goes at the end as a collapsed appendix (`<details>`). The back-transfer rules (no co-booking on partial corrections, mandatory table for corrections, write path only via Phase 4) apply to both versions.
 
-Example (BACH & system cluster pilot as short form):
+Example (fictitious case: relaunch of a club website, as short form):
 
 ```markdown
-Five pending decisions on the BACH core cluster, each in its recommended form:
+Five pending decisions on the club website relaunch, each in its recommended form:
 
-1. **Model backend as its own core:** Model assignment is extracted from the monolith into an independent core module; if an external service fails, the local reserve model takes over.
-2. **Secure deploy keys on the Mac:** The Mac pulls updates with a read-only key; running 24/7 services are not restarted but report the pending update.
-3. **Unified configuration baselines:** Both main hosts use the same baselines from the sync directory; the laptop keeps leeway for mobile tests.
-4. **Fixed timezone in VersicherungsManager:** Deadlines are calculated everywhere with a fixed configured timezone instead of the operating system's.
-5. **Public USMC documentation:** The module documentation is listed as public on the website so the nightly site build runs without warnings.
+1. **Own domain for the club site:** The site moves from the free subdomain to its own domain; the old address forwards permanently and stays reachable in parallel for now if the new one fails.
+2. **Secure access keys for the web server:** The web server pulls updates with a read-only key; running long-lived services are not restarted but report the pending update.
+3. **Unified page layout:** All subpages use the same colors and fonts; departments keep leeway for their images.
+4. **Fixed timezone in the event calendar:** Event times are calculated everywhere with a fixed configured timezone instead of the visitor device's.
+5. **Public annual report:** The annual report is listed as public on the site so the newsletter's link check runs without warnings.
 
 **Looks good** books all five; otherwise number plus correction, the rest stay open.
 ```
@@ -131,7 +131,7 @@ Mandatory rules from the incident of 2026-11-07 (reasons in the guide):
 > *"The decision draws are too technical for me; they need to be without numbers, which you know in the background or use for text generation [...]."*
 
 1. **No technical abbreviations in visible user text:**
-   In visible prose for human readers (bundle, concept, interplay, implementation, query), there must be **no** internal codes (such as `BH-A`, `MD-A`, `HA-A`, `PRA`), no ticket numbers (`T-2026...`), no D-numbers (`D-2026...`), no relative paths, git hashes, or raw telemetry.
+   In visible prose for human readers (bundle, concept, interplay, implementation, query), there must be **no** internal codes (such as `DO-A`, `SZ-A`, `LA-A`), no ticket numbers (`T-2026...`), no D-numbers (`D-2026...`), no relative paths, git hashes, or raw telemetry.
 2. **Detailed version: 2–4 sentences of everyday language in first person per item** (in the short form one or two sentences in result form, see above):
    Each item in the bundle is phrased following the three-part structure:
    - *Situation:* What is the current starting point?
@@ -139,7 +139,7 @@ Mandatory rules from the incident of 2026-11-07 (reasons in the guide):
    - *Fallback:* What happens if this fails, or what does the user decide next?
    *(Example: "Hermes currently supports only English for tasks. I will file an issue with Hermes and build a local workaround for us. There are currently unusable legacy sessions. I will attempt to recover them. If that fails, I will give you a random sample of 10 sessions and summarize them so you can decide if recovery is worthwhile.")*
 3. **Descriptive plain-text titles for orientation:**
-   Each item bears an intuitive title (e.g. *"Model Backend as Dedicated Core"*, *"Secure Deploy Keys on the Mac"*). The user interacts via this title or provides an overall sign-off.
+   Each item bears an intuitive title (e.g. *"Own Domain for the Club Site"*, *"Secure Access Keys for the Web Server"*). The user interacts via this title or provides an overall sign-off.
 4. **Technical mapping exclusively in the appendix:**
    The translation between plain-text title, internal abbreviation, ticket ID, and ledger state happens **exclusively in a concluding appendix table** at the end of the document. Automated parsers and ledger back-transfer routines read from there, and only from there. In the short form the mapping stays in the background (collapsed at the end when stored as a file).
 
@@ -181,7 +181,7 @@ Boundary defense against false completeness:
 The user interaction:
 - The user reviews the picture as a whole.
 - Response option 1: **Explicit overall sign-off** ("Looks good", "Approved", "Implement everything as proposed"). Only in this case are all bundle items booked as decided.
-- Response option 2: **Targeted correction in natural language or by plain title** ("No auto-restart for Mac deploy", "Postpone VersicherungsManager for now"). Triggers decomposition into discrete decisions; all uncorrected items remain open.
+- Response option 2: **Targeted correction in natural language or by plain title** ("No auto-restart for the web server", "Postpone the event calendar for now"). Triggers decomposition into discrete decisions; all uncorrected items remain open.
 
 ### 7. Back-Transfer
 The systematic translation of user feedback into individual ledger entries:
@@ -196,46 +196,46 @@ Compact table at the end of the document:
 
 ---
 
-## Example, Detailed Version (Pilot Dataset: Ticket-Master 2026-09-13 — BACH & System Cluster)
+## Example, Detailed Version (Fictitious Case: Club Website Relaunch)
 
 ```markdown
-# DECISION-DRAW: BACH Core Cluster & Operational Integrity
+# DECISION-DRAW: Club Website Relaunch & Operational Integrity
 
 ## 1. Bundle and Scope
 
-- **Model Backend as Its Own Core Heart:** Model assignment is currently tightly coupled with the monolith. I will decouple the backend as an independent core module so that rights and budgets are audited independently. If an external service fails, the system automatically falls back to the local reserve model.
-- **Secure Deploy Keys on the Mac:** Persistent background processes run on the Mac and can terminate uncleanly on hard updates. I will configure a read-only key and a reporting script that indicates updates without killing running services. If a service hangs, the watcher alerts operational monitoring directly.
-- **Unified Configuration Baselines:** The two main hosts currently use divergent language settings. I will align configurations via the shared sync directory while retaining sufficient flexibility on the laptop for mobile tests.
-- **Fixed Timezone in VersicherungsManager:** Date calculations for deadlines currently depend on the host operating system. I will anchor a fixed timezone in application settings so deadlines match to the minute everywhere.
-- **Public Deployment of USMC Documentation:** Module documentation is currently marked private in the web presence and triggers audit warnings. I will correct visibility to public so the nightly site build completes without errors.
+- **Own Domain for the Club Site:** The site currently runs under a free subdomain that would be lost on a provider change. I will register an own domain and set up a permanent redirect for the old address. If the move fails, the old address stays reachable in parallel for now.
+- **Secure Access Keys for the Web Server:** Persistent background processes run on the web server and can terminate uncleanly on hard updates. I will configure a read-only key and a reporting script that indicates updates without killing running services. If a service hangs, the watcher alerts operational monitoring directly.
+- **Unified Page Layout:** The subpages currently use partly divergent colors and fonts. I will align them via a shared template while leaving the departments sufficient flexibility for their images.
+- **Fixed Timezone in the Event Calendar:** Event times currently depend on the visitor's device. I will anchor a fixed timezone in the site settings so times match to the minute everywhere.
+- **Public Annual Report:** The annual report is still marked internal on the site and triggers link-check warnings. I will correct visibility to public so the newsletter dispatch completes without errors.
 
 ---
 
 ## 2. Concept
 
-We establish a clean, decoupled multi-host architecture where the model backend is
-operated as an independent core module named `agents-heart`. Roles, rights, and budgets
-are cleanly maintained in a relational SQLite database, while model routing decisions
-occur in two stages: BACH builds the domain-qualified candidate set, and clutch selects
-the cost- and capability-optimal model within that set.
+We establish a clean, decoupled club site where the domain move is run as an independent
+work step named `domain-move`. Redirects and certificates are cleanly maintained in a
+relational SQLite database, while move decisions occur in two stages: the calendar
+determines the free time windows, and the rule check picks the suitable window for the
+switchover within them.
 
-On the always-on server, 24/7 background services operate safely and reliably using a read-only
-deploy key; code updates are pulled automatically, and running 24/7 services are gently
-notified rather than violently terminated. Configurations may remain host-specific where
-performance demands it, while app-wide settings (such as timezones in VersicherungsManager
-following the proven routinika pattern) are deterministically hard-wired. USMC remains
-the canonical public memory facade and retains its place on the public website.
+On the web server, the background services operate safely and reliably using a read-only
+key; code updates are pulled automatically, and running services are gently notified
+rather than violently terminated. The layout may remain department-specific where it
+serves the purpose, while site-wide settings (such as the timezone in the event calendar
+following the proven calendar pattern) are deterministically hard-wired. The annual report
+remains the public accountability building block and retains its fixed place on the site.
 
 ---
 
 ## 3. Interplay
 
-The five items do not form a serial causal chain; instead, they represent modular, decoupled pillars of daily operational integrity that interlock in parallel across the system:
+The five items do not form a serial causal chain; instead, they represent modular, decoupled pillars of daily site operations that interlock in parallel across the system:
 
-- **Core Architecture & Model Routing:** The `agents-heart` module decouples model assignment. When a task arrives, BACH determines the domain-qualified candidate set and clutch selects the cost- and capacity-optimal model.
-- **Host Configuration & Deploy Integrity:** While consistent reasoning effort applies to the laptop and workstation (host-dependent models remain transparent), the always-on server runs persistent background processes under validated settings. For updates, the Mac pulls code via read-only deploy key; the GUI server restarts while long-running 24/7 services gently notify the dashboard of update requirements.
-- **Domain Persistence & Deadlines:** Applications such as VersicherungsManager persist deadlines against an app-wide `settings` table following the routinika pattern. Calculations and deadline watchers operate deterministically across all profiles on the same IANA timezone.
-- **Public Presentation:** The nightly site builder validates repository states. USMC is published cleanly under its corrected `public` declaration, triggering zero alerts in the security gates.
+- **Address & Move (`DO-A`):** The `domain-move` step decouples the address from the provider. When a visitor hits the old address, the redirect determines the target and the rule check selects the suitable landing page.
+- **Layout & Server Access (`LA-A`, `SZ-A`):** While all subpages use consistent templates (`LA-A`; department-dependent images remain transparent), the web server runs its persistent background processes under validated settings. For updates, the server pulls code via read-only key (`SZ-A`); the site server restarts while long-running services gently notify the operations dashboard of update requirements.
+- **Calendar Persistence & Event Times (`ZZ-A`):** The event calendar persists event times against a site-wide `settings` table following the calendar pattern. Calculations and reminders operate deterministically across all visitor profiles on the same IANA timezone.
+- **Public Presentation (`JB-A`):** The nightly site builder validates the state of the content. The annual report is published cleanly under its corrected `public` declaration, triggering zero alerts in the link check.
 
 ---
 
@@ -243,33 +243,33 @@ The five items do not form a serial causal chain; instead, they represent modula
 
 Rollout is structured into four independent, parallel workstreams:
 
-- **Track A (Time-Critical — Deadline 2026-09-14):**
-  1. Align USMC metadata to `public`; discard Draft PR #2. Delays cannot be tolerated due to the nightly builder run.
-- **Track B (Host Configuration & Mac Deploy — Parallelizable):**
-  1. B1: Codify configuration targets in `<SYNC_DIR>`, synchronizing reasoning effort to `high` across both hosts.
-  2. B2: Install read-only deploy key on the always-on server and set up the pull-and-report automation script.
-- **Track C (Domain Database — Parallelizable):**
-  1. Implement the app-wide `settings` table migration in VersicherungsManager following the routinika pattern.
-- **Track D (Architectural Extraction — Internal Multi-Stage Plan):**
-  1. D1: Set up SQLite schema for roles and budgets in `agents-heart`.
-  2. D2: Carve out the backend catalog as a Python module and bind the clutch allocation seam.
-  3. D3: Extract and bind the `agents-heart` module.
+- **Track A (Time-Critical — Deadline: before the next newsletter dispatch):**
+  1. Align annual-report metadata to `public` (`JB-A`); discard Draft PR #2. Delays cannot be tolerated due to the nightly builder run, but the track is technically independent of all others.
+- **Track B (Layout & Server Access — Parallelizable):**
+  1. B1: Codify template targets in `<TEMPLATE_DIR>` (`LA-A`), synchronizing image quality to `high` across all departments.
+  2. B2 (independent of B1): Install read-only key on the web server and set up the pull-and-report automation script (`SZ-A`).
+- **Track C (Calendar Database — Parallelizable):**
+  1. Implement the site-wide `settings` table migration in the event calendar following the calendar pattern (`ZZ-A`), to provide the clean basis for the downstream newsletter build.
+- **Track D (Domain Move — Internal Multi-Stage Plan):**
+  1. D1: Set up SQLite schema for redirects and certificates in the `domain-move` step (`DO-A` E1).
+  2. D2: Carve out the redirect catalog as a script (`DO-A` E3) and bind the rule check for target selection (`DO-A` E2).
+  3. D3: Switch over the domain move and bind it (`DO-A` E5, E6).
 
 ---
 
 ## 5. What This Picture Does Not Cover
 
-- **Task-Claiming Race Condition:** Addressed in a dedicated hotfix ticket.
-- **Cockpit Frontend:** Deferred until the backend produces live operational telemetry.
-- **Publishing Public Repositories:** Merging and staging code does not automatically make private repositories public; final visibility toggles remain reserved for the user.
+- **Double Hall Booking:** The defect with doubly assigned hall times is addressed in a dedicated hotfix ticket.
+- **Visitor Statistics:** The analytics view (`DO-A` E4) is deliberately not built yet, as long as the new domain reports no traffic.
+- **Publishing Areas Outwards:** Merely deploying pages does not make new areas public; final visibility toggles remain reserved for the user.
 
 ---
 
 ## 6. Sign-Off
 
-You can sign off on this system cluster as a whole or provide natural-language adjustments:
+You can sign off on this relaunch as a whole or provide natural-language adjustments:
 - **Explicit Overall Sign-Off:** "Looks good, implement exactly as proposed."
-- **Example Corrections:** "No host-specific special handling for the Mac deploy key", "Postpone VersicherungsManager for now".
+- **Example Corrections:** "No special handling for the web server: SZ-A needs full write access (A2) for direct updates", "Postpone ZZ-A for now, the newsletter can wait".
 
 ---
 
@@ -279,10 +279,10 @@ You can sign off on this system cluster as a whole or provide natural-language a
 
 | Original Correction (User Wording) | Affected Keys | Domino Status (dependent nodes affected) | Open Ambiguities |
 |---|---|---|---|
-| *"No host-specific special handling for the Mac: MD-A needs full write keys (A2) for direct pushing, and CF-A should strictly align all configurations to the workstation (Group 1=A, 2=A)."* | `MD-A`, `CF-A` *(Multi-hit)* | **`MD-A`:** Flips from A1 to A2. Requires SSH write key on the always-on server, push rights in GitHub repo `bach`, and security review.<br>**`CF-A`:** Group 1 flips from C to A. Group 2 flips from B to A. Group 3 remains B (`high`). | **`CF-A` Group 1:** Clarification required whether permissiveness on the laptop should truly be revoked.<br>**`MD-A`:** Unclear whether write key applies to all repositories or exclusively to `bach`. |
+| *"No special handling for the web server: SZ-A needs full write keys (A2) for direct updates, and LA-A should strictly align all templates to the main site (Group 1=A, 2=A)."* | `SZ-A`, `LA-A` *(Multi-hit)* | **`SZ-A`:** Flips from A1 to A2. Requires SSH write key on the web server, push rights in the site repo `club-site`, and security review of the background service.<br>**`LA-A`:** Group 1 flips from C to A. Group 2 flips from B to A. Group 3 remains B (`high`). | **`LA-A` Group 1:** Clarification required whether the departments' deliberate freedom should truly be revoked.<br>**`SZ-A`:** Unclear whether the write key applies to all repositories or exclusively to `club-site`. |
 
 ### Status of Untouched Items:
-Unaltered items (`BH-A`, `VM-A`, `PD-A`) remain strictly **OPEN** until explicit overall approval.
+Unaltered items (`DO-A`, `ZZ-A`, `JB-A`) remain strictly **OPEN** until explicit overall approval.
 
 ---
 
@@ -290,11 +290,11 @@ Unaltered items (`BH-A`, `VM-A`, `PD-A`) remain strictly **OPEN** until explicit
 
 | Plain Title | Internal Abbreviation / ID | Ticket Reference | Assumed Recommendation | Confidence | Link / Details |
 |---|---|---|---|---|---|
-| Model Backend as Heart | `BH-A` | `T-YYYYMMDD-NNNNNNNNN` | 1A / 2A / 3A / 4B / 5A / 6A | 🟢 | `docs/MODELL-BACKEND-KONZEPT_2026-09-13.md` |
-| Mac Deploy & Restart | `MD-A` | `T-YYYYMMDD-NNNNNNNNN` | A1 + script (report-only for 24/7) | 🟢 | linked ticket |
-| Host Configuration Targets | `CF-A` | `T-YYYYMMDD-NNNNNNNNN` | 1C (justified) / 2B (host-dep.) / 3B (high) | 🟢 / 🟡 | linked ticket |
-| VersicherungsManager Timezone | `VM-A` | `T-YYYYMMDD-NNNNNNNNN` | A (app-wide settings like routinika) | 🟢 | linked ticket |
-| USMC Page Visibility | `PD-A` | `T-YYYYMMDD-NNNNNNNNN` | A (align declaration to public, status quo) | 🟢 | linked ticket |
+| Own Domain for the Club Site | `DO-A` | `T-YYYYMMDD-NNNNNNNNN` | 1A / 2A / 3A / 4B / 5A / 6A | 🟢 | `docs/domain-move-concept.md` |
+| Secure Access Keys for the Web Server | `SZ-A` | `T-YYYYMMDD-NNNNNNNNN` | A1 + script (report-only for long-lived services) | 🟢 | linked ticket |
+| Unified Page Layout | `LA-A` | `T-YYYYMMDD-NNNNNNNNN` | 1C (justified) / 2B (dept.-dep.) / 3B (high) | 🟢 / 🟡 | linked ticket |
+| Fixed Timezone in the Event Calendar | `ZZ-A` | `T-YYYYMMDD-NNNNNNNNN` | A (site-wide settings like the calendar) | 🟢 | linked ticket |
+| Public Annual Report | `JB-A` | `T-YYYYMMDD-NNNNNNNNN` | A (align declaration to public, status quo) | 🟢 | linked ticket |
 
 *Note: All discarded alternatives remain documented in the Ticket-Master decision briefing.*
 ```
@@ -340,7 +340,7 @@ Viewer colors and geometry, form field limits, image size bounds, and local save
 - Save the form without a folder dialog: `scripts/formular/serve_form.py` (local save service on 127.0.0.1, standard library only) opens the form in the user's normal Edge and writes the answer itself; opening and saving instructions are in the form section, the fallback without Python stays (download links, text, folder dialog last).
 ### 1.4.0 (2026-11-14)
 - Short form as the default (user instruction 2026-11-14: "give me all decisions written out in their recommended form"): intro line, numbered list with one or two sentences per decision in result form, sign-off line. The eight-part layout is now called "Detailed Version" and is used only on explicit request. Reason: a draw covering eight audit decisions came out so long under the mandatory layout that the user rejected it as bloated.
-- `description` starts with the trigger and names the short form; new example (pilot as short form); style rules 2 and 4, the boundaries table and practical rule 8 adjusted accordingly (practical rule 7 added for DE/EN parity). Back-transfer and form rules unchanged.
+- `description` starts with the trigger and names the short form; new example (club website as short form); style rules 2 and 4, the boundaries table and practical rule 8 adjusted accordingly (practical rule 7 added for DE/EN parity). Back-transfer and form rules unchanged.
 
 ### 1.3.0 (2026-11-09)
 - Image modes for the form template (`build_form.py`, `form.schema.json`, `formular.js`, `formular.css`): `serie` (default, 1–12 images), `polaroid` (2–12 cards with letters A, B, C... matching options, selectable by click or keypress) and `swipe` (1–60 images sequentially as a deck with yes/no/question and mandatory summary confirmation for bulk reviews).
@@ -365,7 +365,7 @@ Viewer colors and geometry, form field limits, image size bounds, and local save
 - Rework following independent review:
   - Hardened back-transfer contract: No automatic co-booking on partial corrections; untouched items remain strictly open until overall sign-off.
   - Introduced mandatory 4-column back-transfer table (Original Correction, Affected Keys, Domino Status, Open Ambiguities).
-  - Demonstrated multi-hit feedback in example (one user statement moving `MD-A` and `CF-A` simultaneously).
+  - Demonstrated multi-hit feedback in example (one user statement moving `SZ-A` and `LA-A` simultaneously).
   - Established exclusive write path via `decision-briefing` Phase 4 in both contract and example.
   - Eliminated unsubstantiated causal chain in example: Independent items honestly mapped into four parallel workstreams (Approach a).
   - Clarified distinction with `decision-shot` based on output format (structured discrete blocks with pro/con vs. cohesive target picture with overall sign-off).

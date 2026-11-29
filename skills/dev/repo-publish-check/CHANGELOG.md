@@ -11,7 +11,7 @@
 ## 1.6.0 (2026-09-27)
 
 - Neuer dritter Pflichtschritt nach der Umschaltung auf public:
-  eigenen Stern setzen (`.GITHUBBOT` `run.py --self-star --repo <org>/<name>`, neu gebaut).
+  eigenen Stern setzen (`--self-star --repo <org>/<name>` des Repo-Pflege-Bots, neu gebaut).
   Verweis auf `github-repo-care` Schritt 14, keine eigene Beschreibung — dieselbe
   Nicht-Duplizieren-Logik wie beim Org-Profil-Schritt.
 

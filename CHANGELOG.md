@@ -2,6 +2,10 @@
 
 ## [Unreleased] - 2026-11-29
 
+- Packaging: `pip install .[dev]` works again (SPDX `license = "MIT"`, `setuptools>=77.0.0`, `packages = []`, new `dev` extra with pytest, jsonschema and ruff).
+- Hygiene: `MARKETING-LOG.txt` is no longer tracked (internal agent log, now in `.gitignore`); the badge, `llms.txt` entry, project URL and the tests that referred to it are removed, and the repo privacy gate treats a tracked marketing/status log as a blocking finding.
+- Hygiene: the `decision-draw` examples (short and detailed form, German and English) now use a fictitious club-website case instead of real internal decisions; `github-repo-care` and `repo-publish-check` no longer name a private repo or internal folders.
+
 - Docs: `skill-extractor` (all language versions) and `agent-config-sync` name the current `skill_sync.py` command form (`deploy --provider claude <name>`; writing needs `--apply --confirm DEPLOY`).
 
 ## [Unreleased] - 2026-11-15
@@ -307,7 +311,7 @@
   - Added automated metadata, manifest, and component parity test suite (`testing/test_metadata.py`) verifying schema v1 integrity, component existence, `llms.txt` synchronization, and multilingual README consistency.
   - Synchronized Shields.io badges in `README.md` and `README_de.md` (Pytest: 100 passed, Python >=3.10, `ellmos-ai` ecosystem, `open-bricks` umbrella, 132 public catalog components / 376 tracked skills, `llms.txt`).
   - Integrated interactive bilingual Mermaid System Architecture and execution fabric diagrams in both English and German READMEs.
-  - Linked sibling tools and ecosystem matrix (`BACH`, `ellmos-core`, `ellmos-controlcenter-mcp`, `system-explorer`, `workflowhooker`, `sqlite-transit-sync`, `DevCenter`, `CodeBox`).
+  - Linked sibling tools and ecosystem matrix (`BACH`, `ellmos-controlcenter-mcp`, `system-explorer`, `workflowhooker`, `sqlite-transit-sync`, `DevCenter`, `CodeBox`).
   - Updated `llms.txt` with latest 2026-08-16 timestamp, 100 passing tests, and updated category breakdown.
   - Rebuilt public catalog index `registry/components.json` with 132 public skills.
   - Verified full test suite 100% green (100 passed, 180 subtests passed in pytest; ruff check 100% clean).

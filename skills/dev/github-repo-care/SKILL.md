@@ -50,7 +50,7 @@ Bereite das Repository vor dem ersten öffentlichen Push vor. Eine korrekte `.gi
 11. **Committen und pushen.** Nur nach bestandenem Gate committen. Danach GitHub-Repo anlegen oder verbinden, pushen und Remote-Status prüfen.
 12. **Metadaten setzen.** Beschreibung, Topics, Homepage, Sichtbarkeit und Branch-Default prüfen.
 13. **Release erstellen.** Tag und GitHub-Release anlegen; CI für Branch und Tag prüfen.
-14. **Discovery-Flächen aktualisieren.** Organisationsprofil, `llms.txt`, zentrale Registries, lokale Modulindizes und Ökosystem-READMEs verlinken. **Publish ⇒ Profilseite:** Hat das Repo ein Banner, prüfe mechanisch, ob es auf der Org-Profilseite (`<org>/.github/profile/README.md`) bereits auftaucht — `python org_profile_gate.py --org <org>` (`.AI/.SKILLS/testing/`). Fehlt der Eintrag, liefert das Skript ein fertiges Markdown-Snippet zum Einfügen.
+14. **Discovery-Flächen aktualisieren.** Organisationsprofil, `llms.txt`, zentrale Registries, lokale Modulindizes und Ökosystem-READMEs verlinken. **Publish ⇒ Profilseite:** Hat das Repo ein Banner, prüfe mechanisch, ob es auf der Org-Profilseite (`<org>/.github/profile/README.md`) bereits auftaucht — `python org_profile_gate.py --org <org>` (`testing/`). Fehlt der Eintrag, liefert das Skript ein fertiges Markdown-Snippet zum Einfügen.
     **Eigenen Stern setzen:** Aftercare prüft für jedes eigene öffentliche Repo, ob der Account selbst schon einen Stern gesetzt hat, und setzt ihn sonst nach — über das eigene GitHub-Pflege-Tool, falls vorhanden (Pfad und Aufruf per lokaler Config, z. B. ein `--self-star`-Flag: ohne Repo-Angabe ein Nachhol-Lauf über alle konfigurierten Organisationen, mit Repo-Angabe ein Einzellauf direkt nach diesem Publish). Nie automatisch entsternen.
     **Stargazer-Pflege:** neuen Stargazern folgen und bei echter Qualität ihr bestes Projekt zurücksternen — falls das eigene GitHub-Pflege-Tool bereits ein Reziprozitäts-Modul mitbringt, dieses nutzen (bewertet thematische Relevanz und schlägt zurücksternen/einladen/prüfen/überspringen vor; führt das Folgen mit Rate-Caps, Cooldown und Dry-run/Apply/Confirm-Sicherheitsnetz aus). Nicht neu bauen, wenn es das schon gibt; Entscheidungen protokolliert das Modul selbst. Nie automatisch entfolgen oder entsternen.
 15. **Abschluss prüfen.** Remote README, Release-Seite, Topics, CI und Links kontrollieren.
@@ -68,7 +68,7 @@ rg -n "C:\\\\Us[e]rs\\\\|C:/Us[e]rs/|/c/Us[e]rs/|s[k]-[A-Za-z0-9]|gh[p]_|gh[o]_|
 Bei öffentlichen Modulen zusätzlich ein `RELEASE_GATE.md` oder äquivalentes Gate dokumentieren: Datum, geprüfte Befehle, Ergebnis, Restwarnungen und bewusste Ausnahmen. Wenn ein Secret jemals committed wurde, reicht Löschen aus `HEAD` nicht; das Secret muss rotiert werden.
 
 **Verlinkte Repos auf Sichtbarkeit prüfen.** Ein Pfad-/Token-Scan findet keine
-Links auf private GitHub-Repos in öffentlichen READMEs (Lehrfall: `ellmos-ai/ellmos-core` stand unbemerkt in einer
+Links auf private GitHub-Repos in öffentlichen READMEs (Lehrfall: ein privates Kernrepo stand unbemerkt in einer
 README-Tabelle, obwohl das Repo privat ist). Falls im Repo vorhanden, den
 wiederverwendbaren Check laufen lassen:
 
@@ -160,12 +160,12 @@ Wenn CI nach einem Release rot ist, gilt das Repository noch nicht als sauber ve
 - Neuer Privacy-Gate-Schritt: verlinkte GitHub-Repos auf
   Sichtbarkeit prüfen (`testing/repo_link_visibility_gate.py --repo .`, fail-open bei
   Netzwerk/Rate-Limit, blockiert bei 404 und bestätigtem `private: true`). Anlass:
-  `ellmos-ai/ellmos-core` (privates Repo) stand unbemerkt in einer README-Tabelle.
+  ein privates Kernrepo stand unbemerkt in einer README-Tabelle.
 
 ### 1.1.0 (2026-09-26)
 - Added the "Publish ⇒ Profilseite" step: a repo with a banner must be
   checked against its org's profile README (`<org>/.github/profile/README.md`), mechanically via
-  `.AI/.SKILLS/testing/org_profile_gate.py`, not left to memory. Anlass: zombie-killer-tray's
+  `testing/org_profile_gate.py`, not left to memory. Anlass: zombie-killer-tray's
   banner never made it onto the dev-bricks org page after publication.
 
 ### 1.0.0 (2026-06-18)

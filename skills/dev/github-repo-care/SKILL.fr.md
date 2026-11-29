@@ -52,7 +52,7 @@ Préparez le dépôt avant le premier push public. Un `.gitignore` correct, un c
 11. **Commiter et pousser.** Ne commiter qu'après réussite du contrôle. Ensuite créer ou relier le dépôt GitHub, pousser et vérifier l'état distant.
 12. **Configurer les métadonnées.** Vérifier description, topics, page d'accueil, visibilité et branche par défaut.
 13. **Créer la release.** Créer le tag et la release GitHub ; vérifier la CI pour la branche et le tag.
-14. **Mettre à jour les surfaces de découverte.** Ajouter les liens depuis le profil d'organisation, `llms.txt`, les registres centraux, les index locaux de modules et les README de l'écosystème. **Publish ⇒ page de profil :** si le dépôt possède une bannière, vérifier mécaniquement s'il figure déjà sur la page de profil de l'organisation (`<org>/.github/profile/README.md`) — `python org_profile_gate.py --org <org>` (`.AI/.SKILLS/testing/`). S'il manque, le script fournit un extrait Markdown prêt à insérer.
+14. **Mettre à jour les surfaces de découverte.** Ajouter les liens depuis le profil d'organisation, `llms.txt`, les registres centraux, les index locaux de modules et les README de l'écosystème. **Publish ⇒ page de profil :** si le dépôt possède une bannière, vérifier mécaniquement s'il figure déjà sur la page de profil de l'organisation (`<org>/.github/profile/README.md`) — `python org_profile_gate.py --org <org>` (`testing/`). S'il manque, le script fournit un extrait Markdown prêt à insérer.
     **Ajouter sa propre étoile :** l'aftercare vérifie pour chaque dépôt public propre si le compte lui-même y a déjà mis une étoile, et l'ajoute sinon — via votre outil de maintenance GitHub s'il existe (chemin et appel via la configuration locale, ex. un drapeau `--self-star` : sans argument de dépôt pour un rattrapage sur toutes les organisations configurées, avec argument pour un passage ciblé juste après cette publication). Ne jamais retirer automatiquement une étoile.
     **Suivi des stargazers :** suivre les nouveaux stargazers et attribuer une étoile en retour à leur meilleur projet en cas de réelle qualité — si votre outil de maintenance GitHub dispose déjà d'un module de réciprocité, l'utiliser (il évalue la pertinence thématique et propose de renvoyer une étoile / inviter / examiner / ignorer ; il exécute le suivi avec plafonds de débit, temps de recharge et filet de sécurité dry-run/apply/confirm). Ne pas le reconstruire s'il existe déjà ; le module consigne lui-même ses décisions. Ne jamais se désabonner ni retirer d'étoile automatiquement.
 15. **Vérification finale.** Contrôler le README distant, la page de release, les topics, la CI et les liens.
@@ -70,8 +70,8 @@ rg -n "C:\\\\Us[e]rs\\\\|C:/Us[e]rs/|/c/Us[e]rs/|s[k]-[A-Za-z0-9]|gh[p]_|gh[o]_|
 Pour les modules publics, documentez en plus un fichier `RELEASE_GATE.md` ou équivalent : date, commandes vérifiées, résultat, avertissements résiduels et exceptions délibérées. Si un secret a un jour été commité, le supprimer de `HEAD` ne suffit pas ; il faut renouveler (révoquer/rotater) le secret.
 
 **Vérifier la visibilité des dépôts liés.** Une analyse de chemins ou de jetons ne détecte pas les
-liens vers des dépôts GitHub privés dans des README publics (cas d'école : `ellmos-ai/ellmos-core` figurait discrètement dans un tableau
-de README alors que le dépôt est privé). S'il est présent dans le dépôt, exécutez le
+liens vers des dépôts GitHub privés dans des README publics (cas d'école : un dépôt noyau privé figurait discrètement dans un tableau
+de README). S'il est présent dans le dépôt, exécutez le
 contrôle réutilisable :
 
 ```bash
@@ -158,12 +158,12 @@ Si la CI est rouge après une release, le dépôt n'est pas encore considéré c
 - Nouvelle étape de Privacy-Gate : vérifier la visibilité des dépôts GitHub
   liés (`testing/repo_link_visibility_gate.py --repo .`, fail-open en cas d'indisponibilité réseau/limite
   de débit, bloquant en cas de 404 ou de `private: true` confirmé). Origine :
-  `ellmos-ai/ellmos-core` (dépôt privé) figurait discrètement dans un tableau de README.
+  un dépôt noyau privé figurait discrètement dans un tableau de README.
 
 ### 1.1.0 (2026-09-26)
 - Ajout de l'étape « Publish ⇒ page de profil » : un dépôt doté d'une bannière
   doit être vérifié mécaniquement face au README de profil de son organisation (`<org>/.github/profile/README.md`)
-  via `.AI/.SKILLS/testing/org_profile_gate.py`, sans se fier à la mémoire. Origine : la bannière
+  via `testing/org_profile_gate.py`, sans se fier à la mémoire. Origine : la bannière
   de `zombie-killer-tray` n'avait jamais été ajoutée sur la page de l'organisation `dev-bricks` après publication.
 
 ### 1.0.0 (2026-06-18)

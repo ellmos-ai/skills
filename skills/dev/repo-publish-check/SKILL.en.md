@@ -107,7 +107,7 @@ Once visibility has been switched to `public`, execute the following post-publis
    - Submit via branch and PR against `<org>/.github` (see `github-repo-care` step 14).
 
 3. **Star own repository:**
-   - Verify and star the new public repo for the account (`.GITHUBBOT/run.py --self-star --repo <org>/<name>` or `gh api`). See `github-repo-care` step 14.
+   - Verify and star the new public repo for the account (`--self-star --repo <org>/<name>` of your repo-care bot, or `gh api`). See `github-repo-care` step 14.
 
 ## Existing public repositories
 
