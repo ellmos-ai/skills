@@ -1,5 +1,5 @@
 {
-  "zweck": "Bekannte, vorbestehende tote relative Links/img-src in SKILL*.md. T-20260927-209932080 hat den vollstaendigen Bestand (400 Eintraege, ganz ueberwiegend Sprach-Unterordner-Kopien mit einer fehlenden Verzeichnisebene) per Skript bereinigt: Bild-/Querverweise um die fehlende Ebene korrigiert, echte Fundstellen ohne Ziel (Beispieltext, verwaiste Referenzen) zu Klartext gemacht. Bleibt leer, bis ein neuer, begruendeter Alt-Fund auftaucht.",
+  "zweck": "Bekannte, vorbestehende tote relative Links/img-src in SKILL*.md. Ein Lauf hat den vollstaendigen Bestand (400 Eintraege, ganz ueberwiegend Sprach-Unterordner-Kopien mit einer fehlenden Verzeichnisebene) per Skript bereinigt: Bild-/Querverweise um die fehlende Ebene korrigiert, echte Fundstellen ohne Ziel (Beispieltext, verwaiste Referenzen) zu Klartext gemacht. Bleibt leer, bis ein neuer, begruendeter Alt-Fund auftaucht.",
   "regel": "Eine Ausnahme ohne Grund waere ein Fehler, kein Zustand -- jeder neue Eintrag braucht einen dokumentierten, gemeinsamen Grund wie oben. Neue Funde (nicht in dieser Liste) blockieren weiterhin hart.",
   "stand": "2026-09-27",
   "ausnahmen": []

@@ -37,7 +37,7 @@ Die Habilidad **Metacognitive-Injectors** (auch bekannt als **`self-talk`**, **`
 - Vor Annahmen oder vorschnellen Behauptungen **aktiv in den Systemgedächtnissen suchen**:
   1. **Gardener DB (`gardener.py` / `hb_garden_*`):** Durchsucht beobachtete Lerneffekte, Nutzerentscheidungen und Pfadvereinbarungen (z. B. `Gardener().find("companion")`).
   2. **USMC SQLite DB (`usmc_memory.db`):** Fragt gespeicherte Fakten, Lektionen und Sitzungsverläufe ab.
-  3. **Zentrale Regeldateien (`CLAUDE.md`, `.SYNC`, `AGENTS.md`):** Liest bestehende Konventionen und Pfadangaben.
+  3. **Zentrale Regeldateien (`CLAUDE.md`, `<SYNC_DIR>`, `AGENTS.md`):** Liest bestehende Konventionen und Pfadangaben.
 
 ### B. Rehearsal: Aktives Abrufen & Wiedergeben (Retrieval Practice)
 - **Subvokale Rehearsal-Schleife (Phonologische Schleife):**

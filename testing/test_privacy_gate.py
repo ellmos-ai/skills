@@ -318,7 +318,7 @@ class ThirdPartyGateTests(unittest.TestCase):
 
 
 class DependencyGateTests(unittest.TestCase):
-    """T-20260927-285118525: a declared dependency the repo cannot verify is
+    """A declared dependency the repo cannot verify is
     the same "looks portable, isn't" leak as a placeholder file:// link --
     just hidden in the frontmatter instead of the body. V1 is WARN_ONLY."""
 

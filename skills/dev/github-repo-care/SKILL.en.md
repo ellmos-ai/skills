@@ -51,8 +51,8 @@ Prepare the repository before the first public push. A correct `.gitignore`, pri
 11. **Commit and push.** Commit only after the gate passes. Then create or connect the GitHub repository, push, and verify remote status.
 12. **Set metadata.** Check description, topics, homepage, visibility, and default branch.
 13. **Create the release.** Create the tag and GitHub release; verify CI for both branch and tag.
-14. **Update discovery surfaces.** Link from the organization profile, `llms.txt`, central registries, local module indexes, and ecosystem READMEs. **Publish ⇒ profile page (T-20260926-796851315):** if the repo has a banner, check mechanically whether it's already on the org profile page (`<org>/.github/profile/README.md`) — `python org_profile_gate.py --org <org>` (`.AI/.SKILLS/testing/`). If missing, the script emits a ready-to-paste markdown snippet.
-    **Star your own repo (T-20260926-299328659):** aftercare checks whether the account itself has already starred each own public repo, and stars it if not — via your own GitHub-care tool, if you have one (path and invocation from local config, e.g. a `--self-star` flag: without a repo argument, a catch-up run across all configured orgs; with one, a single-repo run right after this publish). Never auto-unstar.
+14. **Update discovery surfaces.** Link from the organization profile, `llms.txt`, central registries, local module indexes, and ecosystem READMEs. **Publish ⇒ profile page:** if the repo has a banner, check mechanically whether it's already on the org profile page (`<org>/.github/profile/README.md`) — `python org_profile_gate.py --org <org>` (`.AI/.SKILLS/testing/`). If missing, the script emits a ready-to-paste markdown snippet.
+    **Star your own repo:** aftercare checks whether the account itself has already starred each own public repo, and stars it if not — via your own GitHub-care tool, if you have one (path and invocation from local config, e.g. a `--self-star` flag: without a repo argument, a catch-up run across all configured orgs; with one, a single-repo run right after this publish). Never auto-unstar.
     **Stargazer care:** follow new stargazers and star back their best project when the quality is genuinely there — if your GitHub-care tool already has a reciprocity module, use it (scores thematic relevance and suggests star-back/invite/review/skip; executes the following with rate caps, cooldown, and a dry-run/apply/confirm safety net). Don't rebuild it if it already exists; the module logs its own decisions. Never auto-unfollow or auto-unstar.
 15. **Final verification.** Check the remote README, release page, topics, CI, and links.
 
@@ -69,8 +69,7 @@ rg -n "C:\\\\Us[e]rs\\\\|C:/Us[e]rs/|/c/Us[e]rs/|s[k]-[A-Za-z0-9]|gh[p]_|gh[o]_|
 For public modules, also document a `RELEASE_GATE.md` or equivalent gate: date, checked commands, result, remaining warnings, and intentional exceptions. If a secret was ever committed, deleting it from `HEAD` is not enough; rotate the secret.
 
 **Check linked repos for visibility.** A path/token scan does not find links
-to private GitHub repos in public READMEs (reference case
-T-20260926-820252321: `ellmos-ai/ellmos-core` sat unnoticed in a README
+to private GitHub repos in public READMEs (reference case: `ellmos-ai/ellmos-core` sat unnoticed in a README
 table even though that repo is private). If present in the repo, run the
 reusable check:
 
@@ -153,13 +152,13 @@ If CI is red after a release, the repository is not cleanly published yet. For a
   section and the 1.2.0 changelog entry.
 
 ### 1.3.0 (2026-09-27)
-- Extended step 14 (T-20260926-299328659, user request): check/set the account's own
+- Extended step 14 (user request): check/set the account's own
   star on its own public repos, plus stargazer care (follow + quality star-back), via
   your own GitHub-care tool if you have one -- no specific tool prescribed. Never
   auto-unfollow or auto-unstar.
 
 ### 1.2.0 (2026-09-26)
-- New privacy-gate step (T-20260926-820252321): check linked GitHub repos for
+- New privacy-gate step: check linked GitHub repos for
   visibility (`testing/repo_link_visibility_gate.py --repo .`, fails open on
   network outages/rate limits, blocks on 404 and on a confirmed
   `private: true`).
@@ -167,7 +166,7 @@ If CI is red after a release, the repository is not cleanly published yet. For a
   README table.
 
 ### 1.1.0 (2026-09-26)
-- Added the "Publish ⇒ profile page" step (T-20260926-796851315): a repo with a banner must be
+- Added the "Publish ⇒ profile page" step: a repo with a banner must be
   checked against its org's profile README (`<org>/.github/profile/README.md`), mechanically via
   `.AI/.SKILLS/testing/org_profile_gate.py`, not left to memory. Anlass: zombie-killer-tray's
   banner never made it onto the dev-bricks org page after publication.

@@ -111,7 +111,7 @@ Details, Lizenz-Allow-Liste und der Umgang mit Treffern des Content-Scans:
 `skills/third-party/README.md`.
 
 Fremdmaterial, das wir nur **nutzen und gut finden**, gehoert nicht hierher,
-sondern nach `skills/_reference/` (gitignored, lebt in der OneDrive-Bibliothek).
+sondern nach `skills/_reference/` (gitignored, lebt in der privaten Bibliothek).
 Etwas zu benutzen und etwas weiterzugeben sind verschiedene Fragen; nur die
 zweite braucht eine Erlaubnis.
 
@@ -209,7 +209,7 @@ BACH (Quelle)  ──export──>  .SKILLS (Bibliothek)  ──publish──>  
 
 ## Private Forks und Branch-Metadaten (ohne History-Rewrite)
 
-> Modell aus T-20260830-577766355 (Nachfolger von T-20260730-02, Nutzerentscheid B:
+> Modell (Nachfolger eines früheren Entscheids, Nutzerentscheid B:
 > kein History-Rewrite/Force-Push). Private Varianten oeffentlicher Skills leben NIE
 > in diesem Repository, sondern in einem separaten, nicht oeffentlichen
 > Maintainer-Repository.
@@ -467,7 +467,7 @@ still einen falschen Katalog: Ein dort veraltetes `SKILL.md` ohne `visibility`
 lässt einen öffentlichen Skill fail-closed herausfallen. Der Generator
 verweigert das Schreiben darum außerhalb eines Git-Checkouts; `--check` bleibt
 dort erlaubt und meldet den Rückstand als „stale". Gespiegelte Kopien (etwa die
-OneDrive-Bibliothek) bekommen den Katalog aus dem Klon, sie bauen ihn nicht neu.
+private Bibliothek) bekommen den Katalog aus dem Klon, sie bauen ihn nicht neu.
 
 `python build_skills_map.py` erzeugt daraus die öffentliche `SKILLS-MAP.md`.
 

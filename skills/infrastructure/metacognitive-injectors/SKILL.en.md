@@ -30,7 +30,7 @@ The skill **Metacognitive-Injectors** (also known as **`self-talk`**, **`metacog
 - Before making assumptions or jumping to conclusions, **actively search system memory**:
   1. **Gardener DB (`gardener.py` / `hb_garden_*`):** Queries observed learnings, user decisions, and path agreements (e.g. `Gardener().find("companion")`).
   2. **USMC SQLite DB (`usmc_memory.db`):** Queries stored facts, lessons, and session histories.
-  3. **Central Rule Files (`CLAUDE.md`, `.SYNC`, `AGENTS.md`):** Reads established conventions and paths.
+  3. **Central Rule Files (`CLAUDE.md`, `<SYNC_DIR>`, `AGENTS.md`):** Reads established conventions and paths.
 
 ### B. Rehearsal: Active Retrieval & Reproduction (Retrieval Practice)
 - **Subvocal Rehearsal Loop (Phonological Loop):**

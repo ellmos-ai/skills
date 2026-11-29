@@ -126,7 +126,7 @@ strukturgleich halten.
    denselben Klon gemappt werden — sonst prueft man neunmal dasselbe Repo. Bei
    Namensdopplung flach nach `<org>__<repo>` klonen und den frischen Stand linten.
 4. Vor jeder Aenderung Locks pruefen (`lock_scan.py`, `LOCK*.txt` im Klon **und** am
-   OneDrive-Projektpfad), eigenen Lock setzen, nach dem Push wieder entfernen.
+   Cloud-Projektpfad), eigenen Lock setzen, nach dem Push wieder entfernen.
    **Scope lesen, nicht nur die Existenz:** `LOCK.team.*` mit abgelaufener
    `expires_after` ist ignorierbar; `LOCK.user.zenodo-upload.txt` sperrt ausschliesslich
    die externe Zenodo-Schreiboperation und erlaubt Doku-Aenderungen ausdruecklich.

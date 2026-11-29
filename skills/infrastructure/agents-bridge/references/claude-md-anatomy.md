@@ -5,8 +5,8 @@
 ## Zwei Ebenen
 
 1. **`~/CLAUDE.md`** — globale Regeln, die auf jedem Rechner gelten (Sprache, Encoding, OS-Stolperfallen, User-Profil)
-2. **`~/OneDrive/CLAUDE.md`** — Projekt- und Ordnerstruktur (Wo liegt was in OneDrive)
-3. **`<projekt>/CLAUDE.md`** — projektspezifisch (siehe Template unter `~/OneDrive/.TOPICS/.AI/_templates/project-docs/CLAUDE.md`)
+2. **`<CLOUD_DIR>/CLAUDE.md`** — Projekt- und Ordnerstruktur (Wo liegt was im Cloud-Ordner)
+3. **`<projekt>/CLAUDE.md`** — projektspezifisch (siehe Template unter `<PROJECTS_DIR>/.AI/_templates/project-docs/CLAUDE.md`)
 
 ## Standard-Sektionen in der globalen CLAUDE.md
 
@@ -17,7 +17,7 @@
 | Das KI-Team | Claude / Gemini / GPT als drei Musketiere |
 | User | Name, Standort, GitHub |
 | System: Windows 11 + Git Bash | Encoding-Falle, NUL, &&, sqlite3 CLI fehlt |
-| OneDrive | File-Locking, .venv-Verbot, grosse Binaer-Dateien |
+| Cloud-Ordner | File-Locking, .venv-Verbot, grosse Binaer-Dateien |
 | GitHub / Git | .gitignore-Regeln, Credential-Verbot |
 | GUI-Entwicklung | PySide6 statt PyQt6 |
 | Arbeitsweise | 4-Augen-Prinzip fuer Hooks |
@@ -51,5 +51,5 @@ Beispiel: `## Faktentreue [C 2026-04-21]`.
 ## Multi-Agent-Setup
 
 Der "Multi-Agent"-Block in der globalen CLAUDE.md ist nur skizziert. Detail-Ausgestaltung pro Projekt:
-- Project-Template hat einen ausfuehrlichen `agents:`-Block (`~/OneDrive/.TOPICS/.AI/_templates/project-docs/CLAUDE.md`)
+- Project-Template hat einen ausfuehrlichen `agents:`-Block (`<PROJECTS_DIR>/.AI/_templates/project-docs/CLAUDE.md`)
 - Im konkreten Projekt: nur ausfuellen, wenn das Projekt mehrere AI-Agents orchestriert (Boss + Experten oder parallele Rollen)

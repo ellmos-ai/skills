@@ -70,7 +70,7 @@ dieses Skills).
 
 - Der Projektordner, an dem die Session in diesem Kontext gearbeitet hat, **inklusive aller
   Unterordner**. Kein Sprung in Nachbarprojekte, kein Sweep ueber eine ganze Pipeline oder gar
-  `.TOPICS/` insgesamt.
+  `<PROJECTS_DIR>/` insgesamt.
 - **Eine** gezielte Ausnahme: Dokumentations-/Registeraktualisierung darf zusaetzlich die
   **Root-Ebene der Pipeline** beruehren, in der das Projekt liegt (z. B. eine Statuszeile fuer
   dieses eine Projekt in einer pipeline-weiten Uebersichtstabelle) — aber nur die Zeile/den
@@ -105,7 +105,7 @@ Ziel: Dokumentation zeigt den **gemessenen**, nicht den erinnerten oder erhoffte
    (z. B. genannte Dateien existieren noch, genannte Versionsnummer stimmt, "in Arbeit"-Markierung
    ist nicht laengst erledigt).
 2. In der Pipeline-Root: falls dort ein Register/eine Statustabelle existiert, die dieses eine
-   Projekt auffuehrt (z. B. `.TOPICS/<Pipeline>/ROADMAP.md`, `STATUS.md`, eine Projekttabelle in
+   Projekt auffuehrt (z. B. `<PROJECTS_DIR>/<Pipeline>/ROADMAP.md`, `STATUS.md`, eine Projekttabelle in
    der Pipeline-README) — dessen Zeile/Abschnitt fuer GENAU dieses Projekt aktualisieren.
 3. **Kuratierte Inhalte niemals ersetzen, nur messen+aktualisieren.** Tabellen, Changelogs oder
    sorgfaeltig formulierte Abschnitte bleiben in Form und Ton erhalten — nur Fakten (Zahlen,
@@ -113,7 +113,7 @@ Ziel: Dokumentation zeigt den **gemessenen**, nicht den erinnerten oder erhoffte
    ist: lieber einen Vermerk ergaenzen als eine bestehende Formulierung ueberschreiben.
 4. Kein Neuschreiben von Grund auf, wenn ein Update reicht.
 5. **Uebersetzungs-Nachzug** (Ergaenzung 2026-08-19, User-Auftrag live): Fehlt fuer das Projekt
-   eine Sprachfassung, die laut **Policy P-006** (`.SYNC/_policies/library/P-006_sprachstufen.md`)
+   eine Sprachfassung, die laut **Policy P-006** (`<SYNC_DIR>/_policies/library/P-006_sprachstufen.md`)
    fuer seine Stufe Pflicht ist, oder ist eine vorhandene Fassung erkennbar veraltet — das zieht
    der WRITER-Schritt nach. P-006 in Kurzform: **Core-Set (DE+EN) ist Pflicht** fuer jedes
    veroeffentlichte Repo/katalogisierte Objekt (Repo: `README.md` EN + `README_de.md`; Skill:
@@ -259,7 +259,7 @@ Kombiniert mit /goal + /work-autonomous:
   SHA-256-Deduplizierung und Schreiber-Rückverfolgung (`folder-organization`).
 
 ### 1.1.0 (2026-08-19)
-- Ergaenzung aus einem live nachgereichten Zusatz zu T-20260819-461890468 (User, woertlich: "bis
+- Ergaenzung aus einem live nachgereichten Zusatz (User, woertlich: "bis
   zu einer uebersetzung nachzuziehen die noch nicht existiert soll auch zum skill gehoeren"):
   Rolle 2 (WRITER) bekommt einen fuenften Punkt, Uebersetzungs-Nachzug nach **Policy P-006**
   (Sprachstufen: Core-Set DE+EN Pflicht, Full/World nach und nach). Werkzeug ist der bereits
@@ -267,7 +267,7 @@ Kombiniert mit /goal + /work-autonomous:
   Dependency + "Verwandte Skills"-Eintrag ergaenzt.
 
 ### 1.0.0 (2026-08-19)
-- Erstversion aus Ticket T-20260819-461890468. Drei Rollen (Tasksolver/Writer/Maintainer) als
+- Erstversion. Drei Rollen (Tasksolver/Writer/Maintainer) als
   Abschnitte im Skill definiert, nachdem eine Volltextsuche ueber die Bibliothek bestaetigte, dass
   keine eigenstaendigen `tasksolver`/`writer`/`maintainer`-Skills existieren (sonst waere
   orchestriert statt dupliziert worden). Scope auf den aktiven Projektordner + Pipeline-Root-

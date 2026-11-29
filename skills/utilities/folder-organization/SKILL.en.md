@@ -193,7 +193,7 @@ avoid self-feeding loops.
    this deterministic priority order:
    - **(1) Canonical target cluster** over root storage or legacy duplicate folders,
    - **(2) Explicit date stamp in the filename** (`*_YYYY-MM-DD.*`) over undated shadow copies,
-   - **(3) Clean original name** over cloud/OneDrive conflict copies (`*-<HOST>-2..N.*`, `*(1).*`).
+   - **(3) Clean original name** over cloud conflict copies (`*-<HOST>-2..N.*`, `*(1).*`).
    Stage all remaining byte-identical copies and obsolete 1-line stub READMEs from dissolved legacy
    folders reversibly in the review trash (`_trash_review` / `fc_safe_delete`).
 2. **Stage B — Identical filename, but different SHA-256 hash:** Never overwrite or delete as a
@@ -216,11 +216,11 @@ rules continue writing to legacy paths or directly into the root:
 - **Update root control files:** Bring `CLAUDE.md`, `ARCHITECTURE.md` (including Mermaid lint),
   `README.md`/`LIESMICH.txt`, and `.MOVED.md` pointers up to the new cluster topology.
 - **Audit and patch active writers:** Search scripts, sidecar configs, scheduler definitions, and
-  global delivery rules (`USER.md`, `OneDrive/CLAUDE.md`) for references to the cleaned directory.
+  global delivery rules (`USER.md`, `<CLOUD_DIR>/CLAUDE.md`) for references to the cleaned directory.
   Point local writers to the new thematic clusters and eliminate dual "dated + undated" shadow
   writes, which inevitably trigger `*-HOST-2` cloud conflict copies.
 - **Cross-actor / cross-host order:** For writers on other hosts or managed by other agents, file an
-  explicit adjustment order in the shared sync channel (`.SYNC/agents/AUFTRAG_*.md`).
+  explicit adjustment order in the shared sync channel (`<SYNC_DIR>/agents/AUFTRAG_*.md`).
 
 **8c. Pitfalls on Windows & Cloud-Sync drives (NTFS / OneDrive):**
 - **NTFS case-insensitivity on folder renames:** Renaming a directory from `UPPERCASE` to
@@ -275,7 +275,7 @@ or sensitive context. A plan is not an executed cleanup.
 - Added two-stage duplicate resolution in step 7b: deterministic canonical priority for exact
   SHA-256 matches (target cluster → date stamp → clean original name over cloud conflict copies) vs.
   date/context disambiguation for same-name files with different hashes.
-- Added upstream writer back-propagation (root control files, local scripts/sidecars, `.SYNC`
+- Added upstream writer back-propagation (root control files, local scripts/sidecars, `<SYNC_DIR>`
   adjustment order) and Windows/OneDrive NTFS pitfalls (two-step case rename, staging empty folders
   on `WinError 5`, excluding dehydrated cache artifacts before SHA-256) in steps 8b and 8c.
 

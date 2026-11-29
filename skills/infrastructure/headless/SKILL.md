@@ -133,7 +133,7 @@ Nächster sinnvoller Schritt:
 - Sprachhinweis korrigiert
 
 ### 1.1.1 (2026-09-01)
-- Frontmatter nach Hauskonvention vervollständigt (T-20260830-412369231); Inhalt unverändert.
+- Frontmatter nach Hauskonvention vervollständigt; Inhalt unverändert.
 
 ### 1.1.0 (2026-07-28)
 - Persönliche Avatar-, Pfad-, Kommando- und Providerbindungen entfernt.

@@ -144,12 +144,12 @@ Une erreur d'architecture fréquente dans les flottes multi-applications consist
    - **Stations spécialisées orphelines (`Station Gap`) :** Si pour un rôle de pipeline indispensable (par ex. `ARTIST`, `SUBSYSTEM_SCOUT`, `SYSTEMS_DESIGNER`) la fréquence solo tombe à $F_{\text{solo}} = 0$ alors que le même rôle chez le fournisseur partenaire est également en pause ou archivé selon `automation-changes.log`, la tâche de maintenance doit réagir.
 2. **Réaction à une sous-couverture détectée (hypothèse `h9`) :**
    - Augmentation de la fréquence cron (`args[0]`) de la tâche sous-couverte sur un créneau libre de la grille harmonique à 8 créneaux (`:00, :07, :14, :20, :27, :35, :43, :51`), ou
-   - Activation d'essai d'une tâche spécialisée en pause, incluant la mise à jour de `STATUS-NOTIZ` et une entrée dans `OneDrive/.SYNC/automation-changes.log`.
+   - Activation d'essai d'une tâche spécialisée en pause, incluant la mise à jour de `STATUS-NOTIZ` et une entrée dans `<SYNC_DIR>/automation-changes.log`.
 3. **Archivage, mise en pause et `automation-changes.log` spécifiques au fournisseur :**
    - **Périmètre fournisseur :** Un archivage (`ARCHIVED`) ou une mise en pause (`PAUSED`) reste toujours limité au fournisseur concerné (afin de préserver la redondance et le basculement chez les autres fournisseurs).
-   - **Archiver depuis l'interface graphique (`--archive-delete <id>`) :** Les automatisations qui ne sont plus nécessaires sont retirées de l'interface en direct (`config.json` + 3 dossiers miroirs) et sauvegardées en `.prompt.txt` (fichier texte brut avec en-tête de justification), `.md` et `.json` sous `OneDrive/.SYNC/_archive/deleted_automations/<provider>/` (restaurables à tout moment via `--restore <id>`).
+   - **Archiver depuis l'interface graphique (`--archive-delete <id>`) :** Les automatisations qui ne sont plus nécessaires sont retirées de l'interface en direct (`config.json` + 3 dossiers miroirs) et sauvegardées en `.prompt.txt` (fichier texte brut avec en-tête de justification), `.md` et `.json` sous `<SYNC_DIR>/_archive/deleted_automations/<provider>/` (restaurables à tout moment via `--restore <id>`).
    - **Mettre en pause durablement / réactiver (`STATUS-NOTIZ`) :** Pour les automatisations mises en pause ou réactivées, le motif figure juste sous la ligne d'en-tête (`[TAG] | ZWECK: ... | STATUS-NOTIZ (PAUSIERT/REAKTIVIERT <Date> [Scope: <provider>]): <Motif> | AUFGABE: ...`), de sorte que le préfixe de nom/tag en début reste intact.
-   - **Journal commun (`OneDrive/.SYNC/automation-changes.log`) :** Tous les fournisseurs consignent chaque création, mise en pause, réactivation, changement de cadence et archivage avec justification dans `OneDrive/.SYNC/automation-changes.log` (miroir : `automatization-changes.log`).
+   - **Journal commun (`<SYNC_DIR>/automation-changes.log`) :** Tous les fournisseurs consignent chaque création, mise en pause, réactivation, changement de cadence et archivage avec justification dans `<SYNC_DIR>/automation-changes.log` (miroir : `automatization-changes.log`).
 
 ### 10. Matrice neutre de priorité et d'accomplissement objectifs-tâches v2.1 (`goal-task-priority-matrix`)
 
@@ -217,12 +217,12 @@ Découvrir si l'application permet de lister, créer, mettre à jour et vérifie
 
 ### 1.4.0 (2026-11-01)
 
-- **Modèle de priorité objectifs-tâches (priorisation à 2 axes et désambiguïsation des signaux GUI) :** Raccordement à `OneDrive/.SYNC/GOAL_TASK_PRIORITY_MODEL.md` (56 sous-tâches dédupliquées `T-01`–`T-56` en 12 clusters `C-01`–`C-12`), `OneDrive/.SYNC/priority_matrix.json` et `OneDrive/.SYNC/priority-change-log.txt` (priorité de cluster vs boost projet tel que `BACH = P0`, ainsi que matrice de diagnostic pour mise en pause GUI vs suppression GUI).
+- **Modèle de priorité objectifs-tâches (priorisation à 2 axes et désambiguïsation des signaux GUI) :** Raccordement à `<SYNC_DIR>/GOAL_TASK_PRIORITY_MODEL.md` (56 sous-tâches dédupliquées `T-01`–`T-56` en 12 clusters `C-01`–`C-12`), `<SYNC_DIR>/priority_matrix.json` et `<SYNC_DIR>/priority-change-log.txt` (priorité de cluster vs boost projet tel que `BACH = P0`, ainsi que matrice de diagnostic pour mise en pause GUI vs suppression GUI).
 
 ### 1.3.0 (2026-11-01)
 
 - **Détection de sous-couverture (Under-Coverage et résilience solo, hypothèse `h9`) :** Ajout de la vérification taille du pool cible vs fréquence journalière solo ($T_{\text{cycle,solo}}$), équilibre producteur-consommateur et stations de pipeline orphelines.
-- **Système de cycle de vie spécifique au fournisseur :** Archivage texte/JSON retirant de l'interface graphique (`--archive-delete` / `--restore`), `STATUS-NOTIZ` sous l'en-tête `[TAG] | ZWECK:` et journal inter-fournisseurs commun `OneDrive/.SYNC/automation-changes.log`.
+- **Système de cycle de vie spécifique au fournisseur :** Archivage texte/JSON retirant de l'interface graphique (`--archive-delete` / `--restore`), `STATUS-NOTIZ` sous l'en-tête `[TAG] | ZWECK:` et journal inter-fournisseurs commun `<SYNC_DIR>/automation-changes.log`.
 
 ### 1.2.0 (2026-10-31)
 

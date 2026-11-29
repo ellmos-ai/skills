@@ -1,4 +1,4 @@
-"""Tests fuer check_language_parity.py (T-20260926-967984806)."""
+"""Tests fuer check_language_parity.py."""
 from __future__ import annotations
 
 from pathlib import Path

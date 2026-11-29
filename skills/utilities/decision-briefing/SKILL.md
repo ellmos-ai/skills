@@ -118,7 +118,7 @@ Am Ende des Briefings:
 ### Technische Referenztabelle (nur für Buchung & Audit)
 | Nummer | Klartext-Titel | Empfehlung | Ticket-ID / D-Nummer | Quelle / Pfad |
 |---|---|---|---|---|
-| E01 | Hermes-Sprachunterstützung | A | T-20260913-989062143 | hermes-agent |
+| E01 | Hermes-Sprachunterstützung | A | T-YYYYMMDD-NNNNNNNNN | hermes-agent |
 ```
 
 Regeln für gute Optionen:
@@ -285,7 +285,7 @@ python scripts/render_briefing.py daten.json --format md --repair
 - Sprachhinweis korrigiert
 
 ### 1.5.0 (2026-11-15)
-- Formular ohne Ordnerdialog speichern: `scripts/formular/serve_form.py` (lokaler Speicherdienst auf 127.0.0.1, nur Standardbibliothek) öffnet das Formular im normalen Edge und schreibt die Antwort selbst; Anleitung zum Öffnen und Speichern im Formular-Abschnitt, Rückfall ohne Python bleibt (Download-Links, Text, Ordnerdialog zuletzt). Anlass: Ticket T-20261115-242335144.
+- Formular ohne Ordnerdialog speichern: `scripts/formular/serve_form.py` (lokaler Speicherdienst auf 127.0.0.1, nur Standardbibliothek) öffnet das Formular im normalen Edge und schreibt die Antwort selbst; Anleitung zum Öffnen und Speichern im Formular-Abschnitt, Rückfall ohne Python bleibt (Download-Links, Text, Ordnerdialog zuletzt). Anlass:.
 ### 1.4.0 (2026-11-09)
 - Bild-Modi für Formular-Briefings dokumentiert (`bilder_modus` in `form.schema.json` / `build_form.py` von `decision-draw`): `serie` (Standard, 1–12 Bilder), `polaroid` (2–12 Bilder, exakt 1 Bild je Option mit Buchstaben A, B, C... für visuelle Variantenwahlen) und `swipe` (1–60 Bilder zur sequenziellen Ja/Nein/Rückfrage-Massenprüfung mit Bestätigungsübersicht).
 - Avatar-Vorhersage: Badge wird erst nach getroffener Wahl sichtbar (kein kognitiver Vorab-Anker).
@@ -298,7 +298,7 @@ python scripts/render_briefing.py daten.json --format md --repair
 - Regel 9 „Speichern hängt nie von einem Dialog ab“ ergänzt (Download-Links, Text zum Kopieren, Zwischenstand, ehrliche Erfolgsmeldung); Referenzimplementierung und Tests in `decision-draw`.
 
 ### 1.2.0 (2026-09-18)
-- Stilregel für verständliche Entscheidungstexte verankert (T-20260913-883789445, Nutzeranweisung 2026-09-13):
+- Stilregel für verständliche Entscheidungstexte verankert (Nutzeranweisung 2026-09-13):
   - Keine kryptischen Ticketnummern, D-Kennungen oder Pfade im sichtbaren Fragetext.
   - Dreiklang in Ich-Form (Lage, „Ich mache …“, Rückfall) für Kontext und Empfehlung.
   - Sprechende Klartext-Titel je Entscheidungspunkt; Antwortformate um Klartext und Gesamtabnahme erweitert.

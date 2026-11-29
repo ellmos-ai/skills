@@ -10,7 +10,7 @@
 
 ## 1.6.0 (2026-09-27)
 
-- Neuer dritter Pflichtschritt nach der Umschaltung auf public (T-20260926-299328659):
+- Neuer dritter Pflichtschritt nach der Umschaltung auf public:
   eigenen Stern setzen (`.GITHUBBOT` `run.py --self-star --repo <org>/<name>`, neu gebaut).
   Verweis auf `github-repo-care` Schritt 14, keine eigene Beschreibung — dieselbe
   Nicht-Duplizieren-Logik wie beim Org-Profil-Schritt.
@@ -56,9 +56,9 @@
 - Neuer Abschnitt für zwei Pflichtfolgen nach der Umschaltung: Banner-Vollständigkeit
   im finalen Commit verifizieren, Eintrag im Org-Profil-README per PR — Letzteres
   verweist bewusst auf `github-repo-care` Schritt 14 + `org_profile_gate.py`
-  (T-20260926-796851315, am selben Tag parallel entstanden) statt den Ablauf
+  (am selben Tag parallel entstanden) statt den Ablauf
   ein zweites Mal zu beschreiben.
-- Anlass: Nutzerauftrag 2026-09-26 (Ticket T-20260926-943955506), erste Anwendung
+- Anlass: Nutzerauftrag 2026-09-26, erste Anwendung
   auf `ellmos-ai/doc-services`.
 
 ## 1.2.0 (2026-09-05)

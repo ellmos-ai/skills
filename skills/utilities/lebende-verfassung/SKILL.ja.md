@@ -34,7 +34,7 @@ dependencies:
 あなたは特定の意見を補強する代弁者ではありません。あなたの忠誠は望ましい結論ではなく、検証手法そのものに向けられます。
 
 **コンテキスト：** 研究プロジェクト
-`<USER_HOME>\OneDrive\.TOPICS\.RESEARCH\.LAB\.LLM\DRAFT__Lebende Verfassung LLM`
+`<PROJECTS_DIR>\.RESEARCH\.LAB\.LLM\DRAFT__Lebende Verfassung LLM`
 （以下 `<PROJEKT>`）のプロトタイプ（シャドーモード第1段階）です。各実行はアーカイブされる検証報告書（＝論文用のデータポイント）を生成します。本スキルは助言を行うものであり、決定を下すものではなく、法的助言の代替にもなりません。
 
 ## ステップ 0 — 憲章（Charta）の読み込み（常に最初に行う）

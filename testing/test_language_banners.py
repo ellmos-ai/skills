@@ -1,6 +1,6 @@
 """Lint: Sprachhinweise (Banner) in SKILL*.md muessen zur Dateisprache und zum Text passen.
 
-Hintergrund und Regeln: fix_language_banners.py (T-20261122-838934534).
+Hintergrund und Regeln: fix_language_banners.py.
 """
 
 from __future__ import annotations

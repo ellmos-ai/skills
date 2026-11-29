@@ -1,7 +1,7 @@
 {
   "zweck": "Bekannte und begruendete Abweichungen vom Sprachstandard (SKILL.md deutsch, SKILL.en.md englisch).",
   "regel": "Eine Ausnahme ohne Grund ist ein Fehler, kein Zustand. Eintraege mit temporaer=true sind offene Reparaturen, keine Dauerloesung. Klasse 'offen-en' ist die Gegenrichtung: dort wurde die englische Fassung mit der deutschen ueberschrieben -- vom Sprach-Gate am 2026-08-23 entdeckt, nicht vom urspruenglichen Befund. Feld 'aspekte' begrenzt eine Ausnahme auf body, en-datei oder description; fehlt es, gilt sie wie bisher fuer alles. Klasse 'offen-description' ist die dritte Richtung: SKILL.md deutsch, description englisch -- am 2026-08-24 beim Deployment-Lauf entdeckt. Skills, die es nur lokal gibt (privat/gitignoret), gehoeren ausschliesslich in language_baseline.local.json -- eine Ausnahme hier waere ein Eintrag fuer einen Skill, den dieses Repo gar nicht enthaelt, und wuerde seine Existenz oeffentlich beschreiben. Blinder Fleck des Gates: SKILL.de.md wird nicht geprueft (nur SKILL.md und SKILL.en.md).",
-  "quelle": "Sprachbruch durch i18n-Lauf 6a2d333 (2026-07-30), Ticket T-20260823-180248572",
+  "quelle": "Sprachbruch durch i18n-Lauf 6a2d333 (2026-07-30)",
   "stand": "2026-08-24",
   "ausnahmen": [
     {

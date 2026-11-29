@@ -109,7 +109,7 @@ Ausführungsfehler, ausfallende APIs oder Sackgassen aus.
 - **Heuristische Regel:** Notabschaltung ausführen:
   1. Alle selbst erworbenen Datei- und Git-Sperren freigeben
      (`python -m workflowhooker check`).
-  2. Aktuellen Teilzustand in `.SYNC/SURVIVAL_STATE.json` oder
+  2. Aktuellen Teilzustand in `<SYNC_DIR>/SURVIVAL_STATE.json` oder
      `AUTOMATIONS-MEMORY.md` speichern.
   3. Vorfall in `ANTIGRAVITY-LOG.txt` protokollieren.
   4. Mit einer umsetzbaren Zusammenfassung für Nutzer oder Orchestrator sauber

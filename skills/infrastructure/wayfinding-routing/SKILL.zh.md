@@ -85,7 +85,7 @@ The **Wayfinding-Routing** skill（也称为 **`survival-routing`**、**`dead-re
 - **触发条件：** 达到执行限制、检测到无限循环，或发生严重系统锁错误。
 - **启发式规则：** 执行紧急关机序列：
   1. 释放所有已获取的文件锁和 Git 锁（`python -m workflowhooker check`）。
-  2. 将当前的阶段性状态保存至 `.SYNC/SURVIVAL_STATE.json` 或 `AUTOMATIONS-MEMORY.md`。
+  2. 将当前的阶段性状态保存至 `<SYNC_DIR>/SURVIVAL_STATE.json` 或 `AUTOMATIONS-MEMORY.md`。
   3. 将事件记录在 `ANTIGRAVITY-LOG.txt` 中。
   4. 为用户或协调器（orchestrator）提供包含可操作摘要的干净退出。
 

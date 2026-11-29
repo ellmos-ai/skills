@@ -28,9 +28,8 @@ die zwei oben beschriebenen Bruchmuster. Es ist keine vollstaendige
 YAML-Engine und erkennt keine beliebige Fehlform -- fuer diesen Zweck reicht
 das nicht, war aber auch nie das Ziel.
 
-Dieses Skript ist bewusst wiederverwendbar an drei Stellen gedacht (Ticket
-T-20260927-518399776, Nutzerwunsch): (1) als CI-/Pre-Commit-Gate in diesem
-Repo, (2) als Vorabpruefung in `skill_sync.py deploy` (OneDrive-Mirror,
+Dieses Skript ist bewusst wiederverwendbar an drei Stellen gedacht (Nutzerwunsch): (1) als CI-/Pre-Commit-Gate in diesem
+Repo, (2) als Vorabpruefung in `skill_sync.py deploy` (Bibliotheks-Mirror,
 bricht das Deployment eines kaputten Skills ab statt ihn live zu schalten),
 (3) als Pruefschritt im Skill `repo-publish-check`.
 
@@ -47,7 +46,7 @@ Aufruf:
         erneut; eine Datei, die auch nach dem Fix nicht sauber ist, wird als
         Fehler gemeldet statt still "repariert".
     ... --repo <pfad>
-        Andere Wurzel als dieses Skript pruefen (z. B. der OneDrive-Mirror).
+        Andere Wurzel als dieses Skript pruefen (z. B. der Bibliotheks-Mirror).
 """
 from __future__ import annotations
 
@@ -97,7 +96,7 @@ def skills_ohne_ausloeser(repo: Path) -> list[str]:
             ohne.append(str(md.parent.relative_to(repo)).replace("\\", "/"))
     return sorted(ohne)
 
-# Hinweis, kein Fehler (2026-11-15, T-20261115-110755565): Die Skill-Liste kuerzt jeden Eintrag (hier 300 Zeichen
+# Hinweis, kein Fehler (2026-11-15): Die Skill-Liste kuerzt jeden Eintrag (hier 300 Zeichen
 # eingestellt, Standard 1536) und laesst bei Ueberlauf ganze Beschreibungen weg, zuerst die der am seltensten
 # aufgerufenen Skills. Ein Ausloeser, der erst hinter dem Fenster steht, erreicht das Modell dann nicht. Quelle:
 # code.claude.com/docs/en/skills (Abschnitt "Skill descriptions are cut short"). Regel: docs/CONVENTIONS.md.

@@ -28,7 +28,7 @@ provenance: {'origin': 'bach', 'origin_path': 'MODULAR_AGENTS/ResearchAgent', 'o
 # Research Agent (Deutsch)
 
 Diese Fassung ist der zentrale Paketursprung. Innerhalb von
-`<OneDrive>/.TOPICS/.RESEARCH` gilt die aktuelle Projekt- und
+`<PROJECTS_DIR>/.RESEARCH` gilt die aktuelle Projekt- und
 Research-Pipeline als Autorität; der mitgelieferte PubMed/arXiv-Code ist nur
 ein optionales Recherchewerkzeug.
 
@@ -57,7 +57,7 @@ Bibliografiedateien zu lesen. Bei Widersprüchen gilt fail-closed.
   Entscheidungen, gegebenenfalls Fable-Plan, Locks, Konfliktkopien und
   Livezustand prüfen.
 - BACH/BYUM-Holds und Ablauf ausschließlich mit `fc_get_time` belegen.
-- In OneDrive FileCommander für Navigation, Reads, Metadaten, Checksums,
+- Im Cloud-Ordner FileCommander für Navigation, Reads, Metadaten, Checksums,
   Cloud-Locks und Ausführung verwenden. Vor Writes eng locken, fremde Locks
   und Änderungen bewahren, am Ende nur den eigenen Lock entfernen.
 - Produkt-/Fachentscheidungen, Cooldowns, fehlende kanonische Klone,
@@ -178,7 +178,7 @@ agent = ResearchAgent(use_bach=True)  # Optional BACH integration
 
 ### 0.2.0 (2026-08-22)
 - Projekt- und Pipeline-Autorität vor generischen Suchskripten verankert
-- Live-Gates, OneDrive-/Lock-Regeln und Current-Pointer aufgenommen
+- Live-Gates, Cloud-/Lock-Regeln und Current-Pointer aufgenommen
 - Primärquellen-/PDF-Nachweise, Claim-Grenzen und bilinguale Prüfungen ergänzt
 - Compute-, Upload-, Register- und Closeout-Gates fail-closed festgeschrieben
 

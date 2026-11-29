@@ -126,7 +126,7 @@ Routing-Tabelle bei Familienänderung aktualisieren (Subskill `skill-family-care
 ### 0.6.0 (2026-08-19)
 - Routing-Zeile für neuen Skill paveman ("Regel-/Gedächtnisdatei kürzen, ohne Inhalt zu
   verändern"): dünner Wrapper um das bereits installierte, deterministische Kürzungs-Modul
-  `paveman` (T-20260819-213392123); Abgrenzung zu `knappform` (LLM-Sprechstil statt Datei-Edit).
+  `paveman`; Abgrenzung zu `knappform` (LLM-Sprechstil statt Datei-Edit).
 
 ### 0.5.0 (2026-08-19)
 - Routing-Zeile für neuen Skill tidy-up ("Projekt nach Sitzungsende aufräumen": einmaliger
@@ -140,7 +140,7 @@ Routing-Tabelle bei Familienänderung aktualisieren (Subskill `skill-family-care
 
 ### 0.3.0 (2026-08-18)
 - Routing-Zeile für neuen Skill file-collect-sort-action ("Dateien regelbasiert einsammeln/
-  sortieren", Erkennung der geparkten f-csa-Trigger-Sätze aus T-20260818-916568570).
+  sortieren", Erkennung der geparkten f-csa-Trigger-Sätze).
 - Nachgezogen: Routing-Zeile für reissverschluss-merge fehlte in der Quelle des Skills-Repos
   (nur im Deployment `~/.claude/skills/` vorhanden) — Drift beim Bearbeiten aufgefallen und
   hier wiederhergestellt, damit ein künftiger Deploy sie nicht überschreibt.

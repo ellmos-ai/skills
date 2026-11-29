@@ -1,5 +1,5 @@
 """Selbstkenntnis + Verortungs-Check fuer die vier Quellen der Exhaustion-Kette
-(work-autonomous, Ebene 2, Ticket T-20260815-205101335).
+(work-autonomous, Ebene 2).
 
 Der Skill selbst bleibt in erster Linie ein Protokoll-Dokument, das ein Modell
 liest und mit seinen eigenen Werkzeugen befolgt -- kein Daemon, keine eigene
@@ -151,7 +151,7 @@ def format_blind_signal(checks: list[LocationCheck]) -> str:
 
 
 def intake_gate_blocks_stop(inbox_open_count: int) -> bool:
-    """TICKET-MASTER-Intake-Gate (SKILL.md, Ebene 1, Ticket T-20260902-729068782).
+    """TICKET-MASTER-Intake-Gate (SKILL.md, Ebene 1).
 
     Nur relevant, wenn ueberhaupt ein Ticketsystem (`_TICKETS/`) Teil des
     Kontexts ist -- Sitzungen ohne Ticketsystem rufen diese Funktion nicht

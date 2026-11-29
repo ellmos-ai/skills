@@ -237,7 +237,7 @@ Written completion reports, evidence files and receipts (`Speicherbereinigung_*`
 e.g. `<Date>_Speicherbereinigung_<HOST>.md`, `*_Evidenz.json`, `*_Receipts.jsonl`)
 must be stored in the matching topic folder under `.USR`:
 
-- **Canonical storage path:** `<OneDrive>\.USR\docs\system-und-betrieb\speicherbereinigung\Speicherbereinigung_*`
+- **Canonical storage path:** `<USER_DOCS>\docs\system-und-betrieb\speicherbereinigung\Speicherbereinigung_*`
   (legacy paths `.USR\SYSTEM\Speicherbereinigung\` and `.USR\docs\SYSTEM\Speicherbereinigung\` have been retired).
 - **No flat root delivery:** Never store reports and receipts directly flat in the
   `.USR` root (delivery rule according to `ARCHITECTURE.md` and `avatar/USER.md`).
@@ -299,7 +299,7 @@ reported. The weekly run is done by the task `SOFTWARE-BuildJunk-Janitor`.
 
 ### 1.2.0 (2026-10-25)
 
-- Report and receipt storage (`Speicherbereinigung_*`) updated from flat `.USR` root to topic folder `.USR\SYSTEM\Speicherbereinigung\` (Ticket T-20261107-534781331).
+- Report and receipt storage (`Speicherbereinigung_*`) updated from flat `.USR` root to topic folder `.USR\SYSTEM\Speicherbereinigung\`.
 - Added `prune_ephemeral.py` (review sandboxes and `%TEMP%`), created during the storage emergency of 25 Oct (C: at 0 GB); self-test and pytest cases added.
 - `clean_flutter_builds.py`: the default is now a dry run, deleting needs `--apply`.
 - Review sandbox hygiene (three-stage hardening): extended `scripts/prune_ephemeral.py` with `owner.json` (`expires_at`, `canonical_repo`), `closeout.json` (immediate release after review completion), worktree/`alternates` resolution, and chain-clone dependency protection (`ketten-abhaengig`); added `scripts/review_sandbox.py` for `--no-hardlinks`-free sandbox creation (`worktree`/`shared`) and immediate closeout.

@@ -143,7 +143,7 @@ es bis 2026-08-15 noch keinen registrierten `source-resolver`-Provider; sie übe
 befragen hätte nur `unavailable` gemeldet, unabhängig davon, ob Gardener/USMC echt installiert
 sind. Läuft identisch mit und ohne installiertes `grounding-seed`.
 
-**Update 2026-08-25 (K3=C, `T-20260825-342866657`):** Die Lücke ist geschlossen — `source-resolver`
+**Update 2026-08-25 (K3=C):** Die Lücke ist geschlossen — `source-resolver`
 registriert `memory.organic` (Gardener) und `memory.curated` (USMC) jetzt beide als Stufe-1-Rolle
 mit demselben CLI-Präsenzcheck (`shutil.which("gardener")`/`shutil.which("usmc")`), den dieses
 Skript bisher selbst hardcodiert. `exhaustion_check.py` ist deshalb NICHT sofort umgebaut worden
@@ -263,7 +263,7 @@ gesetztes `exhausted`/`blind` würde dann NIE neu geprüft, selbst wenn später 
 installiert oder `_control-center/_CONTROL/_DECISIONS/` angelegt wird. Der Verfügbarkeits-Baustein behebt
 das gezielt: Ändert sich, WELCHE Rollen unavailable sind (eine Quelle kommt hinzu oder fällt weg),
 ändert sich der Fingerprint automatisch — der Guard erkennt es beim nächsten Aufruf und fährt die
-Kette neu. Das ist „Verpflanzung" im Sinne der Grounding-Metapher (T-20260815-371628859): ein
+Kette neu. Das ist „Verpflanzung" im Sinne der Grounding-Metapher: ein
 Umgebungswechsel löst eine neue Suche aus, ohne dass irgendjemand den Guard manuell zurücksetzen
 müsste.
 
@@ -323,7 +323,7 @@ vorliegt.
 `exhausted` heißt „ich habe alles geprüft, was zu prüfen war — die Arbeit ist fertig". `blind` heißt
 „mir fehlt Infrastruktur, um überhaupt zu prüfen — das ist kein Arbeitsstand, sondern eine Lücke".
 Ein `/loop`/`/goal`-Konstrukt, das beide gleich behandelt (Loop endet so oder so), darf sie dem
-Nutzer nicht gleich MELDEN — sonst verschwindet genau die Information, die T-20260815-205101335
+Nutzer nicht gleich MELDEN — sonst verschwindet genau die Information, die der damalige Prüfauftrag
 eingefordert hat.
 
 ## Verhältnis zu anderen Skills
@@ -364,7 +364,7 @@ Tick 4 (2 Minuten später, z. B. durch erneuten Loop-Trigger):
         → Kette NICHT erneut gefahren.
         → WORK-AUTONOMOUS: STOP (guard, exhausted unchanged since T1)
 
-Gegenbeispiel — System OHNE Gardener/USMC (der Kernfall aus T-20260815-205101335):
+Gegenbeispiel — System OHNE Gardener/USMC (der Kernfall):
 Tick 1: Nichts sichtbar. Selbstkenntnis-Prüfung: decisions.ledger verortet (leer, empty),
         memory.organic/memory.curated NICHT verortet (CLI fehlt) → unavailable,
         user.model verortet (empty).
@@ -381,8 +381,7 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
 ## Changelog
 
 ### 1.6.0 (2026-11-22)
-- Umsetzung der am 2026-11-21 per Avatar-Entscheidung bestätigten Folgeschritt-Regel (`T-20261115-774992728`,
-  Analyse `AUTORITAET-UND-ABSICHT_ANALYSE_2026-11-15.md` §4.1 Punkte a–f):
+- Umsetzung der am 2026-11-21 per Avatar-Entscheidung bestätigten Folgeschritt-Regel (Analyse `AUTORITAET-UND-ABSICHT_ANALYSE_2026-11-15.md` §4.1 Punkte a–f):
   - Neues Ebene-1-**Gate gegen die Autoritätswüste** vor jeder `USER/`-Einstufung, Sammelvorlage oder
     Rückfrage, inkl. Verweis auf `open-ocean` (`ocean authority check` / `tools/escalation_ladder.py`).
   - Neue Abgrenzungszeile „gedeckter Folgeschritt“ vor `USER/*`; `USER/*`-Zeile, Sonderfall-Bündelung
@@ -390,7 +389,7 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
     erweitert; Kettenschritt 1 um die Frage nach gesetzten Zielen in dieser Sitzung ergänzt.
 
 ### 1.5.1 (2026-09-09)
-- T-20260909-282509082: Der dokumentierte Fallback für `decisions.ledger` und `user.model` folgt dem belegten Control-Center-Umzug nach `_CONTROL/_DECISIONS` und `_CONTROL/_USER-MIND`. Resolver-Vorrang und das fail-closed Verhalten bleiben unverändert.
+- Der dokumentierte Fallback für `decisions.ledger` und `user.model` folgt dem belegten Control-Center-Umzug nach `_CONTROL/_DECISIONS` und `_CONTROL/_USER-MIND`. Resolver-Vorrang und das fail-closed Verhalten bleiben unverändert.
 
 ### 1.5.0 (2026-09-09)
 - P-018: Wichtige neu erzeugte und dauerhaft gespeicherte Arbeitsberichte, Handoffs und Receipts
@@ -400,7 +399,7 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
   READMEs und Altdateien bleiben von pauschalem oder rückwirkendem Stempeln ausgenommen.
 
 ### 1.4.0 (2026-09-03)
-- Minimal-invasive Ergänzung aus Ticket T-20260902-729068782: neues
+- Minimal-invasive Ergänzung: neues
   **TICKET-MASTER-Intake-Gate** in Ebene 1 (Vorrang vor `ACTIONABLE`/`BLOCKED`/`WAITING`) — nur
   relevant, wenn ein Ticketsystem Teil des Kontexts ist. Solange `INBOX/` (inklusive formloser
   Einträge) nicht vollständig triagiert ist, darf kein `NO_WORK`/Erschöpfungssignal/Guard-STOP
@@ -413,7 +412,7 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
   offener INBOX, gibt frei bei leerer INBOX).
 
 ### 1.3.0 (2026-08-19)
-- Minimal-invasive Ergänzung aus Ticket T-20260819-461890468 (neuer Skill `tidy-up`): Ebene 1
+- Minimal-invasive Ergänzung (neuer Skill `tidy-up`): Ebene 1
   bekommt eine zusätzliche, eigenständige Quelle — „fällige `tidy-up`-Läufe des aktiven Projekts"
   (Tasksolver+Writer+Maintainer-Durchlauf, siehe Skill `tidy-up`). Kein neuer Kettenschritt, keine
   Änderung an Ebene 2/Guard/Abbruchsignal — `tidy-up` prüft seine eigene Fälligkeit selbst über ein
@@ -424,11 +423,11 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
   Vier-Schritt-Erschöpfungskette oder den Guard — Ebene 2 bleibt unverändert.
 
 ### 1.2.0 (2026-08-15)
-- Retrofit aus Ticket T-20260815-205101335 (Prüfauftrag: „prüfe ob die Lösung dort in Verbindung
+- Retrofit (Prüfauftrag: „prüfe ob die Lösung dort in Verbindung
   mit der Grounding-Metapher trägt", Befund am ausgelieferten Skill: sie trug in drei Punkten, aber
   NICHT in der Unterscheidung „befragt und leer" vs. „konnte gar nicht befragt werden" — Kette
   meldete `STOP (exhausted)` auch auf Systemen ohne Gardener/USMC/`_DECISIONS`, ohne das je geprüft
-  zu haben. Erster echter Anwendungsfall von `grounding-seed`, Ticket T-20260815-371628859).
+  zu haben. Erster echter Anwendungsfall von `grounding-seed`).
 - **Selbstkenntnis ergänzt:** vier deklarierte Bedarfe (`decisions.ledger`, `memory.organic`,
   `memory.curated`, `user.model`) vor der Kette, statt an vier fest benannten Orten blind zu suchen.
 - **Jeder Kettenschritt (2–4) meldet found | empty | unavailable** statt eines binären Ergebnisses
@@ -456,12 +455,12 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
   verwischt hätte. Ohne installiertes `grounding-seed` läuft der dokumentierte Fallback identisch.
 
 ### 1.1.0 (2026-08-15)
-- Referenz-Retrofit aus Ticket T-20260815-385400870: Schritt 2 (Entscheidungsregister) löst
+- Referenz-Retrofit: Schritt 2 (Entscheidungsregister) löst
   seinen Ort jetzt über die Rolle `decisions.ledger` auf (`source_resolver.resolve(...)`, Modul
   `source-resolver`), statt ihn hart zu verdrahten — mit dokumentiertem Fallback auf den bisherigen
   Pfad, falls der Resolver nicht installiert ist. Funktionsverhalten unverändert.
 
 ### 1.0.0 (2026-08-15)
-- Erstversion aus Ticket T-20260815-522639345: Zwei-Ebenen-Betriebsmodell, Vier-Schritt-Prüfkette,
+- Erstversion: Zwei-Ebenen-Betriebsmodell, Vier-Schritt-Prüfkette,
   Abgrenzungstabelle nach `ticket-master`-Kategorien, USMC-gestützter Guard gegen Endlosschleifen,
   eindeutiges Abbruchsignal für `/loop`/`/goal`-Konstruktionen.

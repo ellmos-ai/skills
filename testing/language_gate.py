@@ -19,7 +19,7 @@ Nicht jeder englische Skill ist ein Fehler. Manche sind bewusst englisch
 angelegt (publizierbare, nutzerneutrale Kerne wie `build-your-users-mind`),
 andere sind Fremdmaterial. Solche Faelle gehoeren mit Begruendung in
 `testing/language_baseline.json` -- eine Ausnahme ohne Grund ist ein Fehler,
-kein Zustand (dieselbe Regel wie bei den Policy-Adoptionen in `.SYNC`).
+kein Zustand (dieselbe Regel wie bei den Policy-Adoptionen im gemeinsamen Sync-Verzeichnis).
 
 Aufruf:  PYTHONIOENCODING=utf-8 python testing/language_gate.py
 Exit 0 = keine unerklaerten Abweichungen.

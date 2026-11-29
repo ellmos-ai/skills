@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_language_parity.py -- Schritt 0 von bilingual-doc-sync (T-20260926-967984806).
+"""check_language_parity.py -- Schritt 0 von bilingual-doc-sync.
 
 Findet Markdown-/HTML-Links/URLs, die nur in einer Teilmenge der uebergebenen
 Sprachfassungen eines Dokuments vorkommen. Links sind ein robuster,
@@ -17,7 +17,7 @@ in keiner anderen Fassung steht.
 ## lang-only-Markierung
 
 Nicht jeder einsprachige Inhalt ist ein Fehler -- manches gilt bewusst nur fuer
-eine Zielgruppe (Nutzerkorrektur T-20260926-967984806: derselbe Skills-宝-Link
+eine Zielgruppe (Nutzerkorrektur: derselbe Skills-宝-Link
 ist fuer DE/ES/JA/RU-Leser:innen irrelevant; ihn in alle sechs Fassungen zu
 uebersetzen war selbst der Fehler). Ein Block wird mit
 `<!-- lang-only: <code>[,<code>...] --> ... <!-- /lang-only -->` markiert

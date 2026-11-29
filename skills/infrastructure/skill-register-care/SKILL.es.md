@@ -43,7 +43,7 @@ Mantiene el **registro** libre de desviaciones. El registro consta de tres artef
 
 - `~/.claude/skills/code-skill-index/references/catalog-*.md` (catálogos de categoría)
 - el índice de habilidades (lista maestra)
-- `<USER_HOME>\OneDrive\.USR\SKILL-MAP.md` (mapa de familias y enrutamiento)
+- `<USER_DOCS>\SKILL-MAP.md` (mapa de familias y enrutamiento)
 
 ## Procedimiento de verificación de desvío (Drift-Check)
 

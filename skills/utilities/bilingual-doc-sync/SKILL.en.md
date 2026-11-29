@@ -54,7 +54,7 @@ similar). The original workflow only knew "enter it in EN or DE, then ship to al
 case for content that exists in only one version. Reference case: `ellmos-ai/skills` PR #1
 added a Chinese-language discovery link only to README.md; a later history rewrite lost it
 again because no step checked whether content exists that has no counterpart in any other
-version (T-20260926-967984806).
+version.
 
 - **Check, don't assume:** Before the actual alignment (Step 3), diff against the last
   known synchronized state (or directly against the other versions) and specifically look
@@ -78,7 +78,7 @@ version (T-20260926-967984806).
   (a) **translate and adopt into ALL versions** — the normal case for generally relevant
   content;
   (b) **deliberately scoped to one/several language(s)** ("lang-only") — when the content
-  only applies to that audience (reference case T-20260926-967984806: a Chinese-language
+  only applies to that audience (reference case: a Chinese-language
   discovery link is not relevant to DE/ES/JA/RU readers; translating it into all six
   versions was itself the mistake — user correction after the first version of this step).
   Marker: **`<!-- lang-only: <code>[,<code>...] --> … <!-- /lang-only -->`** (HTML comment,
@@ -197,7 +197,7 @@ Task: "Check if the paper in DE and EN is synchronized."
   `README_zh-CN.md` and `README_zh_CN.md` both yield `zh-cn`.
 
 ### 1.2.0 (2026-09-26)
-- Added Step 0 "Detect Single-Language Content" (T-20260926-967984806): divergence can be
+- Added Step 0 "Detect Single-Language Content": divergence can be
   new, not-yet-propagated content rather than staleness; three ways out (translate
   everywhere / mark lang-only / escalate as conflict), never silent deletion. New
   `<!-- lang-only: <code> -->` marker for content deliberately scoped to an audience.

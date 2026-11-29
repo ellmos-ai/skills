@@ -54,7 +54,7 @@ Execute Community Outreach cycle in workspace <workspace_path>:
 Run `python <workspace_path>/outreach_runner.py --workspace <workspace_path> --full-run --json`.
 Treat `needs-action` as an expected hand-off state, never as publication success.
 Verify integrity of USECASES.md, POST-EINGANG.md, and POSTVERZEICHNIS.md.
-Report execution summary to .SYNC/automation-logging/.
+Report execution summary to <SYNC_DIR>/automation-logging/.
 ```
 
 ---

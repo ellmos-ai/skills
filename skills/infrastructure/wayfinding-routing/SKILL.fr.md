@@ -74,6 +74,6 @@ Elle dote les agents d'heuristiques de repérage proactives pendant l'exécution
 - **Déclencheur (Trigger):** Les limites d'exécution sont atteintes, une boucle infinie est détectée ou une erreur critique survient.
 - **Règle Heuristique:** Exécuter la séquence d'arrêt d'urgence:
   1. Libérer tous les verrous de fichiers et git acquis (`python -m workflowhooker check`).
-  2. Enregistrer l'état partiel actuel dans `.SYNC/SURVIVAL_STATE.json` ou `AUTOMATIONS-MEMORY.md`.
+  2. Enregistrer l'état partiel actuel dans `<SYNC_DIR>/SURVIVAL_STATE.json` ou `AUTOMATIONS-MEMORY.md`.
   3. Consigner l'incident dans `ANTIGRAVITY-LOG.txt`.
   4. Quitter proprement avec un résumé exécutable pour l'utilisateur ou l'orchestrateur.

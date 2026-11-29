@@ -139,7 +139,7 @@ class ReadmeLanguageLinkGateTests(unittest.TestCase):
 
 
 class SkillBodyLinkGateTests(unittest.TestCase):
-    """T-20260927-518399776 (PR #48 review): wayfinding-routing linked
+    """Review fix (PR #48 review): wayfinding-routing linked
     `../likelihood-routing/SKILL.md`, a private-only skill not tracked in
     this repo -- a dead link to a private skill, undetected because the
     README-only gate never looked inside SKILL*.md bodies."""
@@ -163,7 +163,7 @@ class SkillBodyLinkGateTests(unittest.TestCase):
                 encoding="utf-8",
             )
             _git_add(root, "skills/infrastructure/wayfinding-routing/SKILL.md")
-            # The private skill exists on disk (as it would in the OneDrive
+            # The private skill exists on disk (as it would in the private
             # library) but is deliberately never git-added.
             private_dir = root / "skills/infrastructure/likelihood-routing"
             private_dir.mkdir(parents=True)

@@ -119,7 +119,7 @@ At the end of the briefing:
 ### Technical reference table (for booking & audit only)
 | Number | Human-readable title | Recommendation | Ticket ID / D-Number | Source / Path |
 |---|---|---|---|---|
-| E01 | Hermes voice support | A | T-20260913-989062143 | hermes-agent |
+| E01 | Hermes voice support | A | T-YYYYMMDD-NNNNNNNNN | hermes-agent |
 ```
 
 Rules for good options:
@@ -285,7 +285,7 @@ python scripts/render_briefing.py data.json --format md --repair
 - Language notice corrected
 
 ### 1.5.0 (2026-11-15)
-- Save the form without a folder dialog: `scripts/formular/serve_form.py` (local save service on 127.0.0.1, standard library only) opens the form in the user's normal Edge and writes the answer itself; opening and saving instructions are in the form section, the fallback without Python stays (download links, text, folder dialog last). Reason: ticket T-20261115-242335144.
+- Save the form without a folder dialog: `scripts/formular/serve_form.py` (local save service on 127.0.0.1, standard library only) opens the form in the user's normal Edge and writes the answer itself; opening and saving instructions are in the form section, the fallback without Python stays (download links, text, folder dialog last).
 ### 1.4.0 (2026-11-09)
 - Documented image modes for form briefings (`bilder_modus` in `form.schema.json` / `build_form.py` of `decision-draw`): `serie` (default, 1–12 images), `polaroid` (2–12 images, exactly 1 image per option with letters A, B, C... for visual variant choices), and `swipe` (1–60 images for sequential yes/no/question bulk review with summary confirmation).
 - Avatar prediction: badge is only visible after a choice is made (preventing cognitive anchor).

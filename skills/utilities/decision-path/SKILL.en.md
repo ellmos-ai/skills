@@ -21,7 +21,7 @@ dependencies:
   modules: [decide, decision-briefing, decision-draw, decision-shot, decision-avatar]
 provenance:
   origin: "custom"
-  decision_ref: "T-20260913-107991667 (Ticket-Master, Nutzerauftrag 2026-09-13)"
+  decision_ref: "Nutzerauftrag 2026-09-13"
 ---
 
 <img src="banner.png" width="100%" alt="decision-path banner">
@@ -247,7 +247,7 @@ When the dependency graph is saved as a persistent analysis artifact, the docume
 ## Changelog
 
 ### 1.0.0 (2026-09-13)
-- Initial release based on user order T-20260913-107991667.
+- Initial release based on a user order.
 - Five-part evaluation key per node (sensible, recommended, user-typical with separate direction and confidence via `decision-avatar`, coherent, contradictory); edges carry relationship type and verification status.
 - Mandatory contract with `decision-briefing`: briefing provides rough markers, decision-path validates and visualizes; discrepancy feedback loop.
 - Sharp boundary with `decision-shot` based on output format (compact five-part blocks with options and pro/contra).

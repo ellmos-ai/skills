@@ -61,7 +61,7 @@
     },
     {
       "regel": "Hermes-Prinzip: Chat-Vorschlag vor Skill-Erstellung vorlegen.",
-      "begruendung": "Nutzerentscheidung D-20260906-012 verhindert Skill-Muell durch unueberwachte Auto-Generierung.",
+      "begruendung": "Eine Nutzerentscheidung verhindert Skill-Muell durch unueberwachte Auto-Generierung.",
       "korrektur_prompt_id": "turn-18-KO",
       "status": "belegt"
     }

@@ -13,9 +13,9 @@ category: dev
 tags: [model-comparison, race, benchmark, multi-agent, judge, workflow]
 language: en
 status: active
-pointer: {'module_path': '<HOME>/OneDrive/.TOPICS/.AI/.MODULES/.ORCHESTRATION/compare-race', 'prompt_de': 'prompts/RACE-STARTER.de.md', 'prompt_en': 'prompts/RACE-STARTER.en.md', 'config': 'config/compare-race.config.example.json', 'repo': 'github.com/ellmos-ai/compare-race'}
+pointer: {'module_path': '<PROJECTS_DIR>/.AI/.MODULES/.ORCHESTRATION/compare-race', 'prompt_de': 'prompts/RACE-STARTER.de.md', 'prompt_en': 'prompts/RACE-STARTER.en.md', 'config': 'config/compare-race.config.example.json', 'repo': 'github.com/ellmos-ai/compare-race'}
 dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': ['system-auditor'], 'optional_tools': [{'name': 'coma', 'path': '.AI/.MODULES/.ORCHESTRATION/coma/', 'python_module': 'coma', 'usage': 'Execution layer for compare-race run (spawn/polling/file protocol)', 'note': 'Optional. Without coma the model-manual path applies: run each lane yourself and file it with compare-race record.'}]}
-provenance: {'origin': 'module', 'origin_path': '<HOME>/OneDrive/.TOPICS/.AI/.MODULES/.ORCHESTRATION/compare-race/prompts/RACE-STARTER.en.md', 'origin_version': '0.1.0', 'last_sync_from_origin': '2026-08-16', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
+provenance: {'origin': 'module', 'origin_path': '<PROJECTS_DIR>/.AI/.MODULES/.ORCHESTRATION/compare-race/prompts/RACE-STARTER.en.md', 'origin_version': '0.1.0', 'last_sync_from_origin': '2026-08-16', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
 ---
 
 <img src="banner.png" width="100%" alt="compare-race banner">
@@ -27,7 +27,7 @@ provenance: {'origin': 'module', 'origin_path': '<HOME>/OneDrive/.TOPICS/.AI/.MO
 ## Module path
 
 ```
-<HOME>\OneDrive\.TOPICS\.AI\.MODULES\.ORCHESTRATION\compare-race\
+<PROJECTS_DIR>\.AI\.MODULES\.ORCHESTRATION\compare-race\
 ```
 
 Repo: [github.com/ellmos-ai/compare-race](https://github.com/ellmos-ai/compare-race)

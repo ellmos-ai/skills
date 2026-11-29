@@ -281,8 +281,7 @@ mach daraus einen Skill."
   Station, Anschlussklassifikation nach den sieben Typen der `promptarchaeologie`, Score und
   Kandidatenliste. Schritt 2 „Extraktionswürdiges finden" bekommt damit eine bewertete Liste statt
   einer Signalsuche im Fließtext. Ausgabe bleibt inhaltsfrei; `classified_ratio` weist aus, wie weit
-  die Automatik trägt, statt eine Rangfolge vorzutäuschen (Ticket T-20260831-971906399, S3/S4;
-  Nutzerentscheid D-20260906-012).
+  die Automatik trägt, statt eine Rangfolge vorzutäuschen (S3/S4; Nutzerentscheid).
 - `station-skill-mask-v1.schema.json`: `$schema`/`$id` wiederhergestellt — beide Schlüssel waren
   beim Anlegen einer Shell-Variablenexpansion zum Opfer gefallen (`""` als Schlüssel).
 

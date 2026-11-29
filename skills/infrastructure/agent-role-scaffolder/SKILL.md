@@ -36,7 +36,7 @@ Rolle richtig".** Diese Lücke füllt `agent-role-scaffolder`. Er dupliziert die
 genannten Skills nicht, sondern **routet zu ihnen**, sobald Staffelung,
 Orchestrierungsmuster oder Cross-Provider-Messaging gebraucht werden.
 
-**Herkunft:** User-Entscheid M5 aus Ticket `T-20260825-935905816`
+**Herkunft:** User-Entscheid M5
 (Marketplace-Vollsichtung): Verdikt (b) — eigenes Agenten-Bau-Wissen war
 vorhanden, aber unformalisiert. Das offizielle Claude-Code-Plugin
 `agent-sdk-dev` (claude-plugins-official, Apache-2.0) diente als
@@ -130,9 +130,9 @@ Abschnitte, knapp:
 ## Changelog
 
 ### 1.0.0 (2026-08-25)
-- Erstfassung. Gebaut nach User-Entscheid M5 (`T-20260825-935905816`) über
+- Erstfassung. Gebaut nach User-Entscheid M5 über
   `ocean-skill-creator` (damals `ellmos-skill-creator`). Formalisiert Companion-Worker-Muster (Primärquelle:
-  `_control-center/_TICKETS/README.md`, Abschnitt „Leitprinzip
+  `<CONTROL_DIR>/_TICKETS/README.md`, Abschnitt „Leitprinzip
   (Kontext-Ökonomie)"), COMA-Lebenszyklus (Primärquelle:
   `.MODULES/.ORCHESTRATION/coma/README.md`), und das beobachtete
   „Boss-Agent koordiniert Experten"-Muster bestehender Rollen. Routet bewusst

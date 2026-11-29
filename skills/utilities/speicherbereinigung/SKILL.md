@@ -238,7 +238,7 @@ Schriftliche Abschlussberichte, Evidenzdateien und Receipts (`Speicherbereinigun
 z. B. `<Datum>_Speicherbereinigung_<HOST>.md`, `*_Evidenz.json`, `*_Receipts.jsonl`)
 werden im passenden Themenordner unter `.USR` abgelegt:
 
-- **Kanonischer Ablagepfad:** `<OneDrive>\.USR\docs\system-und-betrieb\speicherbereinigung\Speicherbereinigung_*`
+- **Kanonischer Ablagepfad:** `<USER_DOCS>\docs\system-und-betrieb\speicherbereinigung\Speicherbereinigung_*`
   (Altpfade `.USR\SYSTEM\Speicherbereinigung\` und `.USR\docs\SYSTEM\Speicherbereinigung\` sind aufgelöst).
 - **Verbot der flachen Root-Ablage:** Berichte und Receipts niemals direkt flach im
   `.USR`-Root ablegen (Zustellregel laut `ARCHITECTURE.md` und `avatar/USER.md`).
@@ -302,7 +302,7 @@ Konfiguration außerhalb des Skills (`$BUILD_JUNK_CONFIG` oder `~/.config/build-
 
 ### 1.2.0 (2026-10-25)
 
-- Berichts- und Receipt-Ablage (`Speicherbereinigung_*`) von flachem `.USR`-Root auf Themenordner `.USR\SYSTEM\Speicherbereinigung\` umgestellt (Ticket T-20261107-534781331).
+- Berichts- und Receipt-Ablage (`Speicherbereinigung_*`) von flachem `.USR`-Root auf Themenordner `.USR\SYSTEM\Speicherbereinigung\` umgestellt.
 - Skript `prune_ephemeral.py` (Review-Sandboxen und `%TEMP%`) aufgenommen, entstanden im Speichernotfall vom 25.10. (C: bei 0 GB); Selbsttest und Pytest-Fälle ergänzt.
 - `clean_flutter_builds.py`: Standard ist jetzt der Trockenlauf, gelöscht wird nur mit `--apply`.
 - Review-Sandbox-Hygiene (Drei-Stufen-Härtung): `scripts/prune_ephemeral.py` um `owner.json` (`expires_at`, `canonical_repo`), `closeout.json` (sofortige Freigabe nach Review-Abschluss), Worktree-/`alternates`-Auflösung und Ketten-Klon-Abhängigkeitsschutz (`ketten-abhaengig`) erweitert; `scripts/review_sandbox.py` für `--no-hardlinks`-freie Sandbox-Erzeugung (`worktree`/`shared`) und sofortigen Closeout ergänzt.
