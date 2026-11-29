@@ -24,7 +24,6 @@
 [![Sicherheit: Local-First](https://img.shields.io/badge/Sicherheit-Local--First-blue.svg)](SECURITY.md)
 [![Sicherheits-SLA: 48h](https://img.shields.io/badge/Sicherheits--SLA-48h%20%2F%205d-orange.svg)](SECURITY.md)
 [![Drittanbieter: Auditiert](https://img.shields.io/badge/Drittanbieter-Auditiert-brightgreen.svg)](THIRD_PARTY_LICENSES.md)
-[![Marketing Log: Aktiv](https://img.shields.io/badge/Marketing%20Log-Aktiv-blue.svg)](MARKETING-LOG.txt)
 [![Organisation: ellmos-ai](https://img.shields.io/badge/organisation-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Dachverband: open-bricks](https://img.shields.io/badge/dachverband-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![Öffentliche Skills: 142 Katalog](https://img.shields.io/badge/%C3%96ffentliche%20Skills-142%20Katalog-brightgreen.svg)](registry/components.json)
@@ -32,7 +31,7 @@
 [![LLM-Bereit: llms.txt](https://img.shields.io/badge/LLM--Bereit-llms.txt-purple.svg)](llms.txt)
 [![Notice: MIT](https://img.shields.io/badge/Notice-Attribution-blue.svg)](NOTICE)
 [![Mitwirken: Richtlinien](https://img.shields.io/badge/Mitwirken-Richtlinien-blue.svg)](CONTRIBUTING.md)
-[![Zuletzt geprüft: 2026-10-09](https://img.shields.io/badge/Zuletzt%20gepr%C3%BCft-2026--10--09-informational.svg)](MARKETING-LOG.txt)
+[![Zuletzt geprüft: 2026-10-09](https://img.shields.io/badge/Zuletzt%20gepr%C3%BCft-2026--10--09-informational.svg)](CHANGELOG.md)
 
 > [!NOTE]
 > **KI-Agenten- & LLM-Integration:** Dieses Repository bietet standardisierte `SKILL.md`-Dateien mit YAML-Frontmatter, die direkt von Claude Code, Codex, AGY/Gemini und benutzerdefinierten Agenten-Laufzeiten verarbeitet werden können. Siehe [`llms.txt`](llms.txt) für maschinenlesbaren Kontext.

@@ -69,7 +69,6 @@ Notice = "https://github.com/ellmos-ai/skills/blob/master/NOTICE"
 "Third-Party Licenses" = "https://github.com/ellmos-ai/skills/blob/master/THIRD_PARTY_LICENSES.md"
 "Plain-Text Licenses" = "https://github.com/ellmos-ai/skills/blob/master/THIRD_PARTY_LICENSES.txt"
 "Level 1 SBOM" = "https://github.com/ellmos-ai/skills/blob/master/THIRD_PARTY_LICENSES.txt"
-"Marketing Log" = "https://github.com/ellmos-ai/skills/blob/master/MARKETING-LOG.txt"
 "LLM Context" = "https://github.com/ellmos-ai/skills/blob/master/llms.txt"
 
 [tool.setuptools]

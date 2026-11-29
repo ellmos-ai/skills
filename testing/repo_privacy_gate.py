@@ -141,15 +141,11 @@ FORBIDDEN_INTERNAL_FILENAME_PATTERNS = {
     "build/packaging staging directory": re.compile(r"(?i)(?:^|/)_STAGING/|(?:^|/)_WARTUNG/[^/]*staging[^/]*/"),
 }
 
-# Warn, never block (team-lead correction 2026-09-26,
-# same set as internal_file_push_guard.py's WARN_ONLY_LABELS): a live scan of
-# several repos (usmc, zombie-killer-tray, SoftwareCenter) found
-# MARKETING-LOG.txt wired in as a DELIBERATE public artifact -- pyproject.toml
-# project.urls."Marketing Log" and a dedicated test asserting its presence --
-# not an accidental agent leak. Whether the convention continues is a user
-# decision, not something this gate enforces by failing CI.
+# Warn, never block (same set as internal_file_push_guard.py's WARN_ONLY_LABELS).
+# The marketing/status log is NOT in this set any more: the user decided on
+# 2026-09-26 that such a log is internal and gitignored by default, so a tracked
+# one is a blocking finding like the other agent working notes.
 WARN_ONLY_LABELS = {
-    "agent marketing/status log",
     # RUNTIME_DAILY_CARE.md (SoftwareCenter): a real, triple-linked migration/
     # ops contract doc, not agent scratch state (team-lead correction 2026-09-26,
     # matching internal_file_push_guard.py sha 5410800).
@@ -223,7 +219,7 @@ def warning_findings(repo_root: Path) -> list[str]:
     """Non-blocking hints: tracked files matching a WARN_ONLY_LABELS pattern.
 
     Kept separate from run_generic_gate()'s errors so a repo that
-    deliberately publishes e.g. MARKETING-LOG.txt doesn't fail CI over it --
+    deliberately publishes e.g. RUNTIME_DAILY_CARE.md doesn't fail CI over it --
     but the hint still surfaces for anyone reviewing the rollout.
     """
     warnings = []

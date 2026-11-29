@@ -154,14 +154,11 @@ class RepoPrivacyGateCliTests(unittest.TestCase):
             self.assertIn("STORE_CONTRACT.md: release/store internal state doc", joined)
             self.assertIn("_WARTUNG/msix_staging/AppxManifest.xml: build/packaging staging directory", joined)
             self.assertNotIn("_WARTUNG/generate_store_screenshots.py", joined)  # maintenance script, not staged output
-            # MARKETING-LOG.txt is WARN_ONLY (team-lead correction 2026-09-26): several
-            # repos wire it in deliberately (pyproject.toml project.url, a dedicated
-            # test) -- it must never fail CI, only surface as a hint.
-            self.assertNotIn("MARKETING-LOG.txt", joined)
+            # MARKETING-LOG.txt is internal since the user decision of 2026-09-26: a
+            # tracked one is a blocking finding, not just a hint.
+            self.assertIn("MARKETING-LOG.txt: agent marketing/status log", joined)
             warnings = repo_privacy_gate.warning_findings(root)
-            self.assertTrue(
-                any("MARKETING-LOG.txt: agent marketing/status log" in w for w in warnings)
-            )
+            self.assertFalse(any("MARKETING-LOG.txt" in w for w in warnings))
 
     def test_runtime_daily_care_doc_is_warn_only(self) -> None:
         """RUNTIME_DAILY_CARE.md (SoftwareCenter): a real, README-linked
