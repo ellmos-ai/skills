@@ -46,8 +46,8 @@ viertes anlegen, immer diese drei erweitern:
 | Artefakt | Rolle | Pflege |
 |---|---|---|
 | `~/.claude/skills/code-skill-index/references/catalog-*.md` | Kategorie-Kataloge | kuratiert, Handarbeit |
-| `<USER_HOME>/OneDrive/.SYNC/CLAUDE-CODE-SKILLS.md` | Cross-System-Index (einzige Skill-Sicht für Claude Desktop) | **automatisiert**, siehe unten |
-| `<USER_HOME>/OneDrive/.USR/docs/referenzen-und-architektur/system-und-ordnerkarten/SKILL-MAP.md` | Family-/Routing-Map | kuratiert, Handarbeit |
+| `<SYNC_DIR>/CLAUDE-CODE-SKILLS.md` | Cross-System-Index (einzige Skill-Sicht für Claude Desktop) | **automatisiert**, siehe unten |
+| `<USER_DOCS>/docs/referenzen-und-architektur/system-und-ordnerkarten/SKILL-MAP.md` | Family-/Routing-Map | kuratiert, Handarbeit |
 
 ## Automatisiert: der Cross-System-Index
 
@@ -55,8 +55,8 @@ Der Index wird **nicht** mehr von Hand nachgetragen — das hatte ihn drei Monat
 lassen (Stand 21.06. gegen 152 reale Skills am 20.09.2026; 81 fehlten). Stattdessen:
 
 ```bash
-PYTHONIOENCODING=utf-8 python "<USER_HOME>/OneDrive/.SYNC/scripts/skill_index_care.py" --check
-PYTHONIOENCODING=utf-8 python "<USER_HOME>/OneDrive/.SYNC/scripts/skill_index_care.py" --apply
+PYTHONIOENCODING=utf-8 python "<SYNC_DIR>/scripts/skill_index_care.py" --check
+PYTHONIOENCODING=utf-8 python "<SYNC_DIR>/scripts/skill_index_care.py" --apply
 ```
 
 Läuft ohnehin als **Schritt 2b im täglichen `/sync`**; hier manuell nur, wenn gerade Skills
@@ -108,11 +108,11 @@ Die Ausgabe gegen die Register-Artefakte abgleichen (manuell oder per grep).
 
 ### 0.2.1 (2026-11-10)
 - Pfadverweis auf `SKILL-MAP.md` an die neue `.USR/docs`-Clusterstruktur
-  (`<USER_HOME>/OneDrive/.USR/docs/referenzen-und-architektur/system-und-ordnerkarten/SKILL-MAP.md`)
+  (`<USER_DOCS>/docs/referenzen-und-architektur/system-und-ordnerkarten/SKILL-MAP.md`)
   angepasst.
 
 ### 0.2.0 (2026-09-20)
-- Cross-System-Index `CLAUDE-CODE-SKILLS.md` auf `.SYNC/scripts/skill_index_care.py` umgestellt
+- Cross-System-Index `CLAUDE-CODE-SKILLS.md` auf `<SYNC_DIR>/scripts/skill_index_care.py` umgestellt
   (additiv, markierend, idempotent) und als Schritt 2b in den täglichen `/sync` gehängt. Anlass:
   Der Index stand seit 2026-06-21 still — 81 lokale Skills fehlten, 15 Einträge zeigten
   unmarkiert auf deregistrierte Verfahren, einer auf einen Ordner ohne `SKILL.md`.

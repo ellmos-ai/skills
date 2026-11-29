@@ -28,7 +28,7 @@ leer lassen.
 - **Ticket-Claim per Dateiname:** `T-YYYYMMDD-NNNNNNNNN.txt` = unclaimed,
   `T-YYYYMMDD-NNNNNNNNN.<HOST>.txt` = geclaimt. Rename ist auf NTFS/OneDrive
   atomar; bei Konfliktkopie hat ein System gewonnen (siehe
-  `_control-center/_TICKETS/README.md`).
+  `<CONTROL_DIR>/_TICKETS/README.md`).
 - **„Verweisen statt wiederholen"** (`~/CLAUDE.md`, gleichnamiger Abschnitt):
   Ein Auftrag an einen Subagenten/Companion-Worker erzählt zentrale Regeln
   NICHT nach (die erbt er ohnehin aus `CLAUDE.md`/Kontext) — er trägt nur,

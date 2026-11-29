@@ -1,6 +1,6 @@
 # Lernvertrag, Usecase-Abdeckung und Verbesserungspfade
 
-Ergänzung von 2026-08-24 (Ticket T-20260824-218233618, Nachtrag): die ellmos-Regeln
+Ergänzung von 2026-08-24 (Nachtrag): die ellmos-Regeln
 sollen ein **wiederverwendbares Muster je erzeugtem Skill** werden, nicht nur einmalig
 für diesen Skill selbst gelten. Bevor etwas Neues erfunden wurde, wurde geprüft, ob es
 bereits etabliert ist — Ergebnis unten.

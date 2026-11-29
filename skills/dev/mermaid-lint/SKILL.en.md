@@ -128,7 +128,7 @@ identical.
    the same clone, or you check one repository nine times. On a name collision, clone
    shallow into `<org>__<repo>` and lint the fresh copy.
 4. Check locks before any change (`lock_scan.py`, `LOCK*.txt` in the clone **and** at
-   the OneDrive project path), set your own lock, remove it after the push.
+   the cloud-synced project path), set your own lock, remove it after the push.
    **Read the scope, not just the file's existence:** a `LOCK.team.*` whose
    `expires_after` has passed can be ignored; `LOCK.user.zenodo-upload.txt` blocks only
    the external Zenodo write and explicitly permits documentation changes. A

@@ -42,7 +42,7 @@ provenance:
 
 ## Источники (не дублировать)
 
-- **Список семейств:** `<USER_HOME>\OneDrive\.USR\SKILL-MAP.md` (каноническая карта семейств и маршрутизации).
+- **Список семейств:** `<USER_DOCS>\SKILL-MAP.md` (каноническая карта семейств и маршрутизации).
 - **Инвентарь (текущее состояние):** `skill-explorer/scripts/inventory_skills.py`.
 - **Установка/Удаление роутера:** `skill-explorer/scripts/inject_family_header.py`.
 - **Конфигурация (связанные семейства):** `~/.claude/skills/skill-explorer/config.json`.

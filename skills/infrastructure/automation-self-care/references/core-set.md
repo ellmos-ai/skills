@@ -74,7 +74,7 @@ Select model and thinking level strictly by task difficulty — **when in doubt,
 |---|---|---|---|
 | **Tier 3 (`light_worker`)** | `Gemini 4 Hydrogen (Low)` | `gpt-6-luna` (`medium`) / Haiku | Fast read-only observers, 2s minichecks, conflict-copy checks, umlaut/mermaid mechanics. |
 | **Tier 2 (`worker`)** | `Gemini 4 Hydrogen (High)` | `gpt-6-luna` (`high`) / Sonnet | Standard software/Roblox dev, GitHub hygiene/marketing, BACH/Gardener, token telemetry. |
-| **Tier 1b (`thinker_medium`)** | `Gemini 4 Carbon (Medium)` | `gpt-6.1-sol` (`medium`/`high`) / Opus | Governance, `.SYNC`, publications, translations, community outreach, core self-care orchestration. |
+| **Tier 1b (`thinker_medium`)** | `Gemini 4 Carbon (Medium)` | `gpt-6.1-sol` (`medium`/`high`) / Opus | Governance, `<SYNC_DIR>`, publications, translations, community outreach, core self-care orchestration. |
 | **Tier 1a (`thinker_reviewer`)** | `Gemini 4 Carbon (High)` | `gpt-6.1-sol` (`high`/`xhigh`) / Opus 5.5 | Deep science (`.RESEARCH`), proofs, peer reviews, security/architecture audits, `antigravity-3day-review`. |
 
 ---

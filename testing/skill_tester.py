@@ -201,7 +201,7 @@ def frontmatter_gate_errors(skill_path):
     if 'standalone' in fm and not isinstance(fm['standalone'], bool):
         errors.append("standalone muss true oder false sein")
 
-    # T-20260818-730952791: Vier Skills wurden am 2026-08-17 in einen Kategorie-
+    # Vier Skills wurden am 2026-08-17 in einen Kategorie-
     # Ordner kopiert, der ihrem eigenen `category:`-Feld widersprach (z.B.
     # category: dev, physisch aber unter utilities/). Genau dieser Widerspruch
     # war in allen vier Faellen das eindeutige, billig pruefbare Erkennungsmerkmal

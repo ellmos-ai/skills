@@ -43,7 +43,7 @@ provenance:
 
 - `~/.claude/skills/code-skill-index/references/catalog-*.md`（カテゴリカタログ）
 - スキルインデックス（マスターリスト）
-- `<USER_HOME>\OneDrive\.USR\SKILL-MAP.md`（ファミリー／ルーティングマップ）
+- `<USER_DOCS>\SKILL-MAP.md`（ファミリー／ルーティングマップ）
 
 ## ドリフトチェック手順
 

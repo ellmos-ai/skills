@@ -91,9 +91,9 @@ class PingPongStateCallTests(unittest.TestCase):
 
     def test_call_from_inactive_host_does_not_spread(self) -> None:
         self.set_active("workstation", True)
-        self.set_active("mac-studio", False)
+        self.set_active("server-b", False)
         self.write_call(
-            "call-mac-studio-to-laptop.txt",
+            "call-server-b-to-laptop.txt",
             datetime.now().astimezone() + timedelta(hours=1),
         )
         self.assertEqual(self.check(), 1)

@@ -1,4 +1,4 @@
-"""Regression tests for the generic repo-link visibility gate (T-20260926-820252321)."""
+"""Regression tests for the generic repo-link visibility gate."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ class ExtractLinksTests(unittest.TestCase):
     def test_no_links_found(self) -> None:
         self.assertEqual(set(), gate.extract_github_repo_links("Just plain text."))
 
-    # Round-2 merge-reviewer evasion examples on PR #39 (T-20260926-820252321):
+    # Round-2 merge-reviewer evasion examples on PR #39:
     # the previous lookahead-based regex silently produced an EMPTY match for
     # the first three, and mis-extracted the repo name (still 404 -> merely
     # "unknown", not a finding) for the last two.

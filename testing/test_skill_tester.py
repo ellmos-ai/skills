@@ -149,7 +149,7 @@ class StaticGateTests(unittest.TestCase):
             self.assertEqual([], skill_tester.frontmatter_gate_errors(skill_dir))
 
     def test_category_contradicting_folder_is_a_gate_error(self) -> None:
-        # T-20260818-730952791: reproduces the four 2026-08-17 misplacements
+        # reproduces the four 2026-08-17 misplacements
         # (e.g. compare-race copied into utilities/ while declaring category: dev).
         with tempfile.TemporaryDirectory() as tmp:
             text = VALID_SKILL.replace("category: utilities\n", "category: dev\n")

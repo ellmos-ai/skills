@@ -184,7 +184,7 @@ fais-en une compétence. »
 - Taux sur ces trois mêmes transcriptions : **0,451 → 0,644**, sans appel de modèle.
 
 ### 1.2.0 (2026-09-12)
-- Ajout de l'évaluation de valeur de récolte des séquences de stations (`scripts/score_stations.py`) : signaux durs par station, classification d'enchaînement selon les sept types de `promptarchaeologie`, score et liste de candidats. L'étape 2 « Repérer ce qui mérite d'être extrait » reçoit ainsi une liste notée au lieu d'une recherche de signaux dans le texte brut. La sortie reste sans contenu ; `classified_ratio` indique jusqu'où l'automatisation est fiable au lieu de simuler un classement (Ticket T-20260831-971906399, S3/S4 ; décision utilisateur D-20260906-012).
+- Ajout de l'évaluation de valeur de récolte des séquences de stations (`scripts/score_stations.py`) : signaux durs par station, classification d'enchaînement selon les sept types de `promptarchaeologie`, score et liste de candidats. L'étape 2 « Repérer ce qui mérite d'être extrait » reçoit ainsi une liste notée au lieu d'une recherche de signaux dans le texte brut. La sortie reste sans contenu ; `classified_ratio` indique jusqu'où l'automatisation est fiable au lieu de simuler un classement (S3/S4 ; décision utilisateur).
 - `station-skill-mask-v1.schema.json` : `$schema`/`$id` restaurés — les deux clés avaient été victimes d'une expansion de variable shell lors de la création (`""` comme clé).
 
 ### 1.1.0 (2026-08-31)

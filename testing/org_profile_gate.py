@@ -2,7 +2,7 @@
 """Org-Profilseiten-Gate: findet öffentliche Repos mit Banner, die auf der
 Org-Profilseite (`<org>/.github/profile/README.md`) noch fehlen.
 
-Hintergrund (T-20260926-796851315): der User bemerkte, dass ein neu
+Hintergrund: der User bemerkte, dass ein neu
 veröffentlichtes Repo mit Banner (zombie-killer-tray) nicht automatisch auf
 der Org-Profilseite (github.com/dev-bricks) auftauchte -- der Einzelfall
 ging an zombie-companion, dieser Gate ist der systemische Mechanismus, der

@@ -28,7 +28,7 @@ provenance: {'origin': 'bach', 'origin_path': 'MODULAR_AGENTS/ResearchAgent', 'o
 # Research Agent — Agent de recherche scientifique
 
 Cette version constitue l'origine centrale du paquet. Au sein de
-`<OneDrive>/.TOPICS/.RESEARCH`, le pipeline actuel du projet et de recherche fait
+`<PROJECTS_DIR>/.RESEARCH`, le pipeline actuel du projet et de recherche fait
 foi ; le code PubMed/arXiv fourni n'est qu'un outil de recherche optionnel.
 
 ## Chaîne d'autorité contraignante
@@ -54,7 +54,7 @@ de décisions, de publication et de bibliographie. En cas de contradiction, appl
   les décisions, le cas échéant le plan Fable, les verrous, les copies de conflit et
   l'état en direct.
 - Documenter les blocages (holds) BACH/BYUM et leur expiration exclusivement avec `fc_get_time`.
-- Dans OneDrive, utiliser FileCommander pour la navigation, les lectures, métadonnées, sommes
+- Dans le dossier cloud, utiliser FileCommander pour la navigation, les lectures, métadonnées, sommes
   de contrôle, verrous cloud et exécutions. Avant toute écriture, poser un verrou étroit, préserver
   les verrous et modifications d'autrui, et ne retirer que son propre verrou à la fin.
 - Ne pas contourner de manière autonome les décisions produit/métier, délais de carence (cooldowns),
@@ -174,7 +174,7 @@ agent = ResearchAgent(use_bach=True)  # Intégration BACH optionnelle
 
 ### 0.2.0 (2026-08-22)
 - Autorité du projet et du pipeline ancrée avant les scripts de recherche génériques.
-- Intégration des portes en direct, règles OneDrive/verrous et pointeurs `Current`.
+- Intégration des portes en direct, règles cloud/verrous et pointeurs `Current`.
 - Ajout des justificatifs de sources primaires/PDF, limites d'affirmation et contrôles bilingues.
 - Inscription fail-closed des portes de calcul, téléversement, registre et clôture.
 

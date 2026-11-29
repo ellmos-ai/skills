@@ -58,7 +58,7 @@ Improved fork. Modifications vs. upstream:
   upstream body above that heading is unchanged, so a resync only needs to
   replace that part.
 
-Adopted 2026-08-24 per Ticket T-20260824-594031458, together with the thin
+Adopted 2026-08-24, together with the thin
 entry point skills/third-party/grill-me/ (upstream
 skills/productivity/grill-me, `disable-model-invocation: true`, body
 "Call the Skill tool with grilling"). On 2026-10-25 grill-me was removed at

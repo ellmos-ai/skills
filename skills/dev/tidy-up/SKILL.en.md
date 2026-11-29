@@ -75,7 +75,7 @@ logic (a check duty on every further development of this skill).
 
 - The project folder the session has worked on in this context,
   **including all subfolders**. No jump into neighboring projects, no
-  sweep over an entire pipeline or even `.TOPICS/` as a whole.
+  sweep over an entire pipeline or even `<PROJECTS_DIR>/` as a whole.
 - **One** targeted exception: documentation/register updates may
   additionally touch the **root level of the pipeline** the project lives
   in (e.g. a status line for this one project in a pipeline-wide overview
@@ -116,7 +116,7 @@ state.
    code/folder state (e.g. named files still exist, the named version
    number is correct, an "in progress" marker isn't long since done).
 2. In the pipeline root: if a register/status table exists there that
-   lists this one project (e.g. `.TOPICS/<pipeline>/ROADMAP.md`,
+   lists this one project (e.g. `<PROJECTS_DIR>/<pipeline>/ROADMAP.md`,
    `STATUS.md`, a project table in the pipeline README) — update its
    line/section for EXACTLY this project.
 3. **Never replace curated content, only measure+update.** Tables,
@@ -127,7 +127,7 @@ state.
 4. No rewriting from scratch when an update is enough.
 5. **Translation follow-up** (addition 2026-08-19, live user order): if a
    language version required by its tier under **policy P-006**
-   (`.SYNC/_policies/library/P-006_sprachstufen.md`) is missing for the
+   (`<SYNC_DIR>/_policies/library/P-006_sprachstufen.md`) is missing for the
    project, or an existing version is noticeably outdated — the WRITER
    step follows up on that. P-006 in short: **the core set (DE+EN) is
    mandatory** for every published repo/catalogued object (repo:
@@ -305,7 +305,7 @@ Combined with /goal + /work-autonomous:
   back-propagation (`folder-organization`).
 
 ### 1.1.0 (2026-08-19)
-- Addition from a live follow-up to T-20260819-461890468 (user, verbatim:
+- Addition from a live follow-up (user, verbatim:
   "following up on a translation that doesn't exist yet should also
   belong to the skill"): role 2 (WRITER) gets a fifth point, translation
   follow-up per **policy P-006** (language tiers: core set DE+EN
@@ -314,7 +314,7 @@ Combined with /goal + /work-autonomous:
   frontmatter dependency + a "related skills" entry.
 
 ### 1.0.0 (2026-08-19)
-- Initial version from ticket T-20260819-461890468. Three roles
+- Initial version. Three roles
   (Tasksolver/Writer/Maintainer) defined as sections in the skill, after a
   full-text search across the library confirmed that no standalone
   `tasksolver`/`writer`/`maintainer` skills exist (otherwise they would

@@ -43,7 +43,7 @@ Mantiene actualizadas las **familias** de habilidades — sin ejecutar el ciclo 
 
 ## Fuentes (no duplicar)
 
-- **Lista de familias:** `<USER_HOME>\OneDrive\.USR\SKILL-MAP.md` (mapa canónico de familias y enrutamiento).
+- **Lista de familias:** `<USER_DOCS>\SKILL-MAP.md` (mapa canónico de familias y enrutamiento).
 - **Inventario (estado actual):** `skill-explorer/scripts/inventory_skills.py`.
 - **Establecer/Eliminar enrutador:** `skill-explorer/scripts/inject_family_header.py`.
 - **Configuración (familias enlazadas):** `~/.claude/skills/skill-explorer/config.json`.

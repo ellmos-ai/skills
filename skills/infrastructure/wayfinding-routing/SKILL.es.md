@@ -74,6 +74,6 @@ Equipa a los agentes con heurísticas proactivas de orientación durante la ejec
 - **Disparador (Trigger):** Se alcanzan los límites de ejecución, se detecta un bucle infinito o se produce un error crítico del sistema.
 - **Regla Heurística:** Ejecutar la secuencia de apagado de emergencia:
   1. Liberar todos los bloqueos de archivos y git adquiridos (`python -m workflowhooker check`).
-  2. Guardar el estado parcial actual en `.SYNC/SURVIVAL_STATE.json` o `AUTOMATIONS-MEMORY.md`.
+  2. Guardar el estado parcial actual en `<SYNC_DIR>/SURVIVAL_STATE.json` o `AUTOMATIONS-MEMORY.md`.
   3. Registrar el incidente en `ANTIGRAVITY-LOG.txt`.
   4. Salir de forma segura con un resumen ejecutable para el usuario o el orquestador.

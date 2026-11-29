@@ -42,7 +42,7 @@ provenance:
 # File Collect Sort Action
 
 > The user has deliberately parked this module passively until a concrete
-> order needs it (ticket T-20260818-916568570, user verbatim: *"at some
+> order needs it (user verbatim: *"at some
 > point I'll say pull such-and-such files from the folder and collect them
 > there -> then you recognize the skill for our module and set it up"*).
 > This skill IS the recognition it has been waiting for.
@@ -139,7 +139,7 @@ runs **twice**; `false` = a set (duplicates collapse into one execution).
    fingerprint, every extension needs a dry run again before the next
    live run.
 
-## Boundaries / known open points (as of ticket T-20260818-916568570)
+## Boundaries / known open points
 
 - The module is pass 1, status "development" — the core pipeline, CLI and
   safety gates are finished and tested (63/63 tests), but **never yet
@@ -158,7 +158,7 @@ runs **twice**; `false` = a set (duplicates collapse into one execution).
 
 ## Origin
 
-Module built in ticket T-20260818-916568570 (pass 1, fcsa-worker), at the
+Module built (pass 1, fcsa-worker), at the
 user's request deliberately parked passively (PARKED/until-trigger) until
 exactly the trigger described above occurs. This skill implements exactly
 that parking note.

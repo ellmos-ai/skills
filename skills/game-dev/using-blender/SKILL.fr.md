@@ -75,7 +75,7 @@ Pour les assets, il existe un contrôle en arrière-plan prêt à l'emploi qui f
 
 ```powershell
 blender.exe --background --factory-startup `
-  --python "<OneDrive>\.TOPICS\.ROBLOX\_tools\verify_asset_visual.py" -- `
+  --python "<PROJECTS_DIR>\.ROBLOX\_tools\verify_asset_visual.py" -- `
   --fbx "<asset.fbx>" --out "<dossier>" --json
 ```
 

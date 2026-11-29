@@ -50,7 +50,7 @@ LINK_VISIBILITY_SCAN_EXCLUSIONS = {
 # Module-level cache so a single gate run only computes this once, shared
 # between run_gate() (blocking findings) and main() (non-blocking warnings) --
 # see repo_link_visibility_gate.py docstring for why unknown-visibility is a
-# warning, never a blocker (T-20260926-820252321).
+# warning, never a blocker.
 _LINK_VISIBILITY_RESULT: tuple[list[str], list[str]] | None = None
 
 
@@ -313,7 +313,7 @@ def _dependencies_block(path: Path) -> dict:
     """Best-effort parse of the frontmatter ``dependencies:`` value.
 
     Two forms are used across this repo's ~45 skills that declare
-    dependencies (T-20260927-285118525): a multi-line block style
+    dependencies: a multi-line block style
     (``dependencies:\\n  python: [foo.py]``) and a single-line YAML flow
     style that happens to also be valid Python literal syntax
     (``dependencies: {'python': [{'name': 'feedparser', ...}]}``). The flow
@@ -367,7 +367,7 @@ def _dependencies_block(path: Path) -> dict:
 
 
 def dependency_warnings(tracked: set[str]) -> list[str]:
-    """Non-blocking (V1 rollout, T-20260927-285118525): each declared
+    """Non-blocking (V1 rollout): each declared
     dependency that this repo can check gets checked --
 
     * a bare ``dependencies.python``/``.tools`` entry that looks like this

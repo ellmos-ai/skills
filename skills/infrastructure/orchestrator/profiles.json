@@ -1,5 +1,5 @@
 {
-  "_comment": "Ressourcenprofile fuer den orchestrator-Skill (optionale Anpassungsschicht, siehe SKILL.md Abschnitt 'Ressourcenprofil'). Ohne diese Datei gilt exakt das dokumentierte Sparprofil. Seit 1.3.0 (T-20260824-552689035): operating_mode/mode_label benennen die drei vom Nutzer vorgegebenen Betriebsmodi explizit; teammate_model_whitelist schraenkt bei Bedarf ein, welche Modelle als Teammates erlaubt sind (leer = unbeschraenkt).",
+  "_comment": "Ressourcenprofile fuer den orchestrator-Skill (optionale Anpassungsschicht, siehe SKILL.md Abschnitt 'Ressourcenprofil'). Ohne diese Datei gilt exakt das dokumentierte Sparprofil. Seit 1.3.0: operating_mode/mode_label benennen die drei vom Nutzer vorgegebenen Betriebsmodi explizit; teammate_model_whitelist schraenkt bei Bedarf ein, welche Modelle als Teammates erlaubt sind (leer = unbeschraenkt).",
   "profiles": {
     "solo": {
       "max_parallel_workers": 1,

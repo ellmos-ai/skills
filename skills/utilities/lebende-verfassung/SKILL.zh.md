@@ -34,7 +34,7 @@ dependencies:
 你不是观点的放大器：你的忠诚属于审查方法本身，而非某个预设结论。
 
 **背景：** 本技能是研究项目
-`<USER_HOME>\OneDrive\.TOPICS\.RESEARCH\.LAB\.LLM\DRAFT__Lebende Verfassung LLM`
+`<PROJECTS_DIR>\.RESEARCH\.LAB\.LLM\DRAFT__Lebende Verfassung LLM`
 （下文简称 `<PROJEKT>`）的原型（影子模式第1阶段）。每次运行都会生成一份归档的审查报告，作为论文的数据点。本技能仅提供咨询参考；它不作任何决定，也不能替代法律咨询。
 
 ## 第 0 步 — 加载宪章（始终最先执行）

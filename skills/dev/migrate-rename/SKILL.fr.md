@@ -115,8 +115,8 @@ Le reste est corrigé automatiquement lors de l'utilisation.
 
 ## Déplacement de dossier ou fichier avec stub MOVED
 
-> Formalisé le 2026-09-06 (Ticket T-20260906-688261413). Précédent apparu spontanément avec
-> `.ELLMOS.MIGRATED.md` (2026-08-11) et les stubs `_control-center/_CONTROL` (2026-09-06).
+> Formalisé le 2026-09-06. Précédent apparu spontanément avec
+> `.ELLMOS.MIGRATED.md` (2026-08-11) et les stubs `<CONTROL_DIR>/_CONTROL` (2026-09-06).
 
 Autre situation que le wrapper ci-dessus : ici, un **dossier entier** ou un **fichier sans nombreuses références actives** déménage complètement vers un nouvel emplacement (consolidation, renommage, réorganisation de pipeline). Il n'y a ni journal de migration, ni « corriger la référence » — seulement un pointeur concis qui indique : voici où il se trouve désormais.
 
@@ -130,7 +130,7 @@ Autre situation que le wrapper ci-dessus : ici, un **dossier entier** ou un **fi
 
 ### Nom, emplacement, champs obligatoires
 
-Le schéma complet, un exemple et la sémantique des champs figurent dans le modèle ellmos `MOVED-STUB.md` (`.TOPICS/.AI/_templates/project-docs/MOVED-STUB.md`, qui ne fait pas partie de ce dépôt autonome — un résumé suffit ici) :
+Le schéma complet, un exemple et la sémantique des champs figurent dans le modèle ellmos `MOVED-STUB.md` (`<PROJECTS_DIR>/.AI/_templates/project-docs/MOVED-STUB.md`, qui ne fait pas partie de ce dépôt autonome — un résumé suffit ici) :
 
 - **Nom/Emplacement :** `<ancien-nom>.MOVED.md` se place là où le dossier ou le fichier se trouvait **auparavant**.
 - **Champs obligatoires** (`key: value`, dans cet ordre) : `moved_to`, `moved_on`, `ticket`, `reason`, `moved_by`, `remove_when` (par défaut : `90 jours ET 0 référence vivante`).
@@ -139,7 +139,7 @@ Le schéma complet, un exemple et la sémantique des champs figurent dans le mod
 
 ### Règle (Policy)
 
-Applicable en tant que `.SYNC/_policies/library/P-017_umzugs-stub.md`.
+Applicable en tant que `<SYNC_DIR>/_policies/library/P-017_umzugs-stub.md`.
 
 ### Script de vérification
 
@@ -165,7 +165,7 @@ Après environ 30 jours ou lorsque le journal montre qu'il n'y a plus de nouvell
 - Indication de langue corrigée
 
 ### 1.1.0 (2026-09-06)
-- Ajout de la section « Déplacement de dossier ou fichier avec stub MOVED » (Ticket T-20260906-688261413) : formalise le pointeur de déplacement concis pour dossiers/fichiers complets (standard `<ancien-nom>.MOVED.md`, champs obligatoires `moved_to`/`moved_on`/`ticket`/`reason`/`moved_by`/`remove_when`), distingué de la méthode de wrapper ci-dessus. Ajout du script de vérification `scripts/moved_stub_check.py`.
+- Ajout de la section « Déplacement de dossier ou fichier avec stub MOVED » : formalise le pointeur de déplacement concis pour dossiers/fichiers complets (standard `<ancien-nom>.MOVED.md`, champs obligatoires `moved_to`/`moved_on`/`ticket`/`reason`/`moved_by`/`remove_when`), distingué de la méthode de wrapper ci-dessus. Ajout du script de vérification `scripts/moved_stub_check.py`.
 
 ### 1.0.0 (2026-03-15)
 - Porté depuis BACH v3.8.0

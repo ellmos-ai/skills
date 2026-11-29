@@ -86,7 +86,7 @@ It equips agents with proactive wayfinding heuristics during normal execution an
 - **Trigger:** Execution limits reached, infinite loop detected, or critical system lock error.
 - **Heuristic Rule:** Execute emergency shutdown sequence:
   1. Release all acquired file and git locks (`python -m workflowhooker check`).
-  2. Save current partial state to `.SYNC/SURVIVAL_STATE.json` or `AUTOMATIONS-MEMORY.md`.
+  2. Save current partial state to `<SYNC_DIR>/SURVIVAL_STATE.json` or `AUTOMATIONS-MEMORY.md`.
   3. Log incident in `ANTIGRAVITY-LOG.txt`.
   4. Exit cleanly with actionable summary for the user or orchestrator.
 

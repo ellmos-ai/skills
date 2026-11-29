@@ -130,7 +130,7 @@ Prochaine étape pertinente :
 - Mention linguistique corrigée.
 
 ### 1.1.1 (2026-09-01)
-- Frontmatter complété selon la convention interne (`T-20260830-412369231`) ; contenu inchangé.
+- Frontmatter complété selon la convention interne ; contenu inchangé.
 
 ### 1.1.0 (2026-07-28)
 - Suppression des liens personnels à l'avatar, aux chemins, aux commandes et aux fournisseurs.

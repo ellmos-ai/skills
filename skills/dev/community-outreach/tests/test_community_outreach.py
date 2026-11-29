@@ -1328,7 +1328,7 @@ def test_unreadable_history_is_an_error_and_nothing_is_overwritten(temp_workspac
 
 
 # --- Produktzuschnitt je App: Stufe 1 (eigener Bereich) -> Stufe 2 (Pool) -> Stufe 3
-# (neuer Vorschlag), T-20260926-665406367 -------------------------------------------
+# (neuer Vorschlag) -------------------------------------------
 
 def test_phase3_stage1_picks_only_from_org_allow(tmp_path: Path) -> None:
     workspace = tmp_path / "workspace"
@@ -1409,7 +1409,7 @@ def test_phase3_org_allow_defaults_from_constructor(tmp_path: Path) -> None:
     assert result["stage"] == 1
 
 
-# --- Posting je App: injizierbarer Datei-Receipt-Publisher, T-20260926-665406367 -----
+# --- Posting je App: injizierbarer Datei-Receipt-Publisher -----
 # Der eigentliche Post (open-compute/Playwright/Claude-in-Chrome/API) geschieht in der
 # Session der aufrufenden App VOR diesem Aufruf; dieser Publisher fuehrt selbst keine
 # Netzwerk-/Browseraktion aus, er reicht nur das schon eingesammelte Ergebnis weiter.
@@ -1545,7 +1545,7 @@ def test_cli_process_approvals_with_receipt_file_publishes(temp_workspace: Path,
     assert result["outbound_results"] == [{"id": "OUTBOUND-PROPOSAL-P-1", "status": "published", "receipt": "t1_abc123"}]
 
 
-# --- Sicherheitsfund merge-reviewer (T-20260926-665406367): Stufe 3 umging das
+# --- Sicherheitsfund merge-reviewer: Stufe 3 umging das
 # Sichtbarkeits-Gate von select_candidate_repository und konnte private, archivierte,
 # geforkte oder nie synchronisierte Repos vorschlagen -- am gefaehrlichsten genau dann,
 # wenn der Grund "visibility-unverified" war (ein fehlender Sync durfte das nie umgehen).
@@ -1601,7 +1601,7 @@ def test_stage3_filters_archived_and_forked_repos_even_when_pool_is_otherwise_ex
     assert names == ["cooling-tool"], names
 
 
-# --- Posting je App: read-only Vorschau vor dem eigentlichen Post, T-20260926-665406367 ---
+# --- Posting je App: read-only Vorschau vor dem eigentlichen Post ---
 # preview_post() ruehrt keinen Zustand an; sie liefert nur, was ein Browser-Automations-Schritt
 # (open-compute/Playwright/Claude-in-Chrome/API) komponieren wuerde, damit eine App das per
 # Screenshot zeigen und VOR dem Absenden abbrechen kann.

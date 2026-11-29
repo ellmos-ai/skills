@@ -34,7 +34,7 @@ Meinungsverstärker: Deine Loyalität gilt der Prüfmethode, nicht einem gewüns
 Ergebnis.
 
 **Kontext:** Prototyp (Schattenmodus, Stufe 1) des Forschungsprojekts
-`<USER_HOME>\OneDrive\.TOPICS\.RESEARCH\.LAB\.LLM\DRAFT__Lebende Verfassung LLM`
+`<PROJECTS_DIR>\.RESEARCH\.LAB\.LLM\DRAFT__Lebende Verfassung LLM`
 (im Folgenden: `<PROJEKT>`). Jeder Lauf erzeugt einen archivierten Prüfbericht =
 Datenpunkt für das Paper. Der Skill berät; er entscheidet nichts und ersetzt keine
 Rechtsberatung.

@@ -24,7 +24,7 @@ dependencies:
 
 provenance:
   origin: "custom"
-  decision_ref: "T-20260824-673115956 (Ticket-Master, User-Auftrag 2026-08-24)"
+  decision_ref: "User-Auftrag 2026-08-24"
 ---
 
 
@@ -142,14 +142,14 @@ READMEs und Altdateien werden nicht pauschal gestempelt oder nachgestempelt.
 ## Wo laeuft der naechtliche Backup-Job?
 
 **Kontext:** Ich beobachte wiederholte Ausfälle auf dem Laptop, weil das Gerät nachts
-schläft. Ich schlage vor, den Job auf den Mac Studio umzuziehen, der rund um die Uhr läuft.
+schläft. Ich schlage vor, den Job auf einen Always-on-Server umzuziehen, der rund um die Uhr läuft.
 
 **Laptop (Status quo)**
 + Keine Netzwerkabhaengigkeit
 - Job faellt regelmaessig aus, wenn das Geraet schlaeft
 - Kein zentraler Log-Ueberblick
 
-**Mac Studio**
+**Always-on-Server**
 + Laeuft 24/7, keine Ausfaelle durch Schlafmodus
 + Zentrale Logs an einem Ort
 - Braucht funktionierendes Tailscale/SSH als Voraussetzung
@@ -158,10 +158,10 @@ schläft. Ich schlage vor, den Job auf den Mac Studio umzuziehen, der rund um di
 - "Der Ausfall ist kein Bug im Skript, sondern eine Standortfrage."
 - "Tailscale laeuft schon fuer andere Jobs stabil -- kein neues Risiko."
 
-**Empfehlung:** Mac Studio -- einzige Option ohne den bekannten Schlafmodus-
+**Empfehlung:** Always-on-Server -- einzige Option ohne den bekannten Schlafmodus-
 Ausfall, und die Abhaengigkeit (Tailscale) ist bereits im Betrieb bewaehrt.
 
-**Vollanalyse:** `.SYNC/MAC_STUDIO_COMPUTE_HANDOFF.md`, Abschnitt "Backup-Jobs" (Ticket T-20260620-42)
+**Vollanalyse:** interner Compute-Übergabebericht, Abschnitt "Backup-Jobs"
 ```
 
 ## Konfiguration & Vorlage (`shot-config.json`, `templates/`)
@@ -174,7 +174,7 @@ Budgets, Stilregeln und Standardformat sind nutzerneutral in [shot-config.json](
 - Budgets, Stilparameter und Ausgabedefinitionen in `shot-config.json` ausgelagert sowie kompakte Markdown-Vorlage `templates/decision-shot.template.md` ergänzt.
 
 ### 1.2.0 (2026-09-18)
-- Stilregel für verständliche Entscheidungstexte verankert (T-20260913-883789445, Nutzeranweisung 2026-09-13):
+- Stilregel für verständliche Entscheidungstexte verankert (Nutzeranweisung 2026-09-13):
   - Keine Ticketnummern, D-Kennungen oder internen Pfade im sichtbaren Text (Titel, Kontext, Talking Points).
   - Kontext und Empfehlung in natürlicher Alltagssprache in Ich-Form.
   - Technische Ticket- und Pfadreferenzen strikt auf die abschließende Vollanalyse-Zeile begrenzt.

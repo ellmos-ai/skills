@@ -6,7 +6,7 @@ WARUM ES DIESES WERKZEUG GIBT
 Der i18n-Lauf vom 2026-07-30 (Sammelcommits 6a2d333a, e5e23e71, b0882187) setzte
 in jede Sprachdatei eine feste Banner-Vorlage ein ("Offizielle <Sprache>-Version /
 Documento Oficial en <Sprache>", "English Translation ..."), auch in Dateien einer
-anderen Sprache, und liess dabei den Text unuebersetzt. Ticket T-20261122-838934534.
+anderen Sprache, und liess dabei den Text unuebersetzt.
 
 Ein Banner ist FEHLERHAFT, wenn
   * es die verunglueckte Mischvorlage "Offizielle X-Version / Documento Oficial en X" ist,

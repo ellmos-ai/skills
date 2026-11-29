@@ -1,4 +1,4 @@
-"""review_verdict must keep real work and nothing else (T-20261031-617335048).
+"""review_verdict must keep real work and nothing else.
 
 Two false positives kept clean, closed-out sandboxes forever (`deleted: false`):
 - every file named LOCK* counted as a lock, for example LOCK-SYSTEM.md in a lock-master checkout;

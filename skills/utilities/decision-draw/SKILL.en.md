@@ -21,7 +21,7 @@ dependencies:
   modules: [decide, decision-briefing, decision-path, decision-shot, decision-avatar]
 provenance:
   origin: "custom"
-  decision_ref: "T-20260913-107991667 (Ticket-Master, Nutzerauftrag 2026-09-13)"
+  decision_ref: "Nutzerauftrag 2026-09-13"
 ---
 
 <img src="banner.png" width="100%" alt="decision-draw banner">
@@ -127,7 +127,7 @@ Mandatory rules from the incident of 2026-11-07 (reasons in the guide):
 
 ## Binding Style Rule: User-Facing Texts Without Shorthand Codes and Numbers
 
-> **Canonical user instruction (Feedback 2026-09-13 / Ticket T-20260913-883789445):**
+> **Canonical user instruction (Feedback 2026-09-13):**
 > *"The decision draws are too technical for me; they need to be without numbers, which you know in the background or use for text generation [...]."*
 
 1. **No technical abbreviations in visible user text:**
@@ -219,7 +219,7 @@ are cleanly maintained in a relational SQLite database, while model routing deci
 occur in two stages: BACH builds the domain-qualified candidate set, and clutch selects
 the cost- and capability-optimal model within that set.
 
-On the Mac Studio, 24/7 background services operate safely and reliably using a read-only
+On the always-on server, 24/7 background services operate safely and reliably using a read-only
 deploy key; code updates are pulled automatically, and running 24/7 services are gently
 notified rather than violently terminated. Configurations may remain host-specific where
 performance demands it, while app-wide settings (such as timezones in VersicherungsManager
@@ -233,7 +233,7 @@ the canonical public memory facade and retains its place on the public website.
 The five items do not form a serial causal chain; instead, they represent modular, decoupled pillars of daily operational integrity that interlock in parallel across the system:
 
 - **Core Architecture & Model Routing:** The `agents-heart` module decouples model assignment. When a task arrives, BACH determines the domain-qualified candidate set and clutch selects the cost- and capacity-optimal model.
-- **Host Configuration & Deploy Integrity:** While consistent reasoning effort applies to the laptop and workstation (host-dependent models remain transparent), the Mac Studio runs persistent background processes under validated settings. For updates, the Mac pulls code via read-only deploy key; the GUI server restarts while long-running 24/7 services gently notify the dashboard of update requirements.
+- **Host Configuration & Deploy Integrity:** While consistent reasoning effort applies to the laptop and workstation (host-dependent models remain transparent), the always-on server runs persistent background processes under validated settings. For updates, the Mac pulls code via read-only deploy key; the GUI server restarts while long-running 24/7 services gently notify the dashboard of update requirements.
 - **Domain Persistence & Deadlines:** Applications such as VersicherungsManager persist deadlines against an app-wide `settings` table following the routinika pattern. Calculations and deadline watchers operate deterministically across all profiles on the same IANA timezone.
 - **Public Presentation:** The nightly site builder validates repository states. USMC is published cleanly under its corrected `public` declaration, triggering zero alerts in the security gates.
 
@@ -246,8 +246,8 @@ Rollout is structured into four independent, parallel workstreams:
 - **Track A (Time-Critical — Deadline 2026-09-14):**
   1. Align USMC metadata to `public`; discard Draft PR #2. Delays cannot be tolerated due to the nightly builder run.
 - **Track B (Host Configuration & Mac Deploy — Parallelizable):**
-  1. B1: Codify configuration targets in `.SYNC`, synchronizing reasoning effort to `high` across both hosts.
-  2. B2: Install read-only deploy key on Mac Studio and set up the pull-and-report automation script.
+  1. B1: Codify configuration targets in `<SYNC_DIR>`, synchronizing reasoning effort to `high` across both hosts.
+  2. B2: Install read-only deploy key on the always-on server and set up the pull-and-report automation script.
 - **Track C (Domain Database — Parallelizable):**
   1. Implement the app-wide `settings` table migration in VersicherungsManager following the routinika pattern.
 - **Track D (Architectural Extraction — Internal Multi-Stage Plan):**
@@ -279,7 +279,7 @@ You can sign off on this system cluster as a whole or provide natural-language a
 
 | Original Correction (User Wording) | Affected Keys | Domino Status (dependent nodes affected) | Open Ambiguities |
 |---|---|---|---|
-| *"No host-specific special handling for the Mac: MD-A needs full write keys (A2) for direct pushing, and CF-A should strictly align all configurations to the workstation (Group 1=A, 2=A)."* | `MD-A`, `CF-A` *(Multi-hit)* | **`MD-A`:** Flips from A1 to A2. Requires SSH write key on Mac Studio, push rights in GitHub repo `bach`, and security review.<br>**`CF-A`:** Group 1 flips from C to A. Group 2 flips from B to A. Group 3 remains B (`high`). | **`CF-A` Group 1:** Clarification required whether permissiveness on the laptop should truly be revoked.<br>**`MD-A`:** Unclear whether write key applies to all repositories or exclusively to `bach`. |
+| *"No host-specific special handling for the Mac: MD-A needs full write keys (A2) for direct pushing, and CF-A should strictly align all configurations to the workstation (Group 1=A, 2=A)."* | `MD-A`, `CF-A` *(Multi-hit)* | **`MD-A`:** Flips from A1 to A2. Requires SSH write key on the always-on server, push rights in GitHub repo `bach`, and security review.<br>**`CF-A`:** Group 1 flips from C to A. Group 2 flips from B to A. Group 3 remains B (`high`). | **`CF-A` Group 1:** Clarification required whether permissiveness on the laptop should truly be revoked.<br>**`MD-A`:** Unclear whether write key applies to all repositories or exclusively to `bach`. |
 
 ### Status of Untouched Items:
 Unaltered items (`BH-A`, `VM-A`, `PD-A`) remain strictly **OPEN** until explicit overall approval.
@@ -290,11 +290,11 @@ Unaltered items (`BH-A`, `VM-A`, `PD-A`) remain strictly **OPEN** until explicit
 
 | Plain Title | Internal Abbreviation / ID | Ticket Reference | Assumed Recommendation | Confidence | Link / Details |
 |---|---|---|---|---|---|
-| Model Backend as Heart | `BH-A` | `T-20260913-896336887` | 1A / 2A / 3A / 4B / 5A / 6A | 🟢 | `docs/MODELL-BACKEND-KONZEPT_2026-09-13.md` |
-| Mac Deploy & Restart | `MD-A` | `T-20260913-799464688` | A1 + script (report-only for 24/7) | 🟢 | Ticket `T-20260913-799464688.txt` |
-| Host Configuration Targets | `CF-A` | `T-20260913-947070291` | 1C (justified) / 2B (host-dep.) / 3B (high) | 🟢 / 🟡 | Ticket `T-20260913-947070291.<HOST>.txt` |
-| VersicherungsManager Timezone | `VM-A` | `T-20260906-496406575` | A (app-wide settings like routinika) | 🟢 | Ticket `T-20260906-496406575.<HOST>.txt` |
-| USMC Page Visibility | `PD-A` | `T-20260913-609930207` | A (align declaration to public, status quo) | 🟢 | Ticket `T-20260913-609930207.txt` |
+| Model Backend as Heart | `BH-A` | `T-YYYYMMDD-NNNNNNNNN` | 1A / 2A / 3A / 4B / 5A / 6A | 🟢 | `docs/MODELL-BACKEND-KONZEPT_2026-09-13.md` |
+| Mac Deploy & Restart | `MD-A` | `T-YYYYMMDD-NNNNNNNNN` | A1 + script (report-only for 24/7) | 🟢 | linked ticket |
+| Host Configuration Targets | `CF-A` | `T-YYYYMMDD-NNNNNNNNN` | 1C (justified) / 2B (host-dep.) / 3B (high) | 🟢 / 🟡 | linked ticket |
+| VersicherungsManager Timezone | `VM-A` | `T-YYYYMMDD-NNNNNNNNN` | A (app-wide settings like routinika) | 🟢 | linked ticket |
+| USMC Page Visibility | `PD-A` | `T-YYYYMMDD-NNNNNNNNN` | A (align declaration to public, status quo) | 🟢 | linked ticket |
 
 *Note: All discarded alternatives remain documented in the Ticket-Master decision briefing.*
 ```
@@ -337,7 +337,7 @@ Viewer colors and geometry, form field limits, image size bounds, and local save
 - Externalized viewer, form, and server parameters into `draw-config.json` with self-healing loader (`scripts/draw_config.py`), extracted output templates into `templates/`, and added `tests/test_decision_draw.py`.
 
 ### 1.5.0 (2026-11-15)
-- Save the form without a folder dialog: `scripts/formular/serve_form.py` (local save service on 127.0.0.1, standard library only) opens the form in the user's normal Edge and writes the answer itself; opening and saving instructions are in the form section, the fallback without Python stays (download links, text, folder dialog last). Reason: ticket T-20261115-242335144.
+- Save the form without a folder dialog: `scripts/formular/serve_form.py` (local save service on 127.0.0.1, standard library only) opens the form in the user's normal Edge and writes the answer itself; opening and saving instructions are in the form section, the fallback without Python stays (download links, text, folder dialog last).
 ### 1.4.0 (2026-11-14)
 - Short form as the default (user instruction 2026-11-14: "give me all decisions written out in their recommended form"): intro line, numbered list with one or two sentences per decision in result form, sign-off line. The eight-part layout is now called "Detailed Version" and is used only on explicit request. Reason: a draw covering eight audit decisions came out so long under the mandatory layout that the user rejected it as bloated.
 - `description` starts with the trigger and names the short form; new example (pilot as short form); style rules 2 and 4, the boundaries table and practical rule 8 adjusted accordingly (practical rule 7 added for DE/EN parity). Back-transfer and form rules unchanged.
@@ -355,7 +355,7 @@ Viewer colors and geometry, form field limits, image size bounds, and local save
 - Added the build guide "Decision document as a form" with the reference implementation `scripts/formular/` and the mandatory rules from the incident of 2026-11-07; added the status note for the Tk viewer (not accepted natively).
 
 ### 1.1.0 (2026-09-18)
-- Style rule for user-friendly decision texts established (T-20260913-883789445, user instruction 2026-09-13):
+- Style rule for user-friendly decision texts established (user instruction 2026-09-13):
   - No technical codes, ticket/D-numbers, paths, or telemetry in visible text.
   - 2–4 sentences of everyday language in first person (Situation, "I do...", Fallback) per item.
   - Descriptive plain-text titles for identification and sign-off.
@@ -371,6 +371,6 @@ Viewer colors and geometry, form field limits, image size bounds, and local save
   - Clarified distinction with `decision-shot` based on output format (structured discrete blocks with pro/con vs. cohesive target picture with overall sign-off).
 
 ### 1.0.0 (2026-09-13)
-- Initial release based on user order T-20260913-107991667.
+- Initial release based on a user order.
 - Mandatory structure (bundle, concept, interplay, implementation, boundaries, sign-off, back-transfer).
 - Bundling logic based on `decision-path` and back-transfer bridge to `decision-briefing` Phase 4.

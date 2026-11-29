@@ -42,7 +42,7 @@ provenance:
 
 - `~/.claude/skills/code-skill-index/references/catalog-*.md`（分类目录文件）
 - 技能索引 (Master-Liste)
-- `<USER_HOME>\OneDrive\.USR\SKILL-MAP.md`（技能族与路由映射图）
+- `<USER_DOCS>\SKILL-MAP.md`（技能族与路由映射图）
 
 ## 偏差检查流程 (Drift-Check-Prozedur)
 

@@ -85,7 +85,7 @@ The **Wayfinding-Routing** skill (またの名を **`survival-routing`**、**`de
 - **トリガー:** 実行制限への到達、無限ループの検知、または重大なシステムロックエラー。
 - **ヒューリスティックルール:** 緊急シャットダウンシーケンスを実行する：
   1. 取得したすべてのファイルロックおよび Git ロックを解除する（`python -m workflowhooker check`）。
-  2. 現在の一部的状態を `.SYNC/SURVIVAL_STATE.json` または `AUTOMATIONS-MEMORY.md` に保存する。
+  2. 現在の一部的状態を `<SYNC_DIR>/SURVIVAL_STATE.json` または `AUTOMATIONS-MEMORY.md` に保存する。
   3. インシデントを `ANTIGRAVITY-LOG.txt` に記録する。
   4. ユーザーまたはオーケストレーター向けのアクション可能なサマリーを添えてクリーンに終了する。
 

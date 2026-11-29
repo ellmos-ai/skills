@@ -89,7 +89,7 @@ class PublicRegistryTests(unittest.TestCase):
         self.assertEqual(mismatches, [])
 
     def test_registry_descriptions_have_no_corrupted_escapes(self) -> None:
-        """T-20260927-518399776 (skills#46 review, blocker 2): a naive quote
+        """Review fix (skills#46 review, blocker 2): a naive quote
         strip left YAML double-quoted escapes (`\\"`) untouched, and the next
         json.dumps() doubled them into `\\\\"` -- corrupting 7 descriptions
         (game-design, rbx-dev, rbx-studio, rojo, skill-explorer, law-checker,

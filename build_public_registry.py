@@ -33,7 +33,7 @@ class SourceManifestError(ValueError):
 def unquote(value: str) -> str:
     """Strip a YAML scalar's quoting and resolve its escapes.
 
-    T-20260927-518399776 (skills#46 review, blocker 2): a naive `value[1:-1]`
+    Review fix (skills#46 review, blocker 2): a naive `value[1:-1]`
     strip left the backslash-escapes of a double-quoted YAML scalar (e.g.
     `\"Some \\\"quoted\\\" phrase\"`) untouched inside the extracted string.
     `json.dumps()` then re-escaped that literal backslash on the next write,
@@ -89,7 +89,7 @@ def read_frontmatter(path: Path) -> dict:
             continue
         first = match.group(1).strip()
         if first in {">", ">-", ">+", "|", "|-", "|+"}:
-            # T-20260927-518399776 (skills#46 review, follow-up): `>+`/`|+`
+            # Review fix (skills#46 review, follow-up): `>+`/`|+`
             # (keep chomping) were missing here -- a description using either
             # would have fallen into the `else` branch below and been read as
             # the literal 2-character string ">+"/"|+" instead of the folded
@@ -212,7 +212,7 @@ def _private_visibility(metadata: dict, relative: str | None = None) -> bool:
 THIRD_PARTY_AREAL = "skills/third-party"
 
 #: Foreign material we only *use and recommend* -- never redistributed. Lives in
-#: the OneDrive library and is gitignored here; the leading underscore keeps the
+#: the private library and is gitignored here; the leading underscore keeps the
 #: registry, the privacy gate and the category check out of it by existing
 #: convention (same as _archive/).
 REFERENCE_AREAL = "skills/_reference"
@@ -779,7 +779,7 @@ def main() -> int:
     # erzeugt deshalb still einen falschen Katalog: ein zurückgebliebenes
     # SKILL.md ohne `visibility` lässt einen öffentlichen Skill fail-closed aus
     # dem Katalog fallen, driftende Versionen wandern mit. Genau so wäre in der
-    # OneDrive-Bibliothek `software-testing` verschwunden (T-20260906-405324134).
+    # private Bibliothek `software-testing` verschwunden.
     # Prüfen darf man hier weiterhin -- "stale" ist dort das richtige Signal.
     if authority != "git":
         print(

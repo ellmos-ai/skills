@@ -76,7 +76,7 @@ in einem Lauf liefert (Rotation, Pivot, schwebende Teile):
 
 ```powershell
 blender.exe --background --factory-startup `
-  --python "<OneDrive>\.TOPICS\.ROBLOX\_tools\verify_asset_visual.py" -- `
+  --python "<PROJECTS_DIR>\.ROBLOX\_tools\verify_asset_visual.py" -- `
   --fbx "<asset.fbx>" --out "<ordner>" --json
 ```
 

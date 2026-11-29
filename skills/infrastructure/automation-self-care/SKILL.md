@@ -254,7 +254,7 @@ Systemressourcen aus (**Solo-Betrieb**). Deshalb müssen die Self-Care-Tasks
    - Anhebung der Cron-Frequenz (`args[0]`) des unterabgedeckten Tasks auf einem
      freien Slot des harmonischen 8-Slot-Gitters (`:00, :07, :14, :20, :27, :35, :43, :51`), oder
    - Probe-Aktivierung eines pausierten Spezial-Tasks inkl. Aktualisierung der
-     `STATUS-NOTIZ` und Eintrag in `OneDrive/.SYNC/automation-changes.log`.
+     `STATUS-NOTIZ` und Eintrag in `<SYNC_DIR>/automation-changes.log`.
 3. **Anbieter-spezifische Archivierung, Pausierung & `automation-changes.log`:**
    - **Anbieter-Scope:** Eine Archivierung (`ARCHIVED`) oder Pausierung (`PAUSED`)
      bleibt immer auf den jeweiligen Anbieter selbst beschränkt (damit
@@ -262,15 +262,15 @@ Systemressourcen aus (**Solo-Betrieb**). Deshalb müssen die Self-Care-Tasks
    - **Aus der GUI archivieren (`--archive-delete <id>`):** Nicht mehr benötigte
      Automationen werden aus der Live-GUI entfernt (`config.json` + 3
      Spiegelordner) und als `.prompt.txt` (reine Textdatei mit Begründungskopf),
-     `.md` und `.json` unter `OneDrive/.SYNC/_archive/deleted_automations/<provider>/`
+     `.md` und `.json` unter `<SYNC_DIR>/_archive/deleted_automations/<provider>/`
      gespeichert (jederzeit per `--restore <id>` wiederherstellbar).
    - **Dauerhaft pausieren / reaktivieren (`STATUS-NOTIZ`):** Bei Automationen,
      die pausiert oder wieder aktiviert werden, steht der Grund direkt unterhalb
      der Kopfzeile (`[TAG] | ZWECK: ... | STATUS-NOTIZ (PAUSIERT/REAKTIVIERT <Datum> [Scope: <provider>]): <Grund> | AUFGABE: ...`),
      sodass der Namens-/Tag-Präfix am Anfang unberührt bleibt.
-   - **Gemeinsames Log (`OneDrive/.SYNC/automation-changes.log`):** Alle Anbieter
+   - **Gemeinsames Log (`<SYNC_DIR>/automation-changes.log`):** Alle Anbieter
      protokollieren jede Erstellung, Pausierung, Reaktivierung, Taktänderung und
-     Archivierung mit Begründung in `OneDrive/.SYNC/automation-changes.log`
+     Archivierung mit Begründung in `<SYNC_DIR>/automation-changes.log`
      (Spiegel: `automatization-changes.log`).
 
 ### 10. Nutzerneutrale Ziel-Aufgaben-Prioritäts- & Erfüllungs-Matrix v2.1 (`goal-task-priority-matrix`)
@@ -347,7 +347,7 @@ Live-Scheduler-Registrierung ist kein abgeschlossenes Setup.
 ### 1.4.0 (2026-11-01)
 
 - **Ziel-Aufgaben-Prioritäts-Modell (2-Achsen-Priorisierung & GUI-Signal-Disambiguierung):**
-  Anbindung an `OneDrive/.SYNC/GOAL_TASK_PRIORITY_MODEL.md` (56 deduplizierte Teilaufgaben `T-01`–`T-56` in 12 Clustern `C-01`–`C-12`), `OneDrive/.SYNC/priority_matrix.json` und `OneDrive/.SYNC/priority-change-log.txt` (Cluster-Priorität vs. Projekt-Boost wie `BACH = P0` sowie Diagnose-Matrix für GUI-Pausierung vs. GUI-Löschung).
+  Anbindung an `<SYNC_DIR>/GOAL_TASK_PRIORITY_MODEL.md` (56 deduplizierte Teilaufgaben `T-01`–`T-56` in 12 Clustern `C-01`–`C-12`), `<SYNC_DIR>/priority_matrix.json` und `<SYNC_DIR>/priority-change-log.txt` (Cluster-Priorität vs. Projekt-Boost wie `BACH = P0` sowie Diagnose-Matrix für GUI-Pausierung vs. GUI-Löschung).
 
 ### 1.3.0 (2026-11-01)
 
@@ -356,7 +356,7 @@ Live-Scheduler-Registrierung ist kein abgeschlossenes Setup.
   Producer-vs-Consumer-Gleichgewicht und verwaisten Pipeline-Stationen ergänzt.
 - **Anbieter-spezifisches Lifecycle-System:** GUI-entfernende Text-/JSON-Archivierung
   (`--archive-delete` / `--restore`), `STATUS-NOTIZ` unterhalb des `[TAG] | ZWECK:`-Kopfes
-  und gemeinsames Cross-Provider-Log `OneDrive/.SYNC/automation-changes.log` verankert.
+  und gemeinsames Cross-Provider-Log `<SYNC_DIR>/automation-changes.log` verankert.
 
 ### 1.2.0 (2026-10-31)
 

@@ -188,7 +188,7 @@ Mitgelieferte Profile: `solo` (1 Worker), `spar` (2 Worker, Default), `burst`
 
 ### Betriebsmodus (drei explizite Modi) und Teammate-Modell-Whitelist
 
-Ergänzung zu Ticket T-20260824-552689035: der Ressourcenprofil-Achse
+Ergänzung: der Ressourcenprofil-Achse
 (Worker-Anzahl) liegt eine zweite, vom Nutzer benannte Achse zugrunde — WIE
 stark der Hauptmodell selbst noch direkt umsetzt statt nur zu koordinieren.
 Beide Achsen sind in den mitgelieferten Profilen bereits gekoppelt, damit kein
@@ -273,7 +273,7 @@ Vorlage mit deaktivierter Automatik (`token_tracker.enabled: false`,
 Pfade `null`) — echte Pfade trägt jeder Nutzer selbst in seine lokale Kopie
 ein.
 
-Zusätzliche Quelle (Ticket T-20260824-552689035): `report_path` kann auch auf
+Zusätzliche Quelle: `report_path` kann auch auf
 die Statusline-Bridge `~/.claude/state/token_budget.json` zeigen (geschrieben
 vom Hook `token_budget_statusline.py`, Feld
 `five_hour.used_percentage`) — Format ist dort JSON statt Report-Prosa, beim
@@ -335,7 +335,7 @@ Stoppe die gesamte Delegation, wenn:
   der Skill `budgetierung` regelt (Profile selbst begrenzen nur die Parallelität).
 
 ### 1.3.0 (2026-08-24)
-- Delta zu Ticket T-20260824-552689035 (Ist-Stand 1.2.0 hatte bereits
+- Delta (Ist-Stand 1.2.0 hatte bereits
   Ressourcenprofile inkl. Token-Automatik — hier nur das Delta gebaut, siehe
   Vorab-Befund im Ticket):
   - `profiles.json`: `operating_mode` + `mode_label` je Profil ergänzt — macht

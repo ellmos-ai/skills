@@ -24,7 +24,7 @@ dependencies:
 
 provenance:
   origin: "custom"
-  decision_ref: "T-20260824-673115956 (Ticket-Master, User order 2026-08-24)"
+  decision_ref: "User order 2026-08-24"
 ---
 
 <img src="banner.png" width="100%" alt="decision-shot banner">
@@ -137,14 +137,14 @@ blanket or retroactive stamps.
 ## Where does the nightly backup job run?
 
 **Context:** Currently on the laptop, which often sleeps and then misses
-the job. Mac Studio runs 24/7 and has free capacity.
+the job. The always-on server runs 24/7 and has free capacity.
 
 **Laptop (status quo)**
 + No network dependency
 - Job regularly fails when the device sleeps
 - No central log overview
 
-**Mac Studio**
+**Always-on server**
 + Runs 24/7, no failures from sleep mode
 + Central logs in one place
 - Needs a working Tailscale/SSH as a prerequisite
@@ -153,11 +153,11 @@ the job. Mac Studio runs 24/7 and has free capacity.
 - "The failure isn't a bug in the script, it's a location question."
 - "Tailscale already runs stably for other jobs -- no new risk."
 
-**Recommendation:** Mac Studio -- the only option without the known
+**Recommendation:** always-on server -- the only option without the known
 sleep-mode failure, and the dependency (Tailscale) is already proven in
 production.
 
-**Full analysis:** `.SYNC/MAC_STUDIO_COMPUTE_HANDOFF.md`, section "Backup jobs"
+**Full analysis:** internal compute handoff report, section "Backup jobs"
 ```
 
 ## Configuration & Template (`shot-config.json`, `templates/`)

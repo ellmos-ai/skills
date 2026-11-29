@@ -21,7 +21,7 @@ dependencies:
   modules: [decide, decision-briefing, decision-path, decision-shot, decision-avatar]
 provenance:
   origin: "custom"
-  decision_ref: "T-20260913-107991667 (Ticket-Master, Nutzerauftrag 2026-09-13)"
+  decision_ref: "Nutzerauftrag 2026-09-13"
 ---
 
 <img src="banner.png" width="100%" alt="decision-draw banner">
@@ -130,7 +130,7 @@ Pflichtregeln aus dem Vorfall vom 2026-11-07 (Begründungen in der Anleitung):
 
 ## Verbindliche Stilregel: Nutzertexte ohne Kürzel und Nummern
 
-> **Kanonische Nutzeranweisung (Feedback 2026-09-13 / Ticket T-20260913-883789445):**
+> **Kanonische Nutzeranweisung (Feedback 2026-09-13):**
 > *„Die decision draws sind mir zu technisch, das muss ohne Nummer sein, die kennst du im Hintergrund oder nutzt du zur Texterstellung [...].“*
 
 1. **Keine technischen Kürzel im sichtbaren Nutzertext:**
@@ -222,7 +222,7 @@ strukturiert in einer SQLite-Datenbank, während Zuteilungsentscheidungen zweist
 fallen: BACH ermittelt fachlich fundiert die Kandidatenmenge, clutch wählt darin
 preis- und kapazitätsoptimal das finale Modell.
 
-Auf dem Mac Studio laufen die 24/7-Dienste geschützt und stabil über einen read-only
+Auf dem Always-on-Server laufen die 24/7-Dienste geschützt und stabil über einen read-only
 Deploy-Key; Updates ziehen automatisch ein, benachrichtigen den Operator bei laufenden
 Diensten aber sanft, statt Hintergrundprozesse hart abzuschießen. Konfigurationen
 dürfen dort bewusst hostspezifisch auf Leistung abgestimmt sein, während app-weite
@@ -237,7 +237,7 @@ Memory-Baustein und behält seinen festen Platz im Webauftritt.
 Die fünf Posten bilden keine serielle Kausalkette, sondern stellen modular entkoppelte Bausteine der täglichen Betriebsintegrität dar, die im Gesamtsystem parallel ineinandergreifen:
 
 - **Kernarchitektur & Modell-Routing (`BH-A`):** Das Modul `agents-heart` entkoppelt die Modellzuteilung. Trifft eine Aufgabe ein, ermittelt BACH fachbezogen die Kandidatenmenge und clutch wählt kosten- und kapazitätsoptimal das Modell.
-- **Host-Konfiguration & Deploy-Integrität (`CF-A`, `MD-A`):** Während auf dem Laptop und der Workstation konsistente Reasoning-Stufen gelten (`CF-A`; hostabhängige Modelle bleiben transparent), betreibt der Mac Studio seine persistenten Hintergrundprozesse unter validierten Einstellungen. Bei Aktualisierungen zieht der Mac den Code via Read-only Deploy-Key (`MD-A`); der GUI-Server startet neu, während langlebige 24/7-Dienste den Update-Bedarf sanft an das Dashboard melden.
+- **Host-Konfiguration & Deploy-Integrität (`CF-A`, `MD-A`):** Während auf dem Laptop und der Workstation konsistente Reasoning-Stufen gelten (`CF-A`; hostabhängige Modelle bleiben transparent), betreibt der Always-on-Server seine persistenten Hintergrundprozesse unter validierten Einstellungen. Bei Aktualisierungen zieht der Mac den Code via Read-only Deploy-Key (`MD-A`); der GUI-Server startet neu, während langlebige 24/7-Dienste den Update-Bedarf sanft an das Dashboard melden.
 - **Domänen-Persistenz & Fristen (`VM-A`):** Applikationen wie der VersicherungsManager schreiben Fristen und Deadlines gegen eine app-weite `settings`-Tabelle nach routinika-Muster. Zeitrechnungen und Deadline-Projektionen operieren über alle Profile hinweg deterministisch auf derselben IANA-Zeitzone.
 - **Öffentlicher Auftritt (`PD-A`):** Der nächtliche Seiten-Builder validiert den Zustand der Repositories. USMC wird mit korrigierter `public`-Deklaration fehlerfrei publiziert, ohne Warnungen in den Sicherheits-Gates auszulösen.
 
@@ -250,8 +250,8 @@ Da die Vorlage für diese fünf Posten im Abhängigkeitsgraphen ([decision-path]
 - **Strang A (Termingebunden — Frist 2026-09-14):**
   1. USMC-Metadaten auf `public` nachziehen (`PD-A`); Draft-PR #2 verwerfen. Duldet wegen des nächtlichen Builder-Laufs keinen Aufschub, ist technisch jedoch von allen anderen Strängen unabhängig.
 - **Strang B (Host-Konfiguration & Mac-Deploy — parallel ausführbar):**
-  1. B1: Sollwerte in `.SYNC` festschreiben (`CF-A`), Reasoning-Stufe `high` für beide Hosts synchronisieren.
-  2. B2 (unabhängig von B1): Read-only Deploy-Key auf Mac Studio hinterlegen und Pull-and-Report-Skript einrichten (`MD-A`).
+  1. B1: Sollwerte in `<SYNC_DIR>` festschreiben (`CF-A`), Reasoning-Stufe `high` für beide Hosts synchronisieren.
+  2. B2 (unabhängig von B1): Read-only Deploy-Key auf dem Always-on-Server hinterlegen und Pull-and-Report-Skript einrichten (`MD-A`).
 - **Strang C (Domänen-Datenbank — parallel ausführbar):**
   1. Migration der app-weiten `settings`-Tabelle im VersicherungsManager nach routinika-Vorbild implementieren (`VM-A`), um die saubere Basis für den nachgelagerten Publisher-Bau zu schaffen.
 - **Strang D (Architektur-Herauslösung — interner Mehrstufenplan):**
@@ -301,7 +301,7 @@ Gibt der Nutzer eine inhaltliche Korrektur ein, z. B.:
 
 | Originalkorrektur (Wortlaut des Nutzers) | Betroffene Kürzel | Domino-Status (welche abhängigen Knoten kippen dadurch) | Offene Mehrdeutigkeiten |
 |---|---|---|---|
-| *„Keine hostspezifischen Sonderwege auf dem Mac: MD-A braucht volles Schreibrecht (A2) für direkte Pushes, und CF-A soll alle Konfigurationen strikt an die Workstation angleichen (Gruppe 1=A, 2=A).“* | `MD-A`, `CF-A` *(Mehrfachtreffer: 1 Aussage bewegt 2 Posten)* | **`MD-A`:** Kippt von A1 auf A2. Erfordert SSH-Write-Key auf Mac Studio, Push-Rechte im GitHub-Repo `bach` und Sicherheitsprüfung des LaunchAgents.<br>**`CF-A`:** Gruppe 1 kippt von C auf A (Laptop-Claude-Desktop wird restriktiver). Gruppe 2 kippt von B auf A (`codex.model` wird starr angeglichen). Gruppe 3 bleibt B (`high`), da bereits synchron. | **`CF-A` Gruppe 1:** Nutzer verlangt Angleichung an Workstation (1=A) — Rückfrage nötig, ob die bisher bewusste Freizügigkeit auf dem Laptop wirklich entzogen werden soll.<br>**`MD-A`:** Unklar, ob Write-Key für alle Repos oder nur für `bach` gelten soll. |
+| *„Keine hostspezifischen Sonderwege auf dem Mac: MD-A braucht volles Schreibrecht (A2) für direkte Pushes, und CF-A soll alle Konfigurationen strikt an die Workstation angleichen (Gruppe 1=A, 2=A).“* | `MD-A`, `CF-A` *(Mehrfachtreffer: 1 Aussage bewegt 2 Posten)* | **`MD-A`:** Kippt von A1 auf A2. Erfordert SSH-Write-Key auf dem Always-on-Server, Push-Rechte im GitHub-Repo `bach` und Sicherheitsprüfung des LaunchAgents.<br>**`CF-A`:** Gruppe 1 kippt von C auf A (Laptop-Claude-Desktop wird restriktiver). Gruppe 2 kippt von B auf A (`codex.model` wird starr angeglichen). Gruppe 3 bleibt B (`high`), da bereits synchron. | **`CF-A` Gruppe 1:** Nutzer verlangt Angleichung an Workstation (1=A) — Rückfrage nötig, ob die bisher bewusste Freizügigkeit auf dem Laptop wirklich entzogen werden soll.<br>**`MD-A`:** Unklar, ob Write-Key für alle Repos oder nur für `bach` gelten soll. |
 
 **2. Status der unberührten Posten (Schutz vor ungefragtem Mitbuchen):**
 - Die unveränderten Posten `BH-A`, `VM-A` und `PD-A` werden **nicht** gebucht!
@@ -312,7 +312,7 @@ Gibt der Nutzer eine inhaltliche Korrektur ein, z. B.:
 - `decision-draw` besitzt keinen eigenen Schreibmechanismus.
 - Übergeben wird an **[decision-briefing](../decision-briefing/SKILL.md) Phase 4** nur, was die Tabelle als eindeutig ausweist: `CF-A` Gruppe 2 = A und Gruppe 3 = B.
 - **Nicht** übergeben werden `MD-A` und `CF-A` Gruppe 1 — für beide steht in der Spalte *Offene Mehrdeutigkeiten* eine Rückfrage. Eine Mehrdeutigkeit, die man vor der Buchung klären wollte, darf man nicht in derselben Runde als geklärt verbuchen.
-- Phase 4 trägt die eindeutigen Teile mit Begründung in Ticket `T-20260913-947070291.txt` ein und aktualisiert `DECIDED-AND-DONE.md`. Ticket `T-20260913-799464688.txt` (`MD-A`) bleibt offen, bis die Rückfrage beantwortet ist.
+- Phase 4 trägt die eindeutigen Teile mit Begründung in das zugehörige Ticket ein und aktualisiert `DECIDED-AND-DONE.md`. Das Ticket zu `MD-A` bleibt offen, bis die Rückfrage beantwortet ist.
 
 ---
 
@@ -320,11 +320,11 @@ Gibt der Nutzer eine inhaltliche Korrektur ein, z. B.:
 
 | Klartext-Titel | Internes Kürzel | Ticket / Quelle | Unterstellte Empfehlung | Konfidenz | Link / Details |
 |---|---|---|---|---|---|
-| Modell-Backend als eigenes Herzstück | `BH-A` | `T-20260913-896336887` | 1A / 2A / 3A / 4B / 5A / 6A | 🟢 | `docs/MODELL-BACKEND-KONZEPT_2026-09-13.md` |
-| Sichere Deploy-Schlüssel auf dem Mac | `MD-A` | `T-20260913-799464688` | A1 + Skript (nur Melden für 24/7) | 🟢 | Ticket `T-20260913-799464688.txt` |
-| Einheitliche Konfigurations-Sollwerte | `CF-A` | `T-20260913-947070291` | 1C (begründet) / 2B (hostabh.) / 3B (high) | 🟢 / 🟡 | Ticket `T-20260913-947070291.<HOST>.txt` |
-| Feste Zeitzone im VersicherungsManager | `VM-A` | `T-20260906-496406575` | A (app-weite settings wie routinika) | 🟢 | Ticket `T-20260906-496406575.<HOST>.txt` |
-| Öffentliche Bereitstellung der USMC-Dokumentation | `PD-A` | `T-20260913-609930207` | A (auf public nachziehen, Status quo) | 🟢 | Ticket `T-20260913-609930207.txt` |
+| Modell-Backend als eigenes Herzstück | `BH-A` | `T-YYYYMMDD-NNNNNNNNN` | 1A / 2A / 3A / 4B / 5A / 6A | 🟢 | `docs/MODELL-BACKEND-KONZEPT_2026-09-13.md` |
+| Sichere Deploy-Schlüssel auf dem Mac | `MD-A` | `T-YYYYMMDD-NNNNNNNNN` | A1 + Skript (nur Melden für 24/7) | 🟢 | zugehöriges Ticket |
+| Einheitliche Konfigurations-Sollwerte | `CF-A` | `T-YYYYMMDD-NNNNNNNNN` | 1C (begründet) / 2B (hostabh.) / 3B (high) | 🟢 / 🟡 | zugehöriges Ticket |
+| Feste Zeitzone im VersicherungsManager | `VM-A` | `T-YYYYMMDD-NNNNNNNNN` | A (app-weite settings wie routinika) | 🟢 | zugehöriges Ticket |
+| Öffentliche Bereitstellung der USMC-Dokumentation | `PD-A` | `T-YYYYMMDD-NNNNNNNNN` | A (auf public nachziehen, Status quo) | 🟢 | zugehöriges Ticket |
 ```
 
 ---
@@ -365,7 +365,7 @@ Farben, Fenstergrößen, Formular-Limits, Bildgrenzen und Server-Parameter liege
 - Hardcodierte Theme-/Fenster-, Formular- und Server-Schwellen in `draw-config.json` ausgelagert (`scripts/draw_config.py` mit Selbstheilungs-Fallback); Markdown-/HTML-Ausgabe-Templates unter `templates/` ausgelagert und `tests/test_decision_draw.py` ergänzt.
 
 ### 1.5.0 (2026-11-15)
-- Formular ohne Ordnerdialog speichern: `scripts/formular/serve_form.py` (lokaler Speicherdienst auf 127.0.0.1, nur Standardbibliothek) öffnet das Formular im normalen Edge und schreibt die Antwort selbst; Anleitung zum Öffnen und Speichern im Formular-Abschnitt, Rückfall ohne Python bleibt (Download-Links, Text, Ordnerdialog zuletzt). Anlass: Ticket T-20261115-242335144.
+- Formular ohne Ordnerdialog speichern: `scripts/formular/serve_form.py` (lokaler Speicherdienst auf 127.0.0.1, nur Standardbibliothek) öffnet das Formular im normalen Edge und schreibt die Antwort selbst; Anleitung zum Öffnen und Speichern im Formular-Abschnitt, Rückfall ohne Python bleibt (Download-Links, Text, Ordnerdialog zuletzt). Anlass:.
 ### 1.4.0 (2026-11-14)
 - Kurzfassung als Standard (Nutzeranweisung 2026-11-14: „Gib mir alle Entscheidungen in der empfohlenen Form ausgeschrieben“): Einleitungszeile, nummerierte Liste mit ein bis zwei Sätzen je Entscheidung in Ergebnisform, Abnahmezeile. Der achtteilige Aufbau heißt jetzt „Ausführliche Fassung“ und kommt nur auf ausdrücklichen Wunsch. Anlass: Ein Draw über acht Audit-Entscheidungen fiel nach dem Pflichtaufbau so lang aus, dass der Nutzer ihn als aufgebläht zurückwies.
 - `description` beginnt mit dem Auslöser und nennt die Kurzfassung; neues Beispiel (Pilot als Kurzfassung); Stilregel 2 und 4, Abgrenzungstabelle und Praxisregel 8 entsprechend angepasst. Rücktransfer- und Formularregeln unverändert.
@@ -385,7 +385,7 @@ Farben, Fenstergrößen, Formular-Limits, Bildgrenzen und Server-Parameter liege
 - `references/viewer.md` korrigiert: Die Prüfung der Rücknahme-Herkunft bei `preselect: none` schützt vor versehentlicher Vorbelegung, nicht vor absichtlicher Dateimanipulation. `history` ins `draw.schema.json` aufgenommen.
 
 ### 1.1.0 (2026-09-18)
-- Stilregel für nutzergerechte Entscheidungstexte verankert (T-20260913-883789445, Nutzeranweisung 2026-09-13):
+- Stilregel für nutzergerechte Entscheidungstexte verankert (Nutzeranweisung 2026-09-13):
   - Keine technischen Kürzel, Ticket-/D-Nummern, Pfade oder Messwerte im sichtbaren Nutzertext.
   - 2–4 Sätze Alltagssprache in Ich-Form (Lage, „Ich mache …“, Rückfall) je Posten.
   - Sprechende Klartext-Titel zur Identifikation und Abnahme.
@@ -401,6 +401,6 @@ Farben, Fenstergrößen, Formular-Limits, Bildgrenzen und Server-Parameter liege
   - Abgrenzung zu `decision-shot` über Ausgabeformat (strukturierte Einzelblöcke mit Pro/Contra vs. zusammenhängendes Zielbild mit Gesamtabnahme) präzisiert.
 
 ### 1.0.0 (2026-09-13)
-- Erstfassung auf Basis des Nutzerauftrags T-20260913-107991667.
+- Erstfassung auf Basis eines Nutzerauftrags.
 - Siebenteiliger verbindlicher Aufbau (Bündel, Konzept, Zusammenspiel, Umsetzung, Grenzen, Abnahme, Rücktransfer).
 - Bündelungslogik auf Basis von `decision-path` und Rückschreibe-Brücke zu `decision-briefing` Phase 4.

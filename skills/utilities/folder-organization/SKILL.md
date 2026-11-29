@@ -227,7 +227,7 @@ anlegen, damit keine Selbstfütterung entsteht.
    bleibt genau **eine** kanonische Datei erhalten nach folgender deterministischer Priorität:
    - **(1) Kanonischer Zielordner** vor Root-Ablage oder veraltetem Doppelordner,
    - **(2) Expliziter Datumsstempel im Dateinamen** (`*_YYYY-MM-DD.*`) vor undatierter Schattenkopie,
-   - **(3) Sauberer Originalname** vor Cloud-/OneDrive-Konfliktkopien (`*-<HOST>-2..N.*`, `*(1).*`).
+   - **(3) Sauberer Originalname** vor Cloud-Konfliktkopien (`*-<HOST>-2..N.*`, `*(1).*`).
    Alle übrigen identischen Kopien sowie inhaltsleere 1-Zeilen-Stub-READMEs aus aufgelösten
    Altordnern werden reversibel in den Prüf-Papierkorb (`_trash_review` / `fc_safe_delete`) gelegt.
 2. **Stufe B — Gleicher Dateiname, aber verschiedener SHA-256-Hash:** Niemals überschreiben oder als
@@ -254,13 +254,13 @@ Agenten-Regeln weiter in die alten Pfade oder direkt in den Root schreiben:
 - **Steuerdateien im Root aktualisieren:** `CLAUDE.md`, `ARCHITECTURE.md` (inkl. Mermaid-Lint),
   `README.md`/`LIESMICH.txt` und `.MOVED.md`-Wegweiser auf die neue Cluster-Topologie bringen.
 - **Aktive Schreiber ermitteln und umstellen:** Per Volltextsuche in Skripten, Sidecars,
-  Scheduler-Definitionen und globalen Auslieferungsregeln (`USER.md`, `OneDrive/CLAUDE.md`) prüfen,
+  Scheduler-Definitionen und globalen Auslieferungsregeln (`USER.md`, `<CLOUD_DIR>/CLAUDE.md`) prüfen,
   wer in den bereinigten Ordner schreibt. Lokale Pfade sofort auf die neuen Themencluster umstellen
   und das parallele Schreiben undatierter Schattenkopien (neben datierten Berichten) abstellen, da
   dies auf Cloud-Drives zwangsläufig `*-HOST-2`-Konfliktkopien erzeugt.
 - **Cross-Actor-/Cross-Host-Auftrag:** Können Schreiber auf anderen Hosts oder von anderen Agenten
   nicht direkt gepatcht werden, einen verbindlichen Anpassungsauftrag im gemeinsamen Sync-Kanal
-  (`.SYNC/agents/AUFTRAG_*.md`) hinterlegen.
+  (`<SYNC_DIR>/agents/AUFTRAG_*.md`) hinterlegen.
 
 **8c. Fallstricke auf Windows & Cloud-Sync-Laufwerken (NTFS / OneDrive):**
 - **NTFS Case-Insensitivity bei Ordner-Umbenennungen:** Soll ein Ordner von `GROSSBUCHSTABEN` auf
@@ -320,7 +320,7 @@ und vorgeschlagene wiederkehrende Regeln. Eine Planung ist keine ausgeführte Or
 - Zweistufige Duplikat-Auflösung in Schritt 7b ergänzt: deterministische Kanonik-Priorität bei
   exakter SHA-256-Gleichheit (Zielordner → Datumsstempel → Originalname vor Cloud-Konfliktkopie)
   gegenüber inhaltlich/zeitlicher Disambiguierung bei Namensgleichheit mit verschiedenem Hash.
-- Schreiber-Rückverfolgung (Upstream-Schutz: Steuerdateien, lokale Skripte/Sidecars, `.SYNC`-Auftrag)
+- Schreiber-Rückverfolgung (Upstream-Schutz: Steuerdateien, lokale Skripte/Sidecars, `<SYNC_DIR>`-Auftrag)
   und Windows-/OneDrive-NTFS-Fallstricke (Zwei-Schritt-Case-Rename, Staging leerer Ordner bei
   `WinError 5`, Ausklammern dehydrierter Cache-Artefakte vor SHA-256) in Schritt 8b/8c ergänzt.
 

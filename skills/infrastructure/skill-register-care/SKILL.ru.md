@@ -43,7 +43,7 @@ provenance:
 
 - `~/.claude/skills/code-skill-index/references/catalog-*.md` (каталоги категорий)
 - Индекс навыков (главный список)
-- `<USER_HOME>\OneDrive\.USR\SKILL-MAP.md` (карта семейств и маршрутизации)
+- `<USER_DOCS>\SKILL-MAP.md` (карта семейств и маршрутизации)
 
 ## Процедура проверки расхождений (Drift-Check)
 

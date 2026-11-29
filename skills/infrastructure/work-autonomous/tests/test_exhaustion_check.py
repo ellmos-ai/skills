@@ -240,7 +240,7 @@ def test_all_locatable_true_when_everything_present(isolated_home, monkeypatch):
     assert ec.unavailable_roles(checks) == []
 
 
-# --- TICKET-MASTER-Intake-Gate (T-20260902-729068782) ---
+# --- TICKET-MASTER-Intake-Gate ---
 
 
 def test_intake_gate_blocks_stop_while_inbox_open():

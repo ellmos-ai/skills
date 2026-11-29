@@ -54,9 +54,9 @@ per `do`/`click_name`/`invoke`/`tree` -- alle Koordinaten normalisiert `0..1` re
 zum virtuellen Desktop.
 
 - **Quelle (Python-Engine):** `github.com/ellmos-ai/open-compute`, lokaler Klon
-  `%USERPROFILE%\OneDrive\.TOPICS\.AI\.MODULES\.TOOLS\open-compute\`
+  `<PROJECTS_DIR>\.AI\.MODULES\.TOOLS\open-compute\`
 - **MCP-Launcher (npm-Wrapper):** `github.com/ellmos-ai/open-compute-mcp`, lokaler Klon
-  `%USERPROFILE%\OneDrive\.TOPICS\.AI\.MCP\open-compute-mcp\` (README/README_de/llms.txt
+  `<PROJECTS_DIR>\.AI\.MCP\open-compute-mcp\` (README/README_de/llms.txt
   dort sind die kanonische Doku -- dieser Skill fasst nur den Bridging-Teil zusammen).
 - **CLI-Fallback ohne MCP:** Der `oc`-Befehl (`open_compute.cli:main`) ist ein
   eigenstaendiger Konsolen-Einstiegspunkt -- funktioniert auch dort, wo (noch) kein
@@ -115,7 +115,7 @@ den Desktop fuer Cloud-Console-Screenshots, waehrend der User parallel in einem
 DATENGESCHUETZTEN Bereich arbeitete (Outlook, berufliches Postfach). Ein
 `activate_window`-Fuzzy-Match ("Messwerte") traf zudem das falsche Fenster (Outlook statt
 Edge-Cloud-Console) -- ein Screenshot erfasste kurz private Mailinhalte (nicht gespeichert,
-nicht weiterverwendet). Ticket T-20260818-895473048.
+nicht weiterverwendet).
 
 Ab sofort gilt -- **unabhaengig vom technischen Not-Aus weiter unten, als Verhaltensregel
 fuer den Agenten selbst:**
@@ -154,7 +154,7 @@ Der MCP-Server verfuegt ueber einen serverseitig erzwungenen Kill-Switch und ein
   zurueck -- kein separates Nachfragen noetig, `signal_status()` bleibt zusaetzlich als
   Abfrageweg bestehen (Feld `aborted`/`abort_reason`, nicht konsumierend).
 - **Automatische Pflicht-Karenz (4.0 s Standard + 120 s Cooldown):**
-  Die Karenzzeit (`signal.pre_action_grace_seconds = 4.0`, Bereich 3-5s laut User, 4.0s als Mittelwert; vorher 20s, vom User als zu lang empfunden) wird vor der ersten zustandsaendernden Aktion einer Sitzung **serverseitig automatisch erzwungen**, auch OHNE manuellen `signal_show`-Aufruf (T-20260825-540085216). Waehrenddessen zeigt das Overlay das Label **`Start in N Sekunden`**. Nach Ablauf gilt ein Cooldown von 120 s (`grace_cooldown_seconds = 120.0`), in dem Folgeaktionen sofort ausgefuehrt werden. Das Tool-Ergebnis enthaelt die Karenz-Information.
+  Die Karenzzeit (`signal.pre_action_grace_seconds = 4.0`, Bereich 3-5s laut User, 4.0s als Mittelwert; vorher 20s, vom User als zu lang empfunden) wird vor der ersten zustandsaendernden Aktion einer Sitzung **serverseitig automatisch erzwungen**, auch OHNE manuellen `signal_show`-Aufruf. Waehrenddessen zeigt das Overlay das Label **`Start in N Sekunden`**. Nach Ablauf gilt ein Cooldown von 120 s (`grace_cooldown_seconds = 120.0`), in dem Folgeaktionen sofort ausgefuehrt werden. Das Tool-Ergebnis enthaelt die Karenz-Information.
 - **User-Aktivitaets-Wache (opt-in, `OC_HUMAN_ACTIVITY_WATCH=on`):** erkennt echte, nicht
   vom Agenten selbst ausgeloeste Maus-/Tastatur-Eingaben kurz vor einer Aktion und pausiert
   automatisch (derselbe Not-Aus-Zustand, erneute Freigabe nur nach Nutzerfreigabe).
@@ -212,7 +212,7 @@ claude mcp add --scope user open-compute -- "%USERPROFILE%/.venvs/open-compute-m
 (venv einmalig anlegen falls noetig: `python -m venv ~/.venvs/open-compute-mcp` dann
 `~/.venvs/open-compute-mcp/Scripts/pip install "open-compute[mcp,local,uia] @ git+https://github.com/ellmos-ai/open-compute.git"`).
 Wer ein bestimmtes MCP-Profil (`base`/`research`/`software`/…) dauerhaft mit open-compute
-ausstatten will, traegt den Server zusaetzlich dort ein (`.TOPICS/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md`).
+ausstatten will, traegt den Server zusaetzlich dort ein (`<PROJECTS_DIR>/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md`).
 
 ### Codex
 
@@ -327,7 +327,7 @@ Workstation-Session vom Laptop aus) und kein direkter SSH-/CLI-Weg reicht:
 - **Text stattdessen uebertragen ueber:**
   1. die geteilte RDP-Zwischenablage (lokal `Set-Clipboard`, dann im Remote-Fenster
      `Ctrl+V` per `do`), oder
-  2. -- robuster bei laengeren/strukturierten Inhalten -- als Datei ueber `.SYNC`
+  2. -- robuster bei laengeren/strukturierten Inhalten -- als Datei ueber `<SYNC_DIR>`
      ablegen und im Remote-System von dort lesen/einfuegen lassen.
 - **Ausgangszustand wiederherstellen:** nach Abschluss das Fenster wieder minimieren
   und den zuvor aktiven Tab/Zustand zuruecksetzen, statt eine veraenderte
@@ -348,13 +348,13 @@ wenn eine Nachricht inhaltlich sinnvoll waere.
 
 ## Referenzen
 
-- `.TOPICS/.AI/.MCP/open-compute-mcp/README.md` / `README_de.md` / `llms.txt` --
+- `<PROJECTS_DIR>/.AI/.MCP/open-compute-mcp/README.md` / `README_de.md` / `llms.txt` --
   vollstaendige Tool-Tabelle, Safety-Details, Client-Config-Beispiele.
-- `.TOPICS/.AI/.MODULES/.TOOLS/open-compute/_reports/OPERATOR_NOTES_2026-06-20.md` --
+- `<PROJECTS_DIR>/.AI/.MODULES/.TOOLS/open-compute/_reports/OPERATOR_NOTES_2026-06-20.md` --
   Live-Test-Erfahrungsbericht (Reibungspunkte: viele Einzel-Roundtrips, manuelles
   Koordinaten-Schaetzen -- daher oben die Empfehlung "semantisch vor Pixel, Batches vor
   Einzelaufrufen").
-- `.TOPICS/MCP-SERVER-TIPS.md`, `.TOPICS/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md` --
+- `<PROJECTS_DIR>/MCP-SERVER-TIPS.md`, `<PROJECTS_DIR>/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md` --
   MCP-Profile pflegen, falls open-compute dauerhaft in ein Profil soll.
 
 ## Die Zwischenablage gehört dem Nutzer [U 2026-08-02, zweimal verletzt]

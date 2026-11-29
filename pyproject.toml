@@ -81,7 +81,7 @@ target-version = "py310"
 line-length = 120
 # "skills" stand hier bis 2026-09-12 und blendete den gesamten Skill-Baum aus --
 # also den groessten Teil des Repos. Ausgenommen bleiben nur Archiv und Vorlagen:
-# beides ist absichtlich unfertiger bzw. eingefrorener Code (T-20260912-382792744).
+# beides ist absichtlich unfertiger bzw. eingefrorener Code.
 exclude = [
     ".git",
     "__pycache__",

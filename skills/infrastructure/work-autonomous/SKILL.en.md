@@ -252,7 +252,7 @@ a system, that part of the fingerprint stays constant forever — a once-falsely
 installed or `_control-center/_CONTROL/_DECISIONS/` is later created. The reachability part fixes this
 directly: whenever WHICH roles are unavailable changes (a source appears or disappears), the
 fingerprint changes automatically — the guard notices on the next call and re-runs the chain. This
-is "transplanting" in the sense of the grounding metaphor (T-20260815-371628859): a change in
+is "transplanting" in the sense of the grounding metaphor: a change in
 environment triggers a new search, without anyone having to manually reset the guard.
 
 **Procedure before every chain run:**
@@ -310,7 +310,7 @@ WORK-AUTONOMOUS: STOP (user-only)                                  — only USER
 `exhausted` means "I checked everything there was to check — the work is genuinely done". `blind`
 means "I'm missing infrastructure to even check — that's not a completed work state, it's a gap".
 A `/loop`/`/goal` construct that treats both the same (the loop ends either way) must not REPORT
-them the same to the user — otherwise exactly the information T-20260815-205101335 asked for
+them the same to the user — otherwise exactly the information the original audit request asked for
 disappears again.
 
 ## Relationship to other skills
@@ -351,7 +351,7 @@ Tick 4 (2 minutes later, e.g. triggered by another loop re-invocation):
         → Chain NOT run again.
         → WORK-AUTONOMOUS: STOP (guard, exhausted unchanged since T1)
 
-Counter-example — system WITHOUT Gardener/USMC (the core case from T-20260815-205101335):
+Counter-example — system WITHOUT Gardener/USMC:
 Tick 1: nothing visible. Self-knowledge check: decisions.ledger located (empty),
         memory.organic/memory.curated NOT locatable (CLI missing) → unavailable,
         user.model located (empty).
@@ -369,7 +369,7 @@ Tick 2 (user installs grounding-seed + usmc on this system):
 
 ### 1.6.0 (2026-11-22)
 - Implemented the covered follow-up step rule (`Folgeschritt-Regel`) approved via avatar decision on
-  2026-11-21 (`T-20261115-774992728`, analysis `AUTORITAET-UND-ABSICHT_ANALYSE_2026-11-15.md` §4.1 a–f):
+  2026-11-21 (analysis `AUTORITAET-UND-ABSICHT_ANALYSE_2026-11-15.md` §4.1 a–f):
   - Added the Tier 1 **Authority-desert gate** before any `USER/` routing, combined ask, or user
     question, referencing `open-ocean` (`ocean authority check` / `tools/escalation_ladder.py`).
   - Added the covered follow-up boundary row before `USER/*`, updated `USER/*`, bundling pre-check
@@ -377,7 +377,7 @@ Tick 2 (user installs grounding-seed + usmc on this system):
     and chain step 1 with session-goal lookup.
 
 ### 1.5.1 (2026-09-09)
-- T-20260909-282509082: The documented fallback for `decisions.ledger` and `user.model` now follows the verified Control-Center move to `_CONTROL/_DECISIONS` and `_CONTROL/_USER-MIND`. Resolver priority and fail-closed behavior remain unchanged.
+- The documented fallback for `decisions.ledger` and `user.model` now follows the verified Control-Center move to `_CONTROL/_DECISIONS` and `_CONTROL/_USER-MIND`. Resolver priority and fail-closed behavior remain unchanged.
 
 ### 1.5.0 (2026-09-09)
 - P-018: Important newly generated, persistently stored work reports, handoffs, and receipts end
@@ -387,7 +387,7 @@ Tick 2 (user installs grounding-seed + usmc on this system):
   `CLAUDE.md`, READMEs, and old files remain excluded from blanket or retroactive stamping.
 
 ### 1.4.0 (2026-09-03)
-- Minimally invasive addition from ticket T-20260902-729068782: new
+- Minimally invasive addition: new
   **TICKET-MASTER intake gate** at Tier 1 (priority over `ACTIONABLE`/`BLOCKED`/`WAITING`) — only
   relevant when a ticket system is part of the context. While `INBOX/` (including informal
   entries) is not fully triaged, no `NO_WORK`/exhaustion signal/guard STOP may arise. Evidence
@@ -399,7 +399,7 @@ Tick 2 (user installs grounding-seed + usmc on this system):
   releases once INBOX is empty).
 
 ### 1.3.0 (2026-08-19)
-- Minimal integration from ticket T-20260819-461890468 (new `tidy-up` skill): Tier 1 gains an
+- Minimal integration (new `tidy-up` skill): Tier 1 gains an
   additional independent source — due `tidy-up` runs for the active project
   (Tasksolver+Writer+Maintainer pass; see that skill). This adds no new chain step and does not
   change Tier 2, the guard, or the termination signals. `tidy-up` checks its own due state through
@@ -408,12 +408,11 @@ Tick 2 (user installs grounding-seed + usmc on this system):
   `/goal` construction combining `/work-autonomous` and `/tidy-up`.
 
 ### 1.2.0 (2026-08-15)
-- Retrofit from ticket T-20260815-205101335 (audit request: "check whether the solution there
+- Retrofit (audit request: "check whether the solution there
   holds up against the grounding metaphor" — finding on the shipped skill: it held up on three
   points, but NOT on the distinction "queried and empty" vs. "couldn't even be queried" — the
   chain reported `STOP (exhausted)` even on systems without Gardener/USMC/`_DECISIONS`, without
-  ever having checked that. First real application of `grounding-seed`, ticket
-  T-20260815-371628859).
+  ever having checked that. First real application of `grounding-seed`).
 - **Added self-knowledge:** four declared needs (`decisions.ledger`, `memory.organic`,
   `memory.curated`, `user.model`) before the chain, instead of blindly searching four hard-coded
   locations.
@@ -442,12 +441,12 @@ Tick 2 (user installs grounding-seed + usmc on this system):
   fixed here. Without `grounding-seed` installed, the documented fallback behaves identically.
 
 ### 1.1.0 (2026-08-15)
-- Reference retrofit from ticket T-20260815-385400870: step 2 (decision register) now resolves
+- Reference retrofit: step 2 (decision register) now resolves
   its location via the `decisions.ledger` role (`source_resolver.resolve(...)`, module
   `source-resolver`) instead of hard-wiring it — with a documented fallback to the previous path
   if the resolver isn't installed. Functional behavior unchanged.
 
 ### 1.0.0 (2026-08-15)
-- First version from ticket T-20260815-522639345: two-tier operating model, four-step
+- First version: two-tier operating model, four-step
   verification chain, boundary table following `ticket-master` categories, USMC-backed guard
   against infinite loops, unambiguous termination signal for `/loop`/`/goal` constructs.

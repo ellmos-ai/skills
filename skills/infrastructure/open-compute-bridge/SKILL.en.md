@@ -55,10 +55,10 @@ image, and acts via `do`/`click_name`/`invoke`/`tree` -- all coordinates
 normalized `0..1` relative to the virtual desktop.
 
 - **Source (Python engine):** `github.com/ellmos-ai/open-compute`, local
-  clone `%USERPROFILE%\OneDrive\.TOPICS\.AI\.MODULES\.TOOLS\open-compute\`
+  clone `<PROJECTS_DIR>\.AI\.MODULES\.TOOLS\open-compute\`
 - **MCP launcher (npm wrapper):** `github.com/ellmos-ai/open-compute-mcp`,
   local clone
-  `%USERPROFILE%\OneDrive\.TOPICS\.AI\.MCP\open-compute-mcp\`
+  `<PROJECTS_DIR>\.AI\.MCP\open-compute-mcp\`
   (README/README_de/llms.txt there are the canonical docs -- this skill
   only summarizes the bridging part).
 - **CLI fallback without MCP:** the `oc` command
@@ -98,8 +98,7 @@ desktop via open-compute for cloud-console screenshots, while the user was
 concurrently working in a DATA-PROTECTED area (Outlook, a work mailbox). A
 fuzzy `activate_window` match ("Messwerte") also hit the wrong window
 (Outlook instead of the Edge cloud console) -- a screenshot briefly
-captured private mail content (not saved, not reused). Ticket
-T-20260818-895473048.
+captured private mail content (not saved, not reused).
 
 From now on the following applies -- **independent of the technical
 kill-switch further below, as a behavioral rule for the agent itself:**
@@ -220,7 +219,7 @@ claude mcp add --scope user open-compute -- "%USERPROFILE%/.venvs/open-compute-m
 `~/.venvs/open-compute-mcp/Scripts/pip install "open-compute[mcp,local,uia] @ git+https://github.com/ellmos-ai/open-compute.git"`).
 Whoever wants to permanently equip a specific MCP profile
 (`base`/`research`/`software`/…) with open-compute also adds the server
-there (`.TOPICS/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md`).
+there (`<PROJECTS_DIR>/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md`).
 
 ### Codex
 
@@ -365,7 +364,7 @@ enough:
   1. the shared RDP clipboard (locally `Set-Clipboard`, then `Ctrl+V` via
      `do` in the remote window), or
   2. -- more robust for longer/structured content -- drop it as a file
-     via `.SYNC` and have it read/pasted from there on the remote system.
+     via `<SYNC_DIR>` and have it read/pasted from there on the remote system.
 - **Restore the original state:** after finishing, minimize the window
   again and reset the previously active tab/state, instead of leaving a
   changed work environment behind.
@@ -385,15 +384,15 @@ into foreign windows, even if a message would be substantively useful.
 
 ## References
 
-- `.TOPICS/.AI/.MCP/open-compute-mcp/README.md` / `README_de.md` /
+- `<PROJECTS_DIR>/.AI/.MCP/open-compute-mcp/README.md` / `README_de.md` /
   `llms.txt` -- the full tool table, safety details, client config
   examples.
-- `.TOPICS/.AI/.MODULES/.TOOLS/open-compute/_reports/OPERATOR_NOTES_2026-06-20.md`
+- `<PROJECTS_DIR>/.AI/.MODULES/.TOOLS/open-compute/_reports/OPERATOR_NOTES_2026-06-20.md`
   -- a live-test experience report (friction points: many individual
   round-trips, manual coordinate guessing -- hence the recommendation
   above, "semantic over pixel, batches over individual calls").
-- `.TOPICS/MCP-SERVER-TIPS.md`,
-  `.TOPICS/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md` -- maintaining MCP
+- `<PROJECTS_DIR>/MCP-SERVER-TIPS.md`,
+  `<PROJECTS_DIR>/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md` -- maintaining MCP
   profiles, if open-compute should go into a profile permanently.
 
 ## The clipboard belongs to the user [U 2026-08-02, violated twice]

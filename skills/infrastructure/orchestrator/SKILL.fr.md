@@ -185,7 +185,7 @@ Profils fournis : `solo` (1 exécutant), `spar` (2 exécutants, par défaut), `b
 
 ### Mode opératoire (trois modes explicites) et liste blanche de modèles des coéquipiers
 
-Complément au ticket `T-20260824-552689035` : l'axe du profil de ressources
+Complément : l'axe du profil de ressources
 (nombre d'exécutants) repose sur un second axe nommé par l'utilisateur — À QUEL POINT
 le modèle principal continue d'implémenter directement au lieu de seulement coordonner.
 Les deux axes sont déjà couplés dans les profils fournis afin qu'aucun chemin de
@@ -264,7 +264,7 @@ et l'illisibilité est notée dans le contrat de lancement — jamais de poursui
 La bibliothèque canonique de compétences ne contient qu'un modèle neutre avec automatisation désactivée
 (`token_tracker.enabled: false`, chemins à `null`) — chacun inscrit ses vrais chemins dans sa copie locale.
 
-Source supplémentaire (ticket `T-20260824-552689035`) : `report_path` peut aussi pointer vers
+Source supplémentaire : `report_path` peut aussi pointer vers
 le pont de barre d'état `~/.claude/state/token_budget.json` (écrit par le hook `token_budget_statusline.py`,
 champ `five_hour.used_percentage`) — son format est alors JSON au lieu de prose de rapport, à traiter
 en conséquence lors de la lecture. Pour la voie manuelle GARANTIE et indépendante (le hook peut rester muet),
@@ -321,7 +321,7 @@ Arrêtez toute la délégation lorsque :
   relèvent de la compétence `budgetierung` (les profils eux-mêmes ne limitent que le parallélisme).
 
 ### 1.3.0 (2026-08-24)
-- Delta pour le ticket `T-20260824-552689035` (l'état 1.2.0 disposait déjà des profils de ressources
+- Delta (l'état 1.2.0 disposait déjà des profils de ressources
   avec automatisation par tokens — seul le delta a été construit ici, voir constat préalable dans le ticket) :
   - `profiles.json` : ajout de `operating_mode` + `mode_label` par profil — rend explicites les trois modes
     opératoires nommés par l'utilisateur (« gérer seul » / « petites délégations » / « mode orchestrateur pur »)

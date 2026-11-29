@@ -143,7 +143,7 @@ def _public_repo_gate(repo: Mapping[str, Any]) -> tuple[bool, bool]:
 
     Returns (passes, unverified_visibility). Used by BOTH select_candidate_repository
     (stage 1/2) and the stage-3 new-proposal pool -- a repo must clear this gate no matter
-    which stage considers it. Merge-reviewer fix (T-20260926-665406367): stage 3 previously
+    which stage considers it. Merge-reviewer fix: stage 3 previously
     only checked `active`/`exclusion_reason` and could surface private, archived, forked or
     never-synced repos for outreach, most dangerously in exactly the case where the reason
     was "visibility-unverified" -- a missing sync must never be routed around this way.
@@ -226,7 +226,7 @@ class PublishReceipt:
 class FileReceiptPublisher:
     """Provider-neutral publisher: feeds back a receipt an agent already captured.
 
-    T-20260926-665406367 (posting je App): the actual post -- via open-compute, Playwright,
+    Posting je App: the actual post -- via open-compute, Playwright,
     Claude-in-Chrome, or a platform API, whichever the calling app's own session can use --
     happens BEFORE this is invoked. This class performs no network action and no browser
     automation itself; it only hands the already-captured evidence to the engine's existing,
@@ -566,7 +566,7 @@ class CommunityOutreachEngine:
         self.workspace = Path(workspace_dir).resolve()
         self.dry_run = dry_run
         self.publisher = publisher
-        # Produktzuschnitt je App (T-20260926-665406367): welche Orgs Stufe 1 zuerst
+        # Produktzuschnitt je App: welche Orgs Stufe 1 zuerst
         # versucht, bevor phase3_research_and_stage auf den ganzen Pool ausweicht.
         self.org_allow = list(org_allow) if org_allow else []
         self.usecases_json = self.workspace / "usecases.json"
@@ -960,7 +960,7 @@ class CommunityOutreachEngine:
         channel for one of these, or researches a public repo not yet in usecases.json.
 
         Still enforces the same fail-closed _public_repo_gate as select_candidate_repository
-        (merge-reviewer fix, T-20260926-665406367): a private, archived, forked or
+        (merge-reviewer fix): a private, archived, forked or
         never-synced repo must never be proposed here either.
         """
         pool = [
@@ -983,8 +983,7 @@ class CommunityOutreachEngine:
     def phase3_research_and_stage(self, org_allow: list[str] | None = None) -> dict[str, Any] | None:
         """Stufe 1 (eigener Bereich) -> Stufe 2 (ganzer Pool) -> Stufe 3 (neue Vorschlaege).
 
-        org_allow scopt Stufe 1 auf bestimmte Orgs (Produktzuschnitt je App,
-        T-20260926-665406367); ohne expliziten Wert gilt self.org_allow aus dem
+        org_allow scopt Stufe 1 auf bestimmte Orgs (Produktzuschnitt je App); ohne expliziten Wert gilt self.org_allow aus dem
         Konstruktor. Beides leer -> Stufe 1 verhaelt sich wie bisher (ganzer Pool).
         """
         if org_allow is None:
@@ -1029,7 +1028,7 @@ class CommunityOutreachEngine:
                 reason = "visibility-unverified: run --sync-githubbot"
             # Stufe 3 gilt nur im per-App-Zuschnitt (org_allow gesetzt) UND nur, wenn kein
             # Sync-Gap vorliegt -- ein fehlender --sync-githubbot-Lauf darf niemals durch einen
-            # "neuen Vorschlag" umgangen werden (merge-reviewer-Fund, T-20260926-665406367).
+            # "neuen Vorschlag" umgangen werden (merge-reviewer-Fund).
             proposals = (
                 self._stage3_new_proposal_pool(repositories, org_allow_norm)
                 if org_allow_norm and not score_meta.get("unverified_visibility")
@@ -1093,7 +1092,7 @@ class CommunityOutreachEngine:
     def preview_post(self, proposal_id: str) -> dict[str, Any]:
         """Read-only preview of ONE approved proposal: exactly what would be posted, nothing more.
 
-        T-20260926-665406367 (posting je App, pruefbar ohne echten Post): renders what a
+        Posting je App (pruefbar ohne echten Post): renders what a
         browser-automation step (open-compute/Playwright/Claude-in-Chrome/API) needs to
         compose -- platform, target thread, comment text -- so the calling app can show it
         (screenshot/preview) and stop BEFORE clicking submit. Touches no state whatsoever;
@@ -1318,7 +1317,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--preview-post", default=None, metavar="PROPOSAL_ID",
         help="Read-only preview of an approved proposal (what would be posted, nothing more) -- "
         "for a browser-automation step to compose and screenshot BEFORE ever submitting "
-        "(T-20260926-665406367, posting je App)",
+        "(posting je App)",
     )
     parser.add_argument(
         "--verify-proposals", action="store_true",
@@ -1330,7 +1329,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--org-allow", default="",
-        help="Comma-separated org allowlist for phase 3 stage 1 (product cut per app, T-20260926-665406367)",
+        help="Comma-separated org allowlist for phase 3 stage 1 (product cut per app)",
     )
     parser.add_argument("--check-inbound", action="store_true", help="Count published threads requiring monitoring")
     parser.add_argument("--archive", action="store_true", help="Archive old complete outbox entries")

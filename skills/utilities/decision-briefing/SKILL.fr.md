@@ -120,7 +120,7 @@ Pour chaque décision :
 ### Tableau de référence technique (uniquement pour enregistrement & audit)
 | Numéro | Titre en clair | Recommandation | ID Ticket / Numéro D | Source / Chemin |
 |---|---|---|---|---|
-| E01 | Prise en charge linguistique d'Hermes | A | T-20260913-989062143 | hermes-agent |
+| E01 | Prise en charge linguistique d'Hermes | A | T-YYYYMMDD-NNNNNNNNN | hermes-agent |
 ```
 
 Règles pour de bonnes options :
@@ -287,7 +287,7 @@ python scripts/render_briefing.py daten.json --format md --repair
 - Mention linguistique corrigée.
 
 ### 1.5.0 (2026-11-15)
-- Enregistrement du formulaire sans sélecteur de dossier : `scripts/formular/serve_form.py` (service local de sauvegarde sur `127.0.0.1`, bibliothèque standard uniquement) ouvre le formulaire dans Edge normal et écrit lui-même la réponse ; instructions d'ouverture et de sauvegarde dans la section formulaire, repli sans Python conservé (liens de téléchargement, texte, sélecteur de dossier en dernier). Motif : ticket `T-20261115-242335144`.
+- Enregistrement du formulaire sans sélecteur de dossier : `scripts/formular/serve_form.py` (service local de sauvegarde sur `127.0.0.1`, bibliothèque standard uniquement) ouvre le formulaire dans Edge normal et écrit lui-même la réponse ; instructions d'ouverture et de sauvegarde dans la section formulaire, repli sans Python conservé (liens de téléchargement, texte, sélecteur de dossier en dernier).
 
 ### 1.4.0 (2026-11-09)
 - Documentation des modes d'image pour les briefings en formulaire (`bilder_modus` dans `form.schema.json` / `build_form.py` de `decision-draw`) : `serie` (défaut, 1–12 images), `polaroid` (2–12 images, exactement 1 image par option avec lettres A, B, C... pour les choix de variantes visuelles) et `swipe` (1–60 images pour le contrôle séquentiel en masse Oui/Non/Question avec récapitulatif de confirmation).
@@ -301,7 +301,7 @@ python scripts/render_briefing.py daten.json --format md --repair
 - Règle 9 « La sauvegarde ne dépend jamais d'une boîte de dialogue » ajoutée (liens de téléchargement, texte à copier, état intermédiaire, message de réussite honnête) ; implémentation de référence et tests dans `decision-draw`.
 
 ### 1.2.0 (2026-09-18)
-- Règle de style ancrée pour des textes décisionnels compréhensibles (`T-20260913-883789445`, consigne utilisateur 2026-09-13) :
+- Règle de style ancrée pour des textes décisionnels compréhensibles (consigne utilisateur 2026-09-13) :
   - Aucun numéro de ticket cryptique, identifiant D ou chemin dans le texte visible des questions.
   - Triptyque à la 1re personne (Situation, « Ce que je propose … », Repli) pour contexte et recommandation.
   - Titres parlants en langage clair par point de décision ; formats de réponse étendus au langage clair et à la validation globale.

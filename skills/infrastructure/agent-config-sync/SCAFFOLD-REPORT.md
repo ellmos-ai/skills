@@ -42,6 +42,6 @@
 2. Skills-Sync real: Verzeichnis-Abgleich + Bridge fuer Apps ohne direkten Skill-Pfad.
 3. UNVERIFIED-Anbieter (Gemini/Kimi/Cline/Windsurf/Copilot) per Lernmechanismus belegen.
 4. Konflikt-Eskalation bei `bidirectional` ausgestalten.
-5. Tests (frische Subagenten) + Multi-System-Transport ueber `~/OneDrive/.SYNC/`.
+5. Tests (frische Subagenten) + Multi-System-Transport ueber `<SYNC_DIR>/`.
 6. Nach Reife: `mcp-config-sync` auf `deprecated` + Verweis; ggf. via `skill_sync.py` deployen
    (User-Entscheid).
