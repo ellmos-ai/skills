@@ -1,11 +1,11 @@
 ---
 name: repo-publish-check
 description: "Use when auditing a git repository prior to public release or publishing to ensure compliance and zero leaks (e.g. 'check repo before publishing', 'pre-publish audit', 'verify release readiness', /repo-publish-check). Checks privacy boundaries, secrets, licenses, third-party attribution, and documentation state read-only. Do NOT use for performing the actual git push or release (use dev/github-repo-care)."
-version: 1.6.0
+version: 1.7.0
 type: skill
 author: Lukas Geiger
 created: 2026-03-12
-updated: 2026-11-09
+updated: 2026-11-28
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -80,6 +80,9 @@ as license attribution, a privacy notice, or a more accurate description.
      * Place under `assets/banner.png` (or `banner.svg`); verify file existence and
        size on disk directly (never rely solely on model success output).
      * Embed centered at the top of `README.md`.
+   - **LLM installation aid & copy prompt (public gate standard):**
+     * Check that `llms.txt` (and/or `SKILL.md`/`AGENTS.md`) contains a machine-readable installation aid (prerequisites, install command, verification command, minimal example).
+     * Check that `README.md` has a section `Mit deinem LLM installieren / Install with your LLM` with a copyable, safe installation prompt in a fenced code block (` ```text `) (no unvetted `curl|sh` pipes, isolated environment, reference to `llms.txt` and `SKILL.md`).
 8. **Conclude and visual inspection:**
    - Actively open banner, logo, and web views (such as repo landing page or org
      profile) for the user's visual check (`Invoke-Item` / `Start-Process msedge`).

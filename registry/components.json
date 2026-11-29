@@ -1623,7 +1623,7 @@
       "type": "protocol",
       "category": "dev",
       "path": "skills/dev/github-repo-care/SKILL.md",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "status": "active",
       "description": "Verwenden, wenn ein GitHub-Repository neu veröffentlicht, sicher initialisiert oder nach offiziellen Governance-Standards auditiert werden soll (z. B. 'neues Repo veröffentlichen', 'GitHub-Release vorbereiten', 'Repo-Metadaten prüfen', /github-repo-care). Prüft Sperren, erstellt .gitignore vor dem ersten Add, führt Privacy-Checks durch und synchronisiert Release-Tags, Badges und llms.txt. NICHT verwenden für wiederkehrende Routinepflege veröffentlichter Repos (dafür surface-after-care).",
       "languages": [
@@ -2169,7 +2169,7 @@
       "type": "skill",
       "category": "dev",
       "path": "skills/dev/repo-publish-check/SKILL.md",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "status": "active",
       "description": "Verwenden, wenn ein Git-Repository vor dem Veröffentlichen oder einem Release neutral auditiert werden soll (z. B. 'Repo vor Veröffentlichung prüfen', 'Release-Check durchführen', 'Pre-Publish Audit', /repo-publish-check). Kontrolliert Privacy, Secrets, Lizenzen, Drittanbieter-Code, Dokumentation und Gates ohne automatischen Push. NICHT verwenden für das eigentliche Pushen oder Veröffentlichen auf GitHub (dafür dev/github-repo-care).",
       "languages": [

@@ -1,11 +1,11 @@
 ---
 name: repo-publish-check
 description: "Verwenden, wenn ein Git-Repository vor dem Veröffentlichen oder einem Release neutral auditiert werden soll (z. B. 'Repo vor Veröffentlichung prüfen', 'Release-Check durchführen', 'Pre-Publish Audit', /repo-publish-check). Kontrolliert Privacy, Secrets, Lizenzen, Drittanbieter-Code, Dokumentation und Gates ohne automatischen Push. NICHT verwenden für das eigentliche Pushen oder Veröffentlichen auf GitHub (dafür dev/github-repo-care)."
-version: 1.6.0
+version: 1.7.0
 type: skill
 author: Lukas Geiger
 created: 2026-03-12
-updated: 2026-11-09
+updated: 2026-11-28
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -114,6 +114,9 @@ Lizenzangabe, ein Datenschutzhinweis oder eine präzisere Beschreibung.
        -Größe direkt auf der Festplatte verifizieren (nicht allein auf die
        Erfolgsmeldung des Modells verlassen).
      * Banner im `README.md` oben (zentriert) einbinden.
+   - **LLM-Installationshilfe & Kopier-Prompt (Public-Gate-Standard):**
+     * Prüfe, ob `llms.txt` (und/oder `SKILL.md`/`AGENTS.md`) eine maschinenlesbare Installationshilfe enthält (Voraussetzungen, Installationsbefehl, Verifikationsbefehl, Minimalbeispiel).
+     * Prüfe, ob `README.md` einen Abschnitt `Mit deinem LLM installieren / Install with your LLM` mit kopierbarem, sicherem Installationsprompt im gefencten Codeblock (` ```text `) enthält (keine ungeprüften `curl|sh`-Pipes, isolierte Umgebung, Verweis auf `llms.txt` und `SKILL.md`).
 
 8. **Abschluss und Sichtprüfung**
    - Banner, Logo und Webansichten (wie Repo-Startseite oder Org-Profil) dem

@@ -1,5 +1,13 @@
 # Changelog — repo-publish-check
 
+## 1.7.0 (2026-11-28)
+
+- Public-Gate-Standard "LLM-Installationshilfe & Kopier-Prompt" in Schritt 7 wieder
+  aufgenommen (DE und EN): maschinenlesbare Installationshilfe in `llms.txt`/`SKILL.md`/`AGENTS.md` und
+  README-Abschnitt `Mit deinem LLM installieren / Install with your LLM` mit sicherem Prompt ohne `curl|sh`.
+  Der Stand 1.7.0 vom 2026-10-31 war in einer nicht übernommenen lokalen Fassung verblieben und wurde
+  zurückgeführt (Reißverschluss-Merge mit dem späteren 1.6.0-Stand). Die übrigen Sprachfassungen (ES/JA/RU/ZH) folgen separat.
+
 ## 1.6.0 (2026-09-27)
 
 - Neuer dritter Pflichtschritt nach der Umschaltung auf public (T-20260926-299328659):

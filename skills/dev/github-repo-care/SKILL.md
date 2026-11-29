@@ -1,10 +1,10 @@
 ---
 name: github-repo-care
-version: 1.4.0
+version: 1.5.0
 type: protocol
 author: Lukas Geiger + Codex
 created: 2026-06-18
-updated: 2026-11-22
+updated: 2026-11-28
 aliases: [github-pflege, repo-veroeffentlichen, repo-release, privacy-gate, release-gate]
 description: "Verwenden, wenn ein GitHub-Repository neu veröffentlicht, sicher initialisiert oder nach offiziellen Governance-Standards auditiert werden soll (z. B. 'neues Repo veröffentlichen', 'GitHub-Release vorbereiten', 'Repo-Metadaten prüfen', /github-repo-care). Prüft Sperren, erstellt .gitignore vor dem ersten Add, führt Privacy-Checks durch und synchronisiert Release-Tags, Badges und llms.txt. NICHT verwenden für wiederkehrende Routinepflege veröffentlichter Repos (dafür surface-after-care)."
 standalone: true
@@ -41,8 +41,8 @@ Bereite das Repository vor dem ersten öffentlichen Push vor. Eine korrekte `.gi
 2. **Sperren prüfen.** Wenn `LOCK.txt` oder eine passende `LOCK.*.txt` aktiv ist, diesen Scope nicht ändern.
 3. **Repository-Namen festlegen & Namens-Gate prüfen.** Namen, Organisation, Sichtbarkeit, Lizenz und Zweck in einem Satz festhalten. **Mechanisches Namens-Gate für Neuanlagen (`[U 2026-11-21]`):** Prüfe case-insensitiv, dass ein **neues** Repository, Paket oder Modul kein `ellmos` enthält (`python -c "import sys; s=sys.argv[1]; sys.exit(1 if 'ellmos' in s.lower() else 0)" "<slug>"`). Bei Treffer **sofort stoppen** und auf die lokale Naming-/Namespace-Registry bzw. einen geprüften Ersatznamen verweisen (bestehende `ellmos-*`-Repos und die Hintergrund-Org `ellmos-ai` behalten Bestandsschutz).
 4. **`.gitignore` vor `git add` anlegen.** Secrets, lokale Daten, Datenbanken, Build-Ausgaben, virtuelle Umgebungen, Caches, IDE-Dateien und private Notizen ausschließen.
-5. **Public-Basics ergänzen.** Typisch: `README.md`, `LICENSE`, `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `llms.txt` und CI.
-6. **README für Entdeckung schreiben.** Erste Bildschirmhöhe: Zweck, Installation, Nutzung, Privacy-Modell, Projektstruktur, Lizenz und kanonischer Repo-Name.
+5. **Public-Basics ergänzen.** Typisch: `README.md`, `LICENSE`, `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SKILL.md`, `llms.txt`, `llm.txt` und CI. In `llms.txt`/`SKILL.md` eine maschinenlesbare Installationshilfe (Voraussetzungen, Installationsbefehl, Verifikationsbefehl, Minimalbeispiel) vorsehen.
+6. **README für Entdeckung schreiben.** Erste Bildschirmhöhe: Zweck, Installation (inkl. Abschnitt `Mit deinem LLM installieren / Install with your LLM` mit kopierbarem, sicherem Installationsprompt im ` ```text `-Codeblock ohne `curl|sh`-Pipes), Nutzung, Privacy-Modell, Projektstruktur, Lizenz und kanonischer Repo-Name.
 7. **Visuelle Signale setzen.** Banner, Logo oder Screenshot ergänzen, wenn sie den Nutzen erkennbarer machen. Keine generische Dekoration, wenn ein echtes Produktbild oder klares Konzeptbild möglich ist.
 8. **Mehrsprachigkeit bewusst planen.** Minimum: Englisch plus Projektsprache. Für nutzernahe Module bevorzugt: Deutsch, Englisch, Spanisch, vereinfachtes Chinesisch, Japanisch und Russisch.
 9. **Tests und Smokes ausführen.** Lokal verifizieren, bevor Erfolg behauptet oder ein Release erstellt wird.
@@ -123,8 +123,8 @@ Wenn CI nach einem Release rot ist, gilt das Repository noch nicht als sauber ve
 - [ ] Lokale Regeln und Sperren geprüft.
 - [ ] Namens-Gate für Neuanlagen bestanden (kein `ellmos` im neuen Repo-/Paketnamen; Bestandsschutz für Altbestände beachtet).
 - [ ] `.gitignore` existierte vor dem ersten Add.
-- [ ] Public-Dokumente, Lizenz, Security, Contributing, Changelog und `llms.txt` vorhanden.
-- [ ] README enthält Repo-Name, Zweck, Installation, Nutzung, Privacy und Lizenz.
+- [ ] Public-Dokumente, Lizenz, Security, Contributing, Changelog, `SKILL.md`, `llms.txt` (mit maschinenlesbarer Installationshilfe) und `llm.txt` vorhanden.
+- [ ] README enthält Repo-Name, Zweck, Installation (inkl. kopierbarem Abschnitt `Mit deinem LLM installieren / Install with your LLM`), Nutzung, Privacy und Lizenz.
 - [ ] i18n-Erwartung erfüllt.
 - [ ] Banner, Logo oder Screenshot vorhanden, sofern sinnvoll.
 - [ ] Tests und Smokes bestanden.
@@ -134,6 +134,9 @@ Wenn CI nach einem Release rot ist, gilt das Repository noch nicht als sauber ve
 - [ ] Banner vorhanden? `org_profile_gate.py --org <org>` lief ohne Fund für dieses Repo.
 
 ## Changelog
+
+### 1.5.0 (2026-11-28)
+- LLM-Installationshilfe-Standard wieder aufgenommen: Schritt 5 (`SKILL.md`, `llm.txt`, maschinenlesbare Installationshilfe in `llms.txt`/`SKILL.md`), Schritt 6 (README-Abschnitt `Mit deinem LLM installieren / Install with your LLM`) und beide Checklistenpunkte. Der Stand vom 2026-10-31 war in einer nicht übernommenen lokalen Fassung verblieben und wurde zurückgeführt; Reißverschluss-Merge mit dem Namens-Gate aus 1.4.0 (DE und EN, übrige Sprachfassungen folgen separat).
 
 ### 1.4.0 (2026-11-22)
 - Step 3 und Abschluss-Checkliste um das mechanische Namens-Gate für Neuanlagen ergänzt (`kein "ellmos"`, case-insensitiv mit Abbruch-Hinweis und Bestandsschutz für bestehende Repos/Org).
