@@ -23,8 +23,11 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 try:
     import tomllib
-except ModuleNotFoundError:  # pragma: no cover
-    tomllib = None  # type: ignore[assignment]
+except ModuleNotFoundError:  # pragma: no cover - Python 3.10
+    try:
+        import tomli as tomllib  # type: ignore[no-redef]
+    except ModuleNotFoundError:
+        tomllib = None  # type: ignore[assignment]
 
 DEFAULT_PLATFORM_ROTATION = ["Reddit", "YouTube", "GitHub Discussions", "Foren"]
 DEFAULT_EXCLUDED_ORGS = {"biotec-line"}
@@ -479,6 +482,7 @@ _SOURCE_CODE_EXT_RE = re.compile(
 _MENTIONED_CODE_FILE_RE = re.compile(
     r"(?<![/\w.-])([A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*\.(?:py|ts|tsx|js|jsx|rs|go|toml))(?!\.[A-Za-z0-9_]|[\w-])"
 )
+_GITHUB_HOST_REF_RE = re.compile(r"(?<![\w.-])(?:www\.)?github\.com/", re.IGNORECASE)
 _ZERO_DEP_CLAIM_RE = re.compile(
     r"\b(?:zero[- ]dependenc(?:y|ies)|zero runtime dependencies|"
     r"no (?:external |runtime )?dependencies|stdlib[- ]only|pure standard library)\b",
@@ -600,15 +604,49 @@ def _split_into_paragraphs_and_sentences(text: str) -> list[list[str]]:
     return result
 
 
+def _fallback_project_dependencies(text: str) -> list[str]:
+    """Minimal reader for ``[project].dependencies`` when no TOML parser exists.
+
+    Python 3.10 has no ``tomllib``. Without this fallback a pyproject manifest
+    would be silently ignored there and a false zero-dependency claim would pass
+    the gate. Unsupported layouts raise ``ValueError`` so the caller fails closed.
+    """
+    section = None
+    lines = text.splitlines()
+    idx = 0
+    while idx < len(lines):
+        stripped = lines[idx].split("#", 1)[0].strip()
+        header = re.fullmatch(r"\[\s*([^\[\]]+?)\s*\]", stripped)
+        if header:
+            section = header.group(1)
+        elif section == "project":
+            m_dep = re.match(r"dependencies\s*=\s*(.*)$", stripped)
+            if m_dep:
+                value = m_dep.group(1)
+                while value.count("[") > value.count("]") and idx + 1 < len(lines):
+                    idx += 1
+                    value += " " + lines[idx].split("#", 1)[0].strip()
+                value = value.strip()
+                if not (value.startswith("[") and value.endswith("]")):
+                    raise ValueError("unsupported dependencies layout")
+                return [a or b for a, b in re.findall(r"\"([^\"]*)\"|'([^']*)'", value[1:-1])]
+        idx += 1
+    return []
+
+
 def _extract_runtime_dependencies(repo_dir: Path) -> tuple[bool, list[str]]:
     deps: list[str] = []
     has_manifest = False
     pyproject = repo_dir / "pyproject.toml"
-    if pyproject.is_file() and tomllib is not None:
+    if pyproject.is_file():
         has_manifest = True
         try:
-            parsed = tomllib.loads(pyproject.read_text(encoding="utf-8"))
-            raw_deps = (parsed.get("project") or {}).get("dependencies") or []
+            text = pyproject.read_text(encoding="utf-8")
+            if tomllib is not None:
+                parsed = tomllib.loads(text)
+                raw_deps = (parsed.get("project") or {}).get("dependencies") or []
+            else:
+                raw_deps = _fallback_project_dependencies(text)
             if isinstance(raw_deps, list):
                 deps.extend(str(item).strip() for item in raw_deps if str(item).strip())
         except Exception:
@@ -631,7 +669,7 @@ def _sentence_starts_software_claim(
     primary_slug: str,
     unambiguous_catalog_names: set[str],
 ) -> bool:
-    if "github.com/" in sentence.casefold():
+    if _GITHUB_HOST_REF_RE.search(sentence):
         return True
     prose = re.sub(r"https?://\S+", " ", sentence)
     if primary_slug and len(primary_slug) >= 4 and primary_slug not in _QUALIFIED_ONLY_REPO_NAMES:

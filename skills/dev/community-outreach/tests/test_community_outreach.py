@@ -2339,3 +2339,40 @@ We built ellmos-ai/super-tool with zero runtime dependencies in engine.py. Our p
     outbound = engine.phase2_outbound_execution()
     assert outbound[0]["status"] == "needs-action"
     assert outbound[0]["reason"] == "invalid-claim-contract"
+
+
+def test_fallback_project_dependencies_reads_multiline_and_inline_arrays():
+    text = (
+        '[build-system]\n'
+        'requires = ["setuptools>=77"]\n'
+        '\n'
+        '[project]\n'
+        'name = "super-tool"\n'
+        'dependencies = [\n'
+        '    "requests>=2",  # comment\n'
+        "    'rich',\n"
+        ']\n'
+        '\n'
+        '[project.optional-dependencies]\n'
+        'dev = ["pytest"]\n'
+    )
+    assert outreach_engine._fallback_project_dependencies(text) == ["requests>=2", "rich"]
+    assert outreach_engine._fallback_project_dependencies(
+        '[project]\nname = "x"\ndependencies = []\n'
+    ) == []
+    assert outreach_engine._fallback_project_dependencies('[project]\nname = "x"\n') == []
+
+
+def test_fallback_project_dependencies_rejects_unsupported_layout():
+    with pytest.raises(ValueError):
+        outreach_engine._fallback_project_dependencies('[project]\ndependencies = "requests"\n')
+
+
+def test_runtime_dependencies_without_toml_parser_still_reads_pyproject(tmp_path, monkeypatch):
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "super-tool"\ndependencies = ["requests>=2"]\n', encoding="utf-8"
+    )
+    monkeypatch.setattr(outreach_engine, "tomllib", None)
+    has_manifest, deps = outreach_engine._extract_runtime_dependencies(tmp_path)
+    assert has_manifest is True
+    assert deps == ["requests>=2"]
