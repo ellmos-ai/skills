@@ -121,7 +121,7 @@ Si la compétence doit être appelée régulièrement de façon directe, créer 
 
 ### 7. Enregistrer et tester
 
-- Déposer dans la bibliothèque (bonne catégorie) et déployer (ici : `python skill_sync.py deploy <nom>` — l'installation initiale requiert le nom explicite).
+- Déposer dans la bibliothèque (bonne catégorie) et déployer (ici : `python skill_sync.py deploy --provider claude <nom> --apply --confirm DEPLOY` — l'installation initiale requiert le nom explicite).
 - Test de déclenchement : formuler 2 à 3 prompts réalistes devant déclencher la compétence et vérifier si la description accroche.
 - Pour une boucle d'évaluation complète (cas de test, comparaison de base, optimisation de description), utiliser `skill-creator` s'il est installé — la présente compétence est l'extracteur, pas le banc d'essai.
 - Maintenance de l'index et du routage : mettre à jour les compétences d'index/recherche de compétences s'il en existe (ici : `code-skill-index`, table de routage `skill-finder`).

@@ -90,7 +90,7 @@ provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None'
 
 ### 7. 登録とテスト
 
-- ライブラリに配置し（正しいカテゴリ）、デプロイ環境に展開します（ここでは：`python skill_sync.py deploy <name>` — 初回インストールには明示的な名前が必要）。
+- ライブラリに配置し（正しいカテゴリ）、デプロイ環境に展開します（ここでは：`python skill_sync.py deploy --provider claude <name> --apply --confirm DEPLOY` — 初回インストールには明示的な名前が必要）。
 - トリガーテスト：スキルを発動させるべき2〜3個の現実的なプロンプトを作成し、descriptionが機能するか確認します。
 - 完全な評価ループ（テストケース、ベースライン比較、説明の最適化）を行う場合は、インストールされていれば `skill-creator` を使用します — ここでのスキルは抽出器であり、テストラボではありません。
 - インデックス/ルーティングのメンテナンス：スキルファインダー/インデックススキルが存在する場合は更新します（ここでは：`code-skill-index`、`skill-finder` ルーティングテーブル）。
