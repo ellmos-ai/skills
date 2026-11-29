@@ -19,7 +19,6 @@ THIRD_PARTY_LICENSES_PATH = REPOSITORY_ROOT / "THIRD_PARTY_LICENSES.md"
 THIRD_PARTY_LICENSES_TXT_PATH = REPOSITORY_ROOT / "THIRD_PARTY_LICENSES.txt"
 NOTICE_PATH = REPOSITORY_ROOT / "NOTICE"
 CONTRIBUTING_PATH = REPOSITORY_ROOT / "CONTRIBUTING.md"
-MARKETING_LOG_PATH = REPOSITORY_ROOT / "MARKETING-LOG.txt"
 
 
 class MetadataAndManifestParityTests(unittest.TestCase):
@@ -122,7 +121,6 @@ class MetadataAndManifestParityTests(unittest.TestCase):
         self.assertIn("Third-Party Licenses", content)
         self.assertIn("Plain-Text Licenses", content)
         self.assertIn("Level 1 SBOM", content)
-        self.assertIn("Marketing Log", content)
         self.assertIn("LLM Context", content)
 
     def test_llms_txt_header_and_parity(self) -> None:
@@ -140,7 +138,6 @@ class MetadataAndManifestParityTests(unittest.TestCase):
         self.assertIn("NOTICE", content)
         self.assertIn("THIRD_PARTY_LICENSES.md", content)
         self.assertIn("THIRD_PARTY_LICENSES.txt", content)
-        self.assertIn("MARKETING-LOG.txt", content)
         self.assertIn("dev-bricks", content)
         self.assertIn("open-bricks", content)
 
@@ -157,7 +154,6 @@ class MetadataAndManifestParityTests(unittest.TestCase):
             self.assertIn("NOTICE", content)
             self.assertIn("THIRD_PARTY_LICENSES.md", content)
             self.assertIn("THIRD_PARTY_LICENSES.txt", content)
-            self.assertIn("MARKETING-LOG.txt", content)
             self.assertIn("registry/components.json", content)
             self.assertIn("```mermaid", content)
             self.assertIn("1.4.4", content)
@@ -280,22 +276,6 @@ class MetadataAndManifestParityTests(unittest.TestCase):
             self.assertIn(inv, content, f"Invariant {inv} missing in THIRD_PARTY_LICENSES.md")
             self.assertTrue(any(f"| **{inv}**" in line for line in content.splitlines()), f"Invariant table row missing for {inv}")
 
-    def test_marketing_log_parity(self) -> None:
-        self.assertTrue(MARKETING_LOG_PATH.is_file(), "MARKETING-LOG.txt missing")
-        content = MARKETING_LOG_PATH.read_text(encoding="utf-8")
-
-        self.assertIn("Date: 2026-10-09", content)
-        self.assertIn("Date: 2026-10-03", content)
-        self.assertIn("Pfad A Routine", content)
-        self.assertIn("Date: 2026-10-01", content)
-        self.assertIn("Date: 2026-09-29", content)
-        self.assertIn("Version: 1.4.4", content)
-        self.assertIn("Pfad B Routine", content)
-        self.assertIn("Date: 2026-09-24", content)
-        self.assertIn("Date: 2026-09-20", content)
-        self.assertIn("Date: 2026-09-13", content)
-        self.assertIn("High-Intent Keyword Matrix", content)
-        self.assertIn("10-Dimension Comparative Matrix", content)
 
     def test_ci_job_timeouts_and_concurrency_across_all_workflows(self) -> None:
         workflow_dir = REPOSITORY_ROOT / ".github" / "workflows"
@@ -465,7 +445,6 @@ class MetadataAndManifestParityTests(unittest.TestCase):
             "Third-Party Licenses",
             "Plain-Text Licenses",
             "Level 1 SBOM",
-            "Marketing Log",
             "LLM Context",
         ]
         for url_name in expected_urls:

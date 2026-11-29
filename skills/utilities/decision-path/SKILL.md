@@ -136,7 +136,7 @@ Abhängigkeiten werden **strikt aus den Quelltexten abgeleitet**, niemals spekul
 
 1. **Monospace & Terminal-Gerecht:** Maximale Zeilenbreite **100 Spalten**. Keine breiten Tabellen, die im Terminal umbrechen.
 2. **Zeichensatz & Reinheit:** Reines ASCII. Innerhalb des Graphen-Codeblocks dürfen keine Emojis (🟢🟡🔴) vorkommen; Konfidenzen werden dort ausschließlich über ASCII-Zeichen (`!`, `~`, `?`) codiert.
-3. **Knoten-IDs:** Ausschließlich vorhandene Kürzel (`PD-A`, `MD-A`, `BH-A`, `VM-A`, `QR-A`, `CL-A`, `MO-A`, `D-001`, `732597768`). Niemals neue Kunst-IDs erfinden! Fehlt ein Kürzel, gilt die Postennummer. Interne Folgeschritte werden als unnummerierte Annotationen `(...)` an der Kante geführt.
+3. **Knoten-IDs:** Ausschließlich vorhandene Kürzel (z. B. `DO-A`, `SZ-A`, `JB-A`, `D-001`). Niemals neue Kunst-IDs erfinden! Fehlt ein Kürzel, gilt die Postennummer. Interne Folgeschritte werden als unnummerierte Annotationen `(...)` an der Kante geführt.
 4. **Ebenen-Gliederung:**
    - `EBENE 0 - haengt an nichts`: Wurzelknoten, unblockierte Entscheidungen, externe Hebel.
    - `EBENE 1 - haengt an genau einer`: Direkte Folgeentscheidungen.
@@ -147,52 +147,52 @@ Abhängigkeiten werden **strikt aus den Quelltexten abgeleitet**, niemals spekul
 
 ---
 
-## Beispiel (Pilotauszug: Ticket-Master 2026-09-13)
+## Beispiel (erfundener Fall: Relaunch einer Vereinswebsite)
 
-Realer Auszug aus der Entscheidungsvorlage des Ticket-Masters (`732597768`, `MO-A`, `CL-A`, `QR-A`, `387521104`, `CL-B`):
+Erfundener Auszug (dasselbe Szenario wie im Beispiel von [decision-draw](../decision-draw/SKILL.md)) mit den Knoten `D-001`, `AB-A`, `JB-A`, `DO-A`, `D-002`, `SZ-A`:
 
 ```
 ====================================================================================================
-DECISION-PATH: ABHAENGIGKEITSGRAPH (Pilot Ticket-Master 2026-09-13)
+DECISION-PATH: ABHAENGIGKEITSGRAPH (Beispiel Vereinswebsite-Relaunch)
 ====================================================================================================
 
 EBENE 0 - haengt an nichts (Wurzelentscheidungen & externe Blocker)
-  [732597768] GitHub-Billing klaeren                        [S+ E:klaeren U+! Z+ W-]
+  [D-001] Hosting-Vertrag klaeren                           [S+ E:klaeren U+! Z+ W-]
       |  schaltet frei
-      +--> [MO-A] Welle 2 freigeben                         [S+ E:A       U+~ Z+ W-]
+      +--> [AB-A] Abteilungsseiten freigeben                [S+ E:A       U+~ Z+ W-]
 
-  [CL-A] clutch Admin-Merge PR #6 & PR #8                   [S+ E:A       U+! Z+ W-]
+  [JB-A] Jahresbericht per Admin-Merge (PR #6 & PR #8)      [S+ E:A       U+! Z+ W-]
       |  blockiert durch: [Gate "1 Approving Review" (Self-Approval unmoeglich)]
-      --> (Folgeentscheidung: Branchschutz auf 0 oder Bot anpassen)
+      --> (Folgeentscheidung: Branchschutz auf 0 oder Zweitkonto anlegen)
 
-  [QR-A] Queue-Rename Junction (_TICKETS -> TICKETS)        [S+ E:B       U+! Z+ W-]
-      +--> [387521104] Nachtfenster faehrt                  (belegt: nur unter B)
+  [DO-A] Domain-Weiterleitung umstellen (alt -> neu)        [S+ E:B       U+! Z+ W-]
+      +--> [D-002] Umzug im Nachtfenster faehrt             (belegt: nur unter B)
 
-  [CL-B] Review-Gate-Pilot: Mac-Signierschluessel           [S+ E:Schritt1 U+~ Z+ W-]
-      --> (Folgeschritte 2-4: Modell-Automatisierung nach Schluessel-Bereitstellung)
+  [SZ-A] Pilot: Zugangsschluessel fuer den Webserver        [S+ E:Schritt1 U+~ Z+ W-]
+      --> (Folgeschritte 2-4: Update-Automatisierung nach Schluessel-Bereitstellung)
 
 EBENE 1 - haengt an genau einer Vorbedingung
-  [MO-A] Welle 2 freigeben                                  [S+ E:A       U+~ Z+ W-]
-      |  setzt voraus: [732597768] (Billing geklaert, Remote-CI-Gates wieder aktiv)
-      |  setzt voraus: [Gate PRIVATE.txt "gruenes Remote-CI"]
+  [AB-A] Abteilungsseiten freigeben                         [S+ E:A       U+~ Z+ W-]
+      |  setzt voraus: [D-001] (Vertrag geklaert, Remote-Pruefungen wieder aktiv)
+      |  setzt voraus: [Gate "gruene Remote-Pruefung"]
       --> (Folgeschritt: Sichtbarkeit schalten bleibt reine Nutzerhandlung)
 
 EBENE 2 - haengt an mehreren / tiefe Kette
-  [387521104] Nachtfenster Migration autonom fahren         [S+ E:B       U+! Z+ W-]
-      |  setzt voraus: [QR-A]=B (NTFS-Junction gesetzt)
-      |  setzt voraus: (Junction auf dem zweiten Host per Transfer-Ticket gesetzt -
+  [D-002] Umzug im Nachtfenster autonom fahren              [S+ E:B       U+! Z+ W-]
+      |  setzt voraus: [DO-A]=B (Weiterleitung gesetzt)
+      |  setzt voraus: (Weiterleitung auf der Zweitdomain per Uebergabe-Ticket gesetzt -
       |                  Ticketnummer in der Vorlage nicht genannt)
 
 ----------------------------------------------------------------------------------------------------
 WIDERSPRUECHE & GATE-KOLLISIONEN
 ----------------------------------------------------------------------------------------------------
-  [MO-A]=B  X  [Gate PRIVATE.txt "gruenes Remote-CI"]
-               Konflikt: Option B wuerde Welle 2 rein auf lokaler Testbasis freigeben,
-               obwohl zwei Modulvertraege ausdruecklich gruenes Remote-CI fordern.
-               Aufloesung: Empfehlung A erzwingt erst [732597768] (Billing), heilt Kollision.
+  [AB-A]=B  X  [Gate "gruene Remote-Pruefung"]
+               Konflikt: Option B wuerde die Abteilungsseiten rein auf lokaler Testbasis freigeben,
+               obwohl zwei Vertraege ausdruecklich gruene Remote-Pruefung fordern.
+               Aufloesung: Empfehlung A erzwingt erst [D-001] (Vertrag), heilt Kollision.
 
-  [CL-A]=StatusQuo  X  [Gate "1 Approving Review" (Self-Approval unmoeglich)]
-               Konflikt: master verlangt 1 Review, einziges Repo-Konto ist lukisch.
+  [JB-A]=StatusQuo  X  [Gate "1 Approving Review" (Self-Approval unmoeglich)]
+               Konflikt: master verlangt 1 Review, einziges Repo-Konto ist der Vorstand.
                Aufloesung: Empfehlung A (Admin-Merge) bricht Blockade legitim auf.
 
 ----------------------------------------------------------------------------------------------------
@@ -208,7 +208,7 @@ LEGENDE & BEWERTUNGSSCHLUESSEL
     |      vertikaler Verbindungsstrang / Attribut-Zuordnung
     [ID]   Entscheidungsknoten (Kuerzel oder Postennummer aus Vorlage)
     [Gate]  externes Gate / Regel / Vertrag - KEIN Entscheidungsknoten
-    =Opt   spezifische Option eines Knotens (z. B. [MO-A]=B)
+    =Opt   spezifische Option eines Knotens (z. B. [AB-A]=B)
     (...)  unnummerierte Kanten-Annotation / Folgeschritt (keine neue ID)
 
   Knoten-Status [S E U Z W]:

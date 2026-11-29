@@ -257,3 +257,6 @@ skills/dev/mermaid-lint/package-lock.json
 # Agent work-in-progress reports (not public deliverables); content belongs
 # in the ticket, not in the repo.
 _codex/
+
+# Internal agent marketing/status log (user decision 2026-09-26): keep local, never track.
+MARKETING-LOG.txt

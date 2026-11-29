@@ -166,7 +166,7 @@ Sobald die Sichtbarkeit eines Repositories auf `public` gestellt wurde (`gh repo
    - Anpassung per Branch und Pull Request gegen `<org>/.github` einreichen (siehe hierzu auch `github-repo-care` Schritt 14).
 
 3. **Eigenen Stern setzen:**
-   - Nach der Veröffentlichung für jedes eigene öffentliche Repo prüfen, ob der Account selbst schon einen Stern vergeben hat, und diesen setzen (z. B. via `.GITHUBBOT` `run.py --self-star --repo <org>/<name>` oder `gh api`). Details siehe `github-repo-care` Schritt 14.
+   - Nach der Veröffentlichung für jedes eigene öffentliche Repo prüfen, ob der Account selbst schon einen Stern vergeben hat, und diesen setzen (z. B. via `--self-star --repo <org>/<name>` des eigenen Repo-Pflege-Bots oder `gh api`). Details siehe `github-repo-care` Schritt 14.
 
 ## Nachprüfung bereits öffentlicher Repositories
 

@@ -39,7 +39,7 @@ The following tools are utilized exclusively for offline automated testing, code
 |---|---|---|---|---|
 | pytest | Development test runner | >=7.0 | MIT | https://pytest.org/ |
 | ruff | Development linter | >=0.1.0 | MIT / Apache-2.0 | https://github.com/astral-sh/ruff |
-| setuptools | Build backend | >=61.0 | MIT | https://github.com/pypa/setuptools |
+| setuptools | Build backend | >=77.0.0 | MIT | https://github.com/pypa/setuptools |
 
 ## Zero-Copyleft Guarantee & Unprivileged Execution
 
