@@ -55,7 +55,7 @@ The following open-source tools are used strictly for local development, linting
 |:---|:---|:---|:---|:---|
 | **pytest** | `>=7.0` | MIT License | [pytest-dev/pytest](https://github.com/pytest-dev/pytest) | Automated test execution and contract test suites |
 | **ruff** | `>=0.1.0` | MIT / Apache-2.0 | [astral-sh/ruff](https://github.com/astral-sh/ruff) | High-speed static analysis, linting, and formatting |
-| **setuptools** | `>=61.0` | MIT License | [pypa/setuptools](https://github.com/pypa/setuptools) | PEP 621 package build backend |
+| **setuptools** | `>=77.0.0` | MIT License | [pypa/setuptools](https://github.com/pypa/setuptools) | PEP 621 package build backend |
 
 *Note: These tools are never distributed or required at runtime for skill consumers or agent runtimes.*
 
