@@ -45,6 +45,9 @@
           "version": {"type": "string"},
           "status": {"type": "string"},
           "description": {"type": "string"},
+          "third_party": {"type": "boolean"},
+          "upstream": {"type": "string"},
+          "license": {"type": "string"},
           "localizations": {
             "description": "Additive documentation-discovery metadata, not a language-quality certification.",
             "type": "array",

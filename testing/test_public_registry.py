@@ -22,6 +22,11 @@ PUBLIC_FIELDS = {
     "languages",
     "localizations",
 }
+OPTIONAL_THIRD_PARTY_FIELDS = {
+    "third_party",
+    "upstream",
+    "license",
+}
 PRIVATE_FIELDS = {
     "ownership",
     "privacy",
@@ -141,7 +146,13 @@ class PublicRegistryTests(unittest.TestCase):
 
     def test_components_expose_only_public_discovery_fields(self) -> None:
         for component in self.registry["components"]:
-            self.assertEqual(PUBLIC_FIELDS, set(component))
+            if component.get("third_party") is True:
+                self.assertTrue(PUBLIC_FIELDS.issubset(component))
+                self.assertTrue(
+                    set(component).issubset(PUBLIC_FIELDS | OPTIONAL_THIRD_PARTY_FIELDS)
+                )
+            else:
+                self.assertEqual(PUBLIC_FIELDS, set(component))
             self.assertTrue(PRIVATE_FIELDS.isdisjoint(component))
 
     def test_versioned_source_manifest_matches_active_authority(self) -> None:
