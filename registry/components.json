@@ -2,9 +2,9 @@
   "summary": {
     "generated_by": "build_public_registry.py",
     "schema_version": "public-catalog-v1",
-    "component_count": 168,
+    "component_count": 169,
     "categories": {
-      "assist": 20,
+      "assist": 21,
       "dev": 40,
       "education": 5,
       "game-dev": 5,
@@ -546,6 +546,34 @@
           "path": "skills/assist/kalender/SKILL.fr.md",
           "title": "Calendrier (kalender)",
           "description": "Utiliser pour gérer, refléter ou consulter des rendez-vous, des silos de calendrier séparés, des imports TerminPilot/ICS ou des feuilles et rapports graphiques (HTML/PDF/MD/TXT/ICS) (ex. 'ajouter un rendez-vous', 'agenda 2027 en PDF', /kalender). NE PAS utiliser pour la planification des jalons de projet logiciel (utiliser dev/dev-cycle)."
+        }
+      ]
+    },
+    {
+      "id": "assist:assist:konsum-wunschliste",
+      "name": "konsum-wunschliste",
+      "type": "assist",
+      "category": "assist",
+      "path": "skills/assist/konsum-wunschliste/SKILL.md",
+      "version": "1.0.0",
+      "status": "stable",
+      "description": "Verwenden, wenn einmalige Konsumwünsche ohne Kleinkredit geplant, mit einer Bewährungsfrist (Abkühlzeit) geprüft, gegen freien Monatsspielraum nach dem 5. gerechnet und als Sparziel priorisiert werden sollen (z. B. 'Wunschliste anlegen', 'Konsumwunsch abkühlen lassen', 'Ansparen vs. Ratenkredit vergleichen', /konsum-wunschliste). NICHT verwenden für laufende Haushaltsvorräte (dafür assist/hauslagerist-reader) oder allgemeine Haushaltspläne (dafür assist/haushalt-manager).",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "localizations": [
+        {
+          "language": "de",
+          "path": "skills/assist/konsum-wunschliste/SKILL.md",
+          "title": "Konsum-Wunschliste & Sparziel-Planung",
+          "description": "Verwenden, wenn einmalige Konsumwünsche ohne Kleinkredit geplant, mit einer Bewährungsfrist (Abkühlzeit) geprüft, gegen freien Monatsspielraum nach dem 5. gerechnet und als Sparziel priorisiert werden sollen (z. B. 'Wunschliste anlegen', 'Konsumwunsch abkühlen lassen', 'Ansparen vs. Ratenkredit vergleichen', /konsum-wunschliste). NICHT verwenden für laufende Haushaltsvorräte (dafür assist/hauslagerist-reader) oder allgemeine Haushaltspläne (dafür assist/haushalt-manager)."
+        },
+        {
+          "language": "en",
+          "path": "skills/assist/konsum-wunschliste/SKILL.en.md",
+          "title": "Consumer Wishlist & Savings Goal Planner",
+          "description": "Use when planning one-off consumer wishes without small loans, applying a cooling-off period, checking post-5th monthly budget headroom, and prioritizing savings goals (e.g. 'plan a wishlist', 'apply cooling-off period', 'compare saving vs. installment loan', /konsum-wunschliste). Do NOT use for recurring household stock (use assist/hauslagerist-reader) or chore schedules (use assist/haushalt-manager)."
         }
       ]
     },
