@@ -228,6 +228,79 @@ class StaticGateTests(unittest.TestCase):
         )
         self.assertEqual("skill:infrastructure:system-onboarding", component["id"])
 
+    def test_metadata_format_accepted_and_preferred_over_top_level(self) -> None:
+        standard_skill = """\
+---
+name: metadata-skill
+description: >
+  Use when verifying standard metadata frontmatter support.
+license: MIT
+compatibility: Claude Code, Codex
+allowed-tools: [Read, Write]
+metadata:
+  version: 2.1.0
+  type: protocol
+  author: Lukas Geiger
+  created: 2026-07-15
+  updated: 2026-11-15
+  standalone: true
+  anthropic_compatible: true
+  bach_compatible: false
+  bach_origin: false
+  category: utilities
+  tags: [example, metadata]
+  language: de
+  status: stable
+  visibility: public
+  dependencies:
+    tools: []
+    services: []
+    protocols: []
+    python: []
+  provenance:
+    origin: custom
+---
+
+# Metadata skill
+
+## Usage
+
+Use this fixture to verify that the complete static gate accepts the standard
+metadata block while keeping backward compatibility for legacy top-level fields.
+
+## Workflow
+
+1. Read the request.
+2. Apply the documented process.
+
+## Changelog
+
+### 2.1.0 (2026-11-15)
+
+- Migrated to metadata block.
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = self.make_skill(Path(tmp), standard_skill)
+            self.assertEqual([], skill_tester.frontmatter_gate_errors(skill_dir))
+            score, detail = skill_tester.s001_frontmatter(skill_dir)
+            self.assertEqual(5.0, score, detail)
+            parsed = skill_tester.parse_frontmatter(standard_skill)
+            self.assertEqual({"origin": "custom"}, parsed["metadata"]["provenance"])
+
+    def test_metadata_version_and_category_override_legacy_top_level(self) -> None:
+        mixed_skill = VALID_SKILL.replace(
+            "version: 1.0.0\n",
+            "version: not-semver\n",
+        ).replace(
+            "---\n\n# Example",
+            "metadata:\n  version: 2.0.0\n  category: dev\n---\n\n# Example",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = self.make_skill(Path(tmp), mixed_skill)
+            errors = skill_tester.frontmatter_gate_errors(skill_dir)
+            self.assertFalse(any("SemVer" in e for e in errors), errors)
+            self.assertTrue(any("widerspricht dem Ordner" in e for e in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()

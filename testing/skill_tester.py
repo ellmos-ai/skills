@@ -42,74 +42,111 @@ PROFILES_DIR = SCRIPT_DIR / "profiles"
 # Frontmatter Parser
 # ---------------------------------------------------------------------------
 
+TOP_LEVEL_STANDARD_FIELDS = frozenset(
+    {"name", "description", "license", "compatibility", "allowed-tools"}
+)
+
+
+def _parse_yaml_scalar(val: str):
+    """Parse a single-line YAML scalar or inline list."""
+    val = val.strip()
+    if val.lower() == 'true':
+        return True
+    if val.lower() == 'false':
+        return False
+    if val.lower() in ('null', '~'):
+        return None
+    if val.startswith('[') and val.endswith(']'):
+        return [
+            x.strip().strip('"').strip("'")
+            for x in val[1:-1].split(',')
+            if x.strip()
+        ]
+    return val.strip('"').strip("'")
+
+
 def parse_frontmatter(text):
-    """Extrahiert YAML-Frontmatter aus Markdown."""
+    """Extrahiert YAML-Frontmatter aus Markdown (inkl. mehrstufiger Bloecke wie metadata:)."""
     match = re.match(r'^---\s*\n(.*?)\n---', text, re.DOTALL)
     if not match:
         return {}
 
-    fm = {}
-    current_key = None
-    nested = {}
+    lines = match.group(1).split('\n')
 
-    for line in match.group(1).split('\n'):
-        stripped = line.strip()
-        if not stripped or stripped.startswith('#'):
+    def parse_block(start_idx: int, min_indent: int):
+        mapping: dict = {}
+        items: list | None = None
+        i = start_idx
+        n = len(lines)
+        while i < n:
+            raw = lines[i]
+            stripped = raw.strip()
+            if not stripped or stripped.startswith('#'):
+                i += 1
+                continue
+            indent = len(raw) - len(raw.lstrip(' '))
+            if indent < min_indent:
+                break
+            if stripped.startswith('- '):
+                if items is None:
+                    items = []
+                items.append(_parse_yaml_scalar(stripped[2:]))
+                i += 1
+                continue
+            m = re.match(r'^(\w[\w-]*)\s*:\s*(.*)$', stripped)
+            if not m:
+                i += 1
+                continue
+            key, val = m.group(1), m.group(2).strip()
+            if val in ('>', '>-', '>', '|', '|-', '>+', '|+'):
+                buf = []
+                i += 1
+                while i < n:
+                    nxt = lines[i]
+                    if not nxt.strip():
+                        i += 1
+                        continue
+                    nxt_indent = len(nxt) - len(nxt.lstrip(' '))
+                    if nxt_indent <= indent:
+                        break
+                    buf.append(nxt.strip())
+                    i += 1
+                mapping[key] = ' '.join(buf)
+                continue
+            if val == '':
+                sub_val, i = parse_block(i + 1, indent + 1)
+                mapping[key] = sub_val
+                continue
+            mapping[key] = _parse_yaml_scalar(val)
+            i += 1
+        return (items if items is not None and not mapping else mapping), i
+
+    parsed, _ = parse_block(0, 0)
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def resolve_frontmatter_fields(fm: dict) -> dict:
+    """Resolve `metadata:` fields with legacy top-level fallback.
+
+    Standard top-level fields (`name`, `description`, `license`, `compatibility`,
+    `allowed-tools`) prefer top-level over `metadata:`; all other fields prefer
+    `metadata:` over top-level.
+    """
+    if not isinstance(fm, dict):
+        return {}
+    resolved = dict(fm)
+    meta = fm.get('metadata')
+    if not isinstance(meta, dict):
+        return resolved
+    for key, val in meta.items():
+        if val in (None, ''):
             continue
-
-        # Top-level key: value
-        m = re.match(r'^(\w[\w-]*)\s*:\s*(.*)', line)
-        if m and not line.startswith(' '):
-            if current_key and nested:
-                fm[current_key] = nested
-                nested = {}
-            current_key = m.group(1)
-            val = m.group(2).strip()
-            if val and val != '>':
-                # Boolean
-                if val.lower() == 'true':
-                    fm[current_key] = True
-                elif val.lower() == 'false':
-                    fm[current_key] = False
-                elif val.lower() == 'null':
-                    fm[current_key] = None
-                elif val.startswith('[') and val.endswith(']'):
-                    # Inline list
-                    items = [x.strip().strip('"').strip("'")
-                             for x in val[1:-1].split(',') if x.strip()]
-                    fm[current_key] = items
-                else:
-                    fm[current_key] = val.strip('"').strip("'")
-            elif val == '>':
-                fm[current_key] = ''  # Multiline, collected below
-            continue
-
-        # Nested key under current block
-        m2 = re.match(r'^\s+(\w[\w-]*)\s*:\s*(.*)', line)
-        if m2 and current_key:
-            nkey = m2.group(1)
-            nval = m2.group(2).strip()
-            if nval.startswith('[') and nval.endswith(']'):
-                nested[nkey] = [x.strip().strip('"').strip("'")
-                                for x in nval[1:-1].split(',') if x.strip()]
-            elif nval.lower() == 'true':
-                nested[nkey] = True
-            elif nval.lower() == 'false':
-                nested[nkey] = False
-            elif nval.lower() == 'null':
-                nested[nkey] = None
-            elif nval:
-                nested[nkey] = nval.strip('"').strip("'")
-            continue
-
-        # Multiline description continuation
-        if current_key and isinstance(fm.get(current_key), str) and stripped:
-            fm[current_key] = (fm[current_key] + ' ' + stripped).strip()
-
-    if current_key and nested:
-        fm[current_key] = nested
-
-    return fm
+        if key in TOP_LEVEL_STANDARD_FIELDS:
+            if resolved.get(key) in (None, ''):
+                resolved[key] = val
+        else:
+            resolved[key] = val
+    return resolved
 
 
 FRONTMATTER_REQUIRED_FIELDS = (
@@ -169,7 +206,7 @@ def frontmatter_gate_errors(skill_path):
         return ["SKILL.md nicht gefunden"]
 
     text = skill_md.read_text(encoding='utf-8', errors='replace')
-    fm = parse_frontmatter(text)
+    fm = resolve_frontmatter_fields(parse_frontmatter(text))
     if not fm:
         return ["YAML-Frontmatter fehlt oder ist nicht lesbar"]
 
@@ -244,7 +281,7 @@ def s001_frontmatter(skill_path):
         return 0, "SKILL.md nicht gefunden"
 
     text = skill_md.read_text(encoding='utf-8', errors='replace')
-    fm = parse_frontmatter(text)
+    fm = resolve_frontmatter_fields(parse_frontmatter(text))
 
     base_fields = (AREAL_REQUIRED_FIELDS if in_third_party_areal(skill_path)
                    else FRONTMATTER_REQUIRED_FIELDS)
@@ -311,7 +348,7 @@ def s002_completeness(skill_path):
             checks.pop(key, None)
 
     # Therapy skills: ethics reference
-    fm = parse_frontmatter(text)
+    fm = resolve_frontmatter_fields(parse_frontmatter(text))
     if fm.get('category') == 'therapy':
         checks['ethics_ref'] = 'ETHICS.md' in body
 
@@ -333,7 +370,7 @@ def s003_dependencies(skill_path):
     if not skill_md.exists():
         return 0, "SKILL.md nicht gefunden"
 
-    fm = parse_frontmatter(skill_md.read_text(encoding='utf-8', errors='replace'))
+    fm = resolve_frontmatter_fields(parse_frontmatter(skill_md.read_text(encoding='utf-8', errors='replace')))
     deps = fm.get('dependencies', {})
 
     py_files = list(skill_path.rglob("*.py"))
@@ -506,7 +543,7 @@ def s005_standalone_check(skill_path):
     # Check frontmatter standalone flag
     skill_md = skill_path / "SKILL.md"
     if skill_md.exists():
-        fm = parse_frontmatter(skill_md.read_text(encoding='utf-8', errors='replace'))
+        fm = resolve_frontmatter_fields(parse_frontmatter(skill_md.read_text(encoding='utf-8', errors='replace')))
         if fm.get('standalone') is False and not violations:
             details.append("standalone=false aber keine Abhaengigkeiten erkannt")
         elif fm.get('standalone') is True and violations:
@@ -620,7 +657,7 @@ Antworte AUSSCHLIESSLICH im folgenden JSON-Format:
 def run_u_tests_interactive(skill_path):
     """Fuehrt interaktive User-Erfahrungstests durch."""
     fm_text = (skill_path / "SKILL.md").read_text(encoding='utf-8', errors='replace')
-    fm = parse_frontmatter(fm_text)
+    fm = resolve_frontmatter_fields(parse_frontmatter(fm_text))
     name = fm.get('name', skill_path.name)
 
     print(f"\n{'='*60}")
@@ -873,7 +910,7 @@ def cmd_test(skill_identifier, profile_name='STANDARD', test_type=None):
         return None
 
     fm_text = (skill_path / "SKILL.md").read_text(encoding='utf-8', errors='replace')
-    fm = parse_frontmatter(fm_text)
+    fm = resolve_frontmatter_fields(parse_frontmatter(fm_text))
     name = fm.get('name', skill_path.name)
 
     profile = PROFILES.get(profile_name, PROFILES['STANDARD'])
@@ -1096,7 +1133,7 @@ def cmd_report(skill_identifier):
         return
 
     fm_text = (skill_path / "SKILL.md").read_text(encoding='utf-8', errors='replace')
-    fm = parse_frontmatter(fm_text)
+    fm = resolve_frontmatter_fields(parse_frontmatter(fm_text))
     name = fm.get('name', skill_path.name)
 
     result_dir = RESULTS_DIR / name

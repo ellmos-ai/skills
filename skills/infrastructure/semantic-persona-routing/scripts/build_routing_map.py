@@ -48,7 +48,7 @@ def parse_scalar(value: str):
 
 
 def parse_frontmatter(text: str) -> dict:
-    """Parse scalars, folded text, lists and one-level nested mappings."""
+    """Parse scalars, folded text, lists and nested mappings (including metadata:)."""
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return {}
@@ -59,49 +59,63 @@ def parse_frontmatter(text: str) -> dict:
     if end is None:
         return {}
     body = lines[1:end]
-    result: dict = {}
-    index = 0
-    while index < len(body):
-        line = body[index]
-        if not line.strip() or line.startswith((" ", "\t")) or ":" not in line:
-            index += 1
-            continue
-        key, raw_value = line.split(":", 1)
-        key = key.strip()
-        value = raw_value.strip()
-        if value == ">":
-            index += 1
-            parts = []
-            while index < len(body) and (
-                not body[index].strip() or body[index].startswith((" ", "\t"))
-            ):
-                if body[index].strip():
-                    parts.append(body[index].strip())
+
+    def indent_of(s: str) -> int:
+        return len(s) - len(s.lstrip(" \t"))
+
+    def parse_block(start_idx: int, min_indent: int):
+        mapping: dict = {}
+        items: list = []
+        index = start_idx
+        while index < len(body):
+            line = body[index]
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
                 index += 1
-            result[key] = " ".join(parts)
-            continue
-        if value == "":
-            index += 1
-            indented = []
-            while index < len(body) and (
-                not body[index].strip() or body[index].startswith((" ", "\t"))
-            ):
-                if body[index].strip():
-                    indented.append(body[index].strip())
+                continue
+            ind = indent_of(line)
+            if ind < min_indent:
+                break
+            if stripped.startswith("- "):
+                items.append(parse_scalar(stripped[2:]))
                 index += 1
-            if indented and all(item.startswith("- ") for item in indented):
-                result[key] = [parse_scalar(item[2:]) for item in indented]
-            else:
-                nested = {}
-                for item in indented:
-                    if ":" in item:
-                        nested_key, nested_value = item.split(":", 1)
-                        nested[nested_key.strip()] = parse_scalar(nested_value)
-                result[key] = nested
-            continue
-        result[key] = parse_scalar(value)
-        index += 1
-    return result
+                continue
+            if ":" not in stripped:
+                index += 1
+                continue
+            key, raw_value = stripped.split(":", 1)
+            key = key.strip()
+            value = raw_value.strip()
+            if value in {">", ">-", "|", "|-"}:
+                index += 1
+                parts = []
+                while index < len(body) and (
+                    not body[index].strip() or indent_of(body[index]) > ind
+                ):
+                    if body[index].strip():
+                        parts.append(body[index].strip())
+                    index += 1
+                mapping[key] = " ".join(parts)
+                continue
+            if value == "":
+                sub, index = parse_block(index + 1, ind + 1)
+                mapping[key] = sub
+                continue
+            mapping[key] = parse_scalar(value)
+            index += 1
+        return (items if items and not mapping else mapping), index
+
+    parsed, _ = parse_block(0, 0)
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def _meta_or_top(metadata: dict, key: str, default=None):
+    """Read `metadata.<key>` first, falling back to top-level `<key>`."""
+    nested = metadata.get("metadata")
+    if isinstance(nested, dict) and key in nested and nested[key] not in (None, ""):
+        return nested[key]
+    val = metadata.get(key)
+    return val if val not in (None, "") else default
 
 
 def slug(value: str) -> str:
@@ -185,7 +199,7 @@ def classify_roles(records: list[dict]) -> tuple[list[dict], list[dict]]:
     experts = []
     for record in records:
         metadata = record["metadata"]
-        role_type = str(metadata.get("type") or "").lower()
+        role_type = str(_meta_or_top(metadata, "type", "") or "").lower()
         if role_type in {"boss-agent", "coordinator", "agent"} or metadata.get(
             "orchestrates"
         ):
@@ -198,16 +212,16 @@ def classify_roles(records: list[dict]) -> tuple[list[dict], list[dict]]:
 def skill_record(record: dict, identifier: str) -> dict:
     """Convert a source record to a portable skill entry."""
     metadata = record["metadata"]
+    tags = _meta_or_top(metadata, "tags", [])
+    provenance = _meta_or_top(metadata, "provenance", {})
     return {
         "id": identifier,
         "name": str(metadata["name"]),
         "description": str(metadata.get("description") or ""),
-        "category": metadata.get("category"),
-        "tags": metadata.get("tags") if isinstance(metadata.get("tags"), list) else [],
+        "category": _meta_or_top(metadata, "category"),
+        "tags": tags if isinstance(tags, list) else [],
         "source_ref": record["source_ref"],
-        "provenance": metadata.get("provenance")
-        if isinstance(metadata.get("provenance"), dict)
-        else {},
+        "provenance": provenance if isinstance(provenance, dict) else {},
     }
 
 

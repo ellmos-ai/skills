@@ -30,6 +30,9 @@ from build_public_registry import (  # noqa: E402
     THIRD_PARTY_AREAL,
     effective_visibility,
 )
+from build_public_registry import (  # noqa: E402
+    read_frontmatter as _registry_read_frontmatter,
+)
 from testing import repo_link_visibility_gate  # noqa: E402
 from testing import repo_privacy_gate as generic_privacy  # noqa: E402
 
@@ -165,16 +168,11 @@ def declared_visibility(path: Path, relative: str | None = None) -> str:
     inside the third-party areal, which runs on a smaller contract without the
     field. There, the location is the declaration (see effective_visibility).
     """
-    try:
-        text = path.read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        text = ""
     metadata: dict = {}
-    if text.startswith("---"):
-        end = text.find("\n---", 3)
-        match = re.search(r"^visibility:\s*(.+)$", text[:end] if end != -1 else text, re.M)
-        if match:
-            metadata["visibility"] = match.group(1).strip().strip("\"'")
+    try:
+        metadata = _registry_read_frontmatter(path)
+    except (OSError, ValueError):
+        metadata = {}
     if relative is None:
         try:
             relative = path.resolve().relative_to(REPOSITORY_ROOT).as_posix()
@@ -217,16 +215,13 @@ def visibility_consistency_errors(tracked: set[str]) -> list[str]:
 
 
 def _frontmatter_field(path: Path, field: str) -> str | None:
-    """Read one top-level frontmatter value as raw text, or None if absent."""
+    """Read one frontmatter scalar (`metadata:` preferred, top-level fallback), or None."""
     try:
-        text = path.read_text(encoding="utf-8", errors="replace")
-    except OSError:
+        metadata = _registry_read_frontmatter(path)
+    except (OSError, ValueError):
         return None
-    if not text.startswith("---"):
-        return None
-    end = text.find("\n---", 3)
-    match = re.search(rf"^{field}:\s*(.+)$", text[:end] if end != -1 else text, re.M)
-    return match.group(1).strip().strip("\"'") if match else None
+    val = metadata.get(field)
+    return str(val).strip() if val not in (None, "") else None
 
 
 def third_party_errors(tracked: set[str]) -> list[str]:
@@ -309,33 +304,17 @@ _STDLIB_MODULES = frozenset(getattr(sys, "stdlib_module_names", ()))
 _OWN_FILE_LIKE = re.compile(r"^[\w.-]+\.(?:py|md|json|txt|sh|ps1)$", re.IGNORECASE)
 
 
-def _dependencies_block(path: Path) -> dict:
-    """Best-effort parse of the frontmatter ``dependencies:`` value.
-
-    Two forms are used across this repo's ~45 skills that declare
-    dependencies (T-20260927-285118525): a multi-line block style
-    (``dependencies:\\n  python: [foo.py]``) and a single-line YAML flow
-    style that happens to also be valid Python literal syntax
-    (``dependencies: {'python': [{'name': 'feedparser', ...}]}``). The flow
-    style is parsed with ``ast.literal_eval`` -- no PyYAML dependency, matching
-    this repo's stdlib-only convention (see inventory_skills.py's own
-    from-scratch YAML parser). Anything neither form recognizes returns {}:
-    fail-open, same principle as the rest of this gate's uncertain cases --
-    a parse miss must never itself become a false "missing dependency".
-    """
-    try:
-        text = path.read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return {}
-    if not text.startswith("---"):
-        return {}
-    end = text.find("\n---", 3)
-    frontmatter = text[:end] if end != -1 else text
-    lines = frontmatter.splitlines()
+def _parse_dependencies_from_lines(lines: list[str], base_indent: int) -> dict | None:
     for index, line in enumerate(lines):
-        if not line.startswith("dependencies:"):
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
-        rest = line[len("dependencies:"):].strip()
+        indent = len(line) - len(line.lstrip(" "))
+        if indent != base_indent:
+            continue
+        stripped_key = line.lstrip(" ")
+        if not stripped_key.startswith("dependencies:"):
+            continue
+        rest = stripped_key[len("dependencies:"):].strip()
         if rest.startswith("{"):
             try:
                 parsed = ast.literal_eval(rest)
@@ -343,15 +322,20 @@ def _dependencies_block(path: Path) -> dict:
                 return {}
             return parsed if isinstance(parsed, dict) else {}
         if rest:
-            return {}  # unrecognized scalar form
+            return {}
         block: dict = {}
+        child_indent: int | None = None
         for sub in lines[index + 1:]:
             if not sub.strip():
                 continue
-            if not sub.startswith("  ") or sub.startswith("    "):
-                break  # dedent (block ended) or deeper nesting (not in observed corpus)
-            stripped = sub.strip()
-            sub_match = re.match(r"^([A-Za-z_]+):\s*(.*)$", stripped)
+            sub_indent = len(sub) - len(sub.lstrip(" "))
+            if sub_indent <= base_indent:
+                break
+            if child_indent is None:
+                child_indent = sub_indent
+            if sub_indent != child_indent:
+                continue
+            sub_match = re.match(r"^([A-Za-z_]+):\s*(.*)$", sub.strip())
             if not sub_match:
                 continue
             key, value = sub_match.group(1), sub_match.group(2).strip()
@@ -363,7 +347,42 @@ def _dependencies_block(path: Path) -> dict:
             else:
                 block[key] = []
         return block
-    return {}
+    return None
+
+
+def _dependencies_block(path: Path) -> dict:
+    """Best-effort parse of ``dependencies:`` (``metadata.dependencies`` first, top-level fallback)."""
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return {}
+    if not text.startswith("---"):
+        return {}
+    end = text.find("\n---", 3)
+    frontmatter = text[:end] if end != -1 else text
+    lines = frontmatter.splitlines()
+
+    for index, line in enumerate(lines):
+        if re.match(r"^metadata:\s*$", line):
+            meta_lines: list[str] = []
+            child_indent: int | None = None
+            for sub in lines[index + 1:]:
+                if not sub.strip():
+                    meta_lines.append(sub)
+                    continue
+                if not sub[0].isspace():
+                    break
+                if child_indent is None and not sub.lstrip().startswith("#"):
+                    child_indent = len(sub) - len(sub.lstrip(" "))
+                meta_lines.append(sub)
+            if child_indent is not None:
+                parsed = _parse_dependencies_from_lines(meta_lines, child_indent)
+                if parsed is not None:
+                    return parsed
+            break
+
+    top_parsed = _parse_dependencies_from_lines(lines, 0)
+    return top_parsed if top_parsed is not None else {}
 
 
 def dependency_warnings(tracked: set[str]) -> list[str]:

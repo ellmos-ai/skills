@@ -306,6 +306,29 @@ class CatalogLayoutTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.scan_markdown(Path("."), "SKILL.md", layout="flat")
 
+    def test_skill_record_and_roles_read_metadata_block_with_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skills = root / "skills"
+            self.write(
+                skills / "meta-skill" / "SKILL.md",
+                "---\n"
+                "name: meta-skill\n"
+                "description: Handles metadata routing.\n"
+                "category: old-cat\n"
+                "metadata:\n"
+                "  category: dev\n"
+                "  tags: [routing, meta]\n"
+                "  provenance:\n"
+                "    origin: custom\n"
+                "---\n",
+            )
+            records = module.scan_markdown(skills, "SKILL.md")
+            entry = module.skill_record(records[0], "meta-skill")
+            self.assertEqual("dev", entry["category"])
+            self.assertEqual(["routing", "meta"], entry["tags"])
+            self.assertEqual({"origin": "custom"}, entry["provenance"])
+
 
 if __name__ == "__main__":
     unittest.main()
