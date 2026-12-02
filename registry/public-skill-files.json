@@ -1,7 +1,7 @@
 {
   "schema_version": "public-skill-files-v1",
   "generated_by": "build_public_registry.py",
-  "file_count": 941,
+  "file_count": 943,
   "files": [
     "skills/assist/buero/SKILL.en.md",
     "skills/assist/buero/SKILL.es.md",
@@ -66,6 +66,8 @@
     "skills/assist/kalender/SKILL.md",
     "skills/assist/kalender/SKILL.ru.md",
     "skills/assist/kalender/SKILL.zh.md",
+    "skills/assist/konsum-wunschliste/SKILL.en.md",
+    "skills/assist/konsum-wunschliste/SKILL.md",
     "skills/assist/kontaktbuch/SKILL.en.md",
     "skills/assist/kontaktbuch/SKILL.es.md",
     "skills/assist/kontaktbuch/SKILL.fr.md",
