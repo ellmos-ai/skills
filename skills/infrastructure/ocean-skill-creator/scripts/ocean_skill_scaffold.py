@@ -1302,26 +1302,68 @@ def scaffold_skill(
 # Read-Only Pragmatic Skill Conformance Auditor (audit-skill subcommand)
 # ---------------------------------------------------------------------------
 
+TOP_LEVEL_STANDARD_FIELDS = frozenset(
+    {"name", "description", "license", "compatibility", "allowed-tools"}
+)
+
+
+def _unquote_fm_val(val: str) -> str:
+    val = val.strip()
+    if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+        try:
+            loaded = json.loads(val)
+            return loaded if isinstance(loaded, str) else val[1:-1]
+        except json.JSONDecodeError:
+            return val[1:-1]
+    if len(val) >= 2 and val[0] == "'" and val[-1] == "'":
+        return val[1:-1].replace("''", "'")
+    return val
+
+
 def _extract_frontmatter_dict(text: str) -> dict[str, str]:
     if not text.startswith("---"):
         return {}
     parts = text.split("---", 2)
     if len(parts) < 3:
         return {}
-    data: dict[str, str] = {}
-    for line in parts[1].splitlines():
-        if not line.strip() or line[0].isspace() or line.lstrip().startswith("#"):
+    lines = parts[1].splitlines()
+    top_data: dict[str, str] = {}
+    meta_data: dict[str, str] = {}
+    in_metadata = False
+    meta_indent: int | None = None
+
+    for line in lines:
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
-        if ":" in line:
-            k, v = line.split(":", 1)
-            val = v.strip()
-            if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
-                try:
-                    val = json.loads(val)
-                except json.JSONDecodeError:
-                    val = val[1:-1]
-            data[k.strip()] = val
-    return data
+        indent = len(line) - len(line.lstrip(" "))
+        if indent == 0:
+            in_metadata = False
+            if ":" in line:
+                k, v = line.split(":", 1)
+                key = k.strip()
+                val = v.strip()
+                if key == "metadata" and not val:
+                    in_metadata = True
+                    meta_indent = None
+                else:
+                    top_data[key] = _unquote_fm_val(val)
+        elif in_metadata and ":" in line:
+            if meta_indent is None:
+                meta_indent = indent
+            if indent == meta_indent:
+                k, v = line.lstrip(" ").split(":", 1)
+                meta_data[k.strip()] = _unquote_fm_val(v)
+
+    resolved = dict(top_data)
+    for k, v in meta_data.items():
+        if v == "":
+            continue
+        if k in TOP_LEVEL_STANDARD_FIELDS:
+            if not resolved.get(k):
+                resolved[k] = v
+        else:
+            resolved[k] = v
+    return resolved
 
 
 def discover_skill_config_files(skill_root: Path) -> tuple[list[str], dict[str, Any]]:

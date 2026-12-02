@@ -186,6 +186,58 @@ class SkillFrontmatterGateTests(unittest.TestCase):
                 self.assertEqual(gate.main(["--repo", str(root)]), 0)
             self.assertIn("2 Skill(s), deren Ausloeser erst nach den ersten 250 Zeichen", out.getvalue())
 
+    def test_pruefe_akzeptiert_standardformat_mit_metadata_block(self) -> None:
+        standard = (
+            "---\n"
+            "name: standard-skill\n"
+            'description: "Use when validating metadata format."\n'
+            "license: MIT\n"
+            "compatibility: Claude Code, Codex\n"
+            "allowed-tools: [Read, Write]\n"
+            "metadata:\n"
+            "  version: 2.1.0\n"
+            "  author: Lukas Geiger\n"
+            "  category: utilities\n"
+            "  standalone: true\n"
+            "  bach_compatible: false\n"
+            "  language: de\n"
+            "  visibility: public\n"
+            "  provenance:\n"
+            "    origin: custom\n"
+            "---\nbody\n"
+        )
+        with _temp_repo(standard) as (_root, md):
+            self.assertEqual(gate.pruefe(md), [])
+            split = gate.split_frontmatter(standard)
+            assert split is not None
+            fm, _ = split
+            self.assertEqual(gate.extract_scalar(fm, "version"), "2.1.0")
+            self.assertEqual(gate.extract_scalar(fm, "author"), "Lukas Geiger")
+            self.assertEqual(gate.extract_scalar(fm, "language"), "de")
+            self.assertEqual(gate.extract_scalar(fm, "license"), "MIT")
+
+    def test_extract_scalar_prefers_metadata_over_legacy_top_level(self) -> None:
+        mixed = (
+            "---\n"
+            "name: mixed-skill\n"
+            'description: "Use when both fields exist."\n'
+            "version: 1.0.0\n"
+            "author: Old Author\n"
+            "metadata:\n"
+            "  version: 2.0.0\n"
+            "  author: New Author\n"
+            "---\nbody\n"
+        )
+        split = gate.split_frontmatter(mixed)
+        assert split is not None
+        fm, _ = split
+        self.assertEqual(gate.extract_scalar(fm, "version"), "2.0.0")
+        self.assertEqual(gate.extract_scalar(fm, "author"), "New Author")
+
+    def test_pruefe_akzeptiert_stub_mit_metadata_language_ohne_name(self) -> None:
+        with _temp_repo("---\nmetadata:\n  language: fr\n---\nbody\n") as (_root, md):
+            self.assertEqual(gate.pruefe(md), [])
+
 
 if __name__ == "__main__":
     unittest.main()

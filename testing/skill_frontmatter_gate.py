@@ -68,6 +68,7 @@ IGNORIERTE_TEILE = {"_archive", "__pycache__"}
 
 REQUIRED_FIELDS = ("name", "description")
 BLOCK_SCALAR_VALUES = (">", "|", ">-", "|-", ">+", "|+")
+TOP_LEVEL_STANDARD_FIELDS = frozenset({"name", "description", "license", "compatibility", "allowed-tools"})
 
 # Hinweis, kein Fehler (2026-11-06): Ausgewaehlt wird ein Skill nur ueber `description`; der Rumpf ist fuer
 # die Auswahl unsichtbar. Beschreibungen, die nur sagen WAS ein Skill ist, wurden in `claude plugin eval` nie
@@ -242,36 +243,28 @@ def _top_level_field_presence(fm: str) -> dict[str, bool]:
     return presence
 
 
-def extract_scalar(fm: str, key: str) -> str | None:
-    """Decodes one top-level scalar's resolved value, or None if absent.
-
-    Independent of build_public_registry.py's own frontmatter reader -- used
-    by test_public_registry.py as a second-opinion cross-check so a bug
-    shared by both readers doesn't silently pass. Handles the three shapes
-    this repo actually uses: double-quoted (JSON-compatible escaping, see
-    the module docstring), a `>`/`|` (+ chomping variants) folded block, and
-    a bare unquoted scalar.
-    """
-    lines = fm.splitlines()
+def _extract_block_scalar(lines: list[str], key: str, base_indent: int = 0) -> str | None:
+    """Extract one scalar from lines at `base_indent`, supporting block/quoted/bare scalars."""
     n = len(lines)
     i = 0
     while i < n:
         line = lines[i]
-        if not line.strip() or line[0] in " \t":
+        if not line.strip() or line.lstrip().startswith("#"):
             i += 1
             continue
-        m = TOP_KEY.match(line)
-        if not m:
+        indent = len(line) - len(line.lstrip(" "))
+        if indent != base_indent:
             i += 1
             continue
-        if m.group(1) != key:
+        m = TOP_KEY.match(line.lstrip(" "))
+        if not m or m.group(1) != key:
             i += 1
             continue
         value = m.group(2).strip()
         if value in BLOCK_SCALAR_VALUES:
             body: list[str] = []
             j = i + 1
-            while j < n and (lines[j].strip() == "" or lines[j][0] in " \t"):
+            while j < n and (not lines[j].strip() or (len(lines[j]) - len(lines[j].lstrip(" "))) > base_indent):
                 if lines[j].strip():
                     body.append(lines[j].strip())
                 j += 1
@@ -281,8 +274,56 @@ def extract_scalar(fm: str, key: str) -> str | None:
                 return json.loads(value)
             except json.JSONDecodeError:
                 return value[1:-1] if value.endswith('"') else value
+        if len(value) >= 2 and value[0] == "'" and value[-1] == "'":
+            return value[1:-1].replace("''", "'")
         return value
     return None
+
+
+def _metadata_block_lines(lines: list[str]) -> tuple[list[str], int]:
+    """Return indented lines belonging to the top-level `metadata:` block and its child indent."""
+    for i, line in enumerate(lines):
+        if not line.strip() or line[0] in " \t":
+            continue
+        m = TOP_KEY.match(line)
+        if not m or m.group(1) != "metadata":
+            continue
+        if m.group(2).strip():
+            return [], 2
+        block: list[str] = []
+        child_indent: int | None = None
+        for sub in lines[i + 1 :]:
+            if not sub.strip():
+                block.append(sub)
+                continue
+            if sub[0] not in " \t":
+                break
+            if child_indent is None and not sub.lstrip().startswith("#"):
+                child_indent = len(sub) - len(sub.lstrip(" "))
+            block.append(sub)
+        return block, (child_indent if child_indent is not None else 2)
+    return [], 2
+
+
+def extract_scalar(fm: str, key: str) -> str | None:
+    """Decodes one scalar's resolved value, or None if absent.
+
+    Standard top-level fields (`name`, `description`, `license`, `compatibility`,
+    `allowed-tools`) check top-level first with `metadata:` fallback; all other
+    fields check `metadata:` first with top-level fallback.
+    """
+    lines = fm.splitlines()
+    meta_lines, meta_indent = _metadata_block_lines(lines)
+    if key in TOP_LEVEL_STANDARD_FIELDS:
+        top_val = _extract_block_scalar(lines, key, 0)
+        if top_val is not None:
+            return top_val
+        return _extract_block_scalar(meta_lines, key, meta_indent) if meta_lines else None
+    if meta_lines:
+        meta_val = _extract_block_scalar(meta_lines, key, meta_indent)
+        if meta_val is not None:
+            return meta_val
+    return _extract_block_scalar(lines, key, 0)
 
 
 def pruefe(md: Path) -> list[str]:
@@ -299,6 +340,7 @@ def pruefe(md: Path) -> list[str]:
         return struktur_befunde
 
     presence = _top_level_field_presence(fm)
+    has_meta_language = bool(extract_scalar(fm, "language"))
 
     # Uebersetzungs-/Marker-Stubs (z.B. skills/assist/dev/SKILL.fr.md: nur
     # `language: fr`, Inhalt bleibt die englische Primaerfassung mit
@@ -308,7 +350,7 @@ def pruefe(md: Path) -> list[str]:
     # dieses Gates gemessen; kein einziger echter Primaer-Skill hat `language`
     # ohne `name`. Pflichtfelder gelten deshalb nur, wenn die Datei ueberhaupt
     # einen eigenen `name`-Schluessel deklariert.
-    if "name" not in presence and "language" in presence:
+    if "name" not in presence and ("language" in presence or has_meta_language):
         return []
 
     befunde = []
