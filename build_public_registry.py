@@ -23,7 +23,22 @@ SOURCE_MANIFEST_SCHEMA = "public-skill-files-v1"
 LANGUAGE_CODES = ("de", "en", "es", "zh", "ja", "ru", "fr", "hi", "ar", "bn", "pt")
 
 
-SCALAR_FIELDS = ("name", "type", "version", "status", "language", "visibility")
+SCALAR_FIELDS = (
+    "name",
+    "type",
+    "version",
+    "status",
+    "language",
+    "visibility",
+    "third_party",
+    "upstream",
+    "license",
+    "category",
+    "author",
+    "standalone",
+    "bach_compatible",
+)
+TOP_LEVEL_STANDARD_FIELDS = frozenset({"name", "description", "license", "compatibility", "allowed-tools"})
 
 
 class SourceManifestError(ValueError):
@@ -60,9 +75,48 @@ def unquote(value: str) -> str:
     return value
 
 
+def _read_mapping_scalars(lines: list[str], base_indent: int = 0) -> dict[str, str]:
+    """Read scalar fields at a fixed indentation level without a full YAML parser."""
+    data: dict[str, str] = {}
+    for line in lines:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        if indent != base_indent:
+            continue
+        stripped = line.lstrip(" ")
+        for field in SCALAR_FIELDS:
+            match = re.match(rf"^{re.escape(field)}:\s*(.*)$", stripped)
+            if match and field not in data:
+                data[field] = unquote(match.group(1))
+                break
+    return data
+
+
+def _extract_metadata_lines(lines: list[str]) -> tuple[list[str], int]:
+    """Return lines inside the top-level `metadata:` block and its child indent."""
+    for index, line in enumerate(lines):
+        if not line.strip() or line[0].isspace():
+            continue
+        if re.match(r"^metadata:\s*$", line):
+            block: list[str] = []
+            child_indent: int | None = None
+            for sub in lines[index + 1 :]:
+                if not sub.strip():
+                    block.append(sub)
+                    continue
+                if not sub[0].isspace():
+                    break
+                if child_indent is None and not sub.lstrip().startswith("#"):
+                    child_indent = len(sub) - len(sub.lstrip(" "))
+                block.append(sub)
+            return block, (child_indent if child_indent is not None else 2)
+    return [], 2
+
+
 def read_frontmatter(path: Path) -> dict:
     text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n"):
+    if not text.startswith("---\n") and not text.startswith("---\r\n"):
         raise ValueError(f"{path}: missing YAML frontmatter")
     try:
         _, frontmatter, _ = text.split("---", 2)
@@ -70,17 +124,25 @@ def read_frontmatter(path: Path) -> dict:
         raise ValueError(f"{path}: unterminated YAML frontmatter") from error
 
     # The historical catalog contains a few unquoted colons in long scalar
-    # descriptions. The public index needs only top-level discovery fields, so
-    # parse those deliberately instead of accepting the full private schema.
-    data: dict[str, str] = {}
+    # descriptions. Resolve discovery fields from top-level and `metadata:`,
+    # preferring `metadata:` for non-standard fields and top-level for standard ones.
     lines = frontmatter.splitlines()
+    top_data = _read_mapping_scalars(lines, base_indent=0)
+    meta_lines, meta_indent = _extract_metadata_lines(lines)
+    meta_data = _read_mapping_scalars(meta_lines, base_indent=meta_indent) if meta_lines else {}
+
+    data: dict[str, str] = {}
     for field in SCALAR_FIELDS:
-        pattern = re.compile(rf"^{re.escape(field)}:\s*(.*)$")
-        for line in lines:
-            match = pattern.match(line)
-            if match:
-                data[field] = unquote(match.group(1))
-                break
+        if field in TOP_LEVEL_STANDARD_FIELDS:
+            if field in top_data:
+                data[field] = top_data[field]
+            elif field in meta_data:
+                data[field] = meta_data[field]
+        else:
+            if field in meta_data and meta_data[field] != "":
+                data[field] = meta_data[field]
+            elif field in top_data:
+                data[field] = top_data[field]
 
     description_lines: list[str] = []
     for index, line in enumerate(lines):

@@ -558,3 +558,32 @@ def test_all_bundled_json_templates_and_configs_are_valid_and_privacy_clean() ->
             continue
         content = text_file.read_text(encoding="utf-8")
         assert private_ip_re.search(content) is None, f"Private IP in {text_file.name}"
+
+
+def test_audit_skill_accepts_standard_metadata_frontmatter(tmp_path: Path) -> None:
+    sdir = tmp_path / "metadata-conformant"
+    sdir.mkdir()
+    (sdir / "SKILL.md").write_text(
+        "---\n"
+        "name: metadata-conformant\n"
+        'description: "Use when testing metadata-conformant audit."\n'
+        "license: MIT\n"
+        "metadata:\n"
+        "  version: 1.2.0\n"
+        "  type: assist\n"
+        "  author: Lukas Geiger\n"
+        "  created: 2026-11-15\n"
+        "  updated: 2026-11-15\n"
+        "  standalone: true\n"
+        "  visibility: public\n"
+        "---\n# Conformant\n",
+        encoding="utf-8",
+    )
+    (sdir / "SKILL.en.md").write_text(
+        "---\nname: metadata-conformant\ndescription: \"English\"\nmetadata:\n  language: en\n---\n# Conformant\n",
+        encoding="utf-8",
+    )
+    audit = osc.audit_skill(sdir)
+    assert audit["checks"]["frontmatter_complete"] is True
+    assert audit["checks"]["missing_frontmatter_keys"] == []
+    assert audit["score"] == 100

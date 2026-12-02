@@ -57,76 +57,93 @@ def split_frontmatter(text: str) -> tuple[str, str]:
     return "", text
 
 
+def _parse_yaml_scalar(val: str):
+    val = val.strip()
+    if val.startswith("[") and val.endswith("]"):
+        inner = val[1:-1].strip()
+        return [x.strip().strip("'\"") for x in inner.split(",") if x.strip()]
+    if val.lower() == "true":
+        return True
+    if val.lower() == "false":
+        return False
+    if val.lower() in ("null", "~"):
+        return None
+    return val.strip("'\"")
+
+
 def parse_frontmatter(fm: str) -> dict:
     """Leichter YAML-Parser für die hier genutzten Felder (stdlib, kein PyYAML).
 
     Unterstützt: einfache key: value, folded scalars (>, |), inline-Listen [a, b],
-    Block-Listen (- item) und einen verschachtelten dependencies-Block.
+    Block-Listen (- item) und beliebig geschachtelte Blöcke wie metadata:/dependencies:.
     """
-    data: dict = {}
     lines = fm.splitlines()
-    i = 0
     n = len(lines)
 
-    def indent(s: str) -> int:
+    def indent_of(s: str) -> int:
         return len(s) - len(s.lstrip(" "))
 
-    while i < n:
-        raw = lines[i]
-        line = raw.rstrip()
-        if not line.strip() or line.lstrip().startswith("#"):
-            i += 1
-            continue
-        if indent(raw) != 0 or ":" not in line:
-            i += 1
-            continue
-        key, _, val = line.partition(":")
-        key = key.strip()
-        val = val.strip()
-
-        # Folded/literal scalar: Wert über folgende eingerückte Zeilen sammeln
-        if val in (">", "|", ">-", "|-"):
-            buf = []
-            i += 1
-            while i < n and (not lines[i].strip() or indent(lines[i]) >= 2):
-                buf.append(lines[i].strip())
+    def parse_block(start_idx: int, min_indent: int):
+        mapping: dict = {}
+        block_list: list = []
+        i = start_idx
+        while i < n:
+            raw = lines[i]
+            stripped = raw.strip()
+            if not stripped or stripped.startswith("#"):
                 i += 1
-            data[key] = " ".join(x for x in buf if x).strip()
-            continue
-
-        # Inline-Liste
-        if val.startswith("[") and val.endswith("]"):
-            inner = val[1:-1].strip()
-            data[key] = [x.strip().strip("'\"") for x in inner.split(",") if x.strip()]
-            i += 1
-            continue
-
-        # Verschachtelter Block (z. B. dependencies:) ODER Block-Liste
-        if val == "":
-            # Sub-Block einsammeln
-            block = {}
-            block_list = []
-            i += 1
-            while i < n and (not lines[i].strip() or indent(lines[i]) >= 2):
-                sub = lines[i]
-                if sub.strip().startswith("- "):
-                    block_list.append(sub.strip()[2:].strip().strip("'\""))
-                elif ":" in sub and indent(sub) >= 2:
-                    sk, _, sv = sub.strip().partition(":")
-                    sv = sv.strip()
-                    if sv.startswith("[") and sv.endswith("]"):
-                        block[sk.strip()] = [x.strip().strip("'\"") for x in sv[1:-1].split(",") if x.strip()]
-                    elif sv:
-                        block[sk.strip()] = sv.strip("'\"")
-                    else:
-                        block[sk.strip()] = []
+                continue
+            ind = indent_of(raw)
+            if ind < min_indent:
+                break
+            if stripped.startswith("- "):
+                block_list.append(stripped[2:].strip().strip("'\""))
                 i += 1
-            data[key] = block if block else block_list
-            continue
+                continue
+            if ":" not in stripped:
+                i += 1
+                continue
+            key, _, val = stripped.partition(":")
+            key, val = key.strip(), val.strip()
+            if val in (">", "|", ">-", "|-", ">+", "|+"):
+                buf = []
+                i += 1
+                while i < n and (not lines[i].strip() or indent_of(lines[i]) > ind):
+                    if lines[i].strip():
+                        buf.append(lines[i].strip())
+                    i += 1
+                mapping[key] = " ".join(buf).strip()
+                continue
+            if val == "":
+                sub, i = parse_block(i + 1, ind + 1)
+                mapping[key] = sub
+                continue
+            mapping[key] = _parse_yaml_scalar(val)
+            i += 1
+        return (block_list if block_list and not mapping else mapping), i
 
-        data[key] = val.strip("'\"")
-        i += 1
-    return data
+    parsed, _ = parse_block(0, 0)
+    return parsed if isinstance(parsed, dict) else {}
+
+
+TOP_LEVEL_STANDARD_FIELDS = frozenset({"name", "description", "license", "compatibility", "allowed-tools"})
+
+
+def resolve_frontmatter_fields(fm: dict) -> dict:
+    """Resolve `metadata:` fields with top-level fallback (standard fields stay top-level first)."""
+    resolved = dict(fm)
+    meta = fm.get("metadata")
+    if not isinstance(meta, dict):
+        return resolved
+    for key, val in meta.items():
+        if val in (None, ""):
+            continue
+        if key in TOP_LEVEL_STANDARD_FIELDS:
+            if resolved.get(key) in (None, ""):
+                resolved[key] = val
+        else:
+            resolved[key] = val
+    return resolved
 
 
 def body_headings(body: str) -> list[str]:
@@ -210,7 +227,7 @@ def inventory_root(root: Path) -> list[dict]:
         except OSError:
             continue
         fm_raw, body = split_frontmatter(text)
-        fm = parse_frontmatter(fm_raw)
+        fm = resolve_frontmatter_fields(parse_frontmatter(fm_raw))
         name = fm.get("name") or skill_dir.name
         source = classify_source(skill_dir.name, root)
         deps = normalize_dependencies(fm.get("dependencies") or {})
