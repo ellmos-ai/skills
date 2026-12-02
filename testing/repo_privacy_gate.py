@@ -12,6 +12,16 @@ shapes -- so any git repository can run the same scan via ``--repo <path>``.
 Usage:
     python repo_privacy_gate.py --repo <path-to-git-repo>
     python repo_privacy_gate.py            # defaults to cwd
+    python repo_privacy_gate.py --repo <path> --allow-legacy MARKETING-LOG.txt
+    python repo_privacy_gate.py --repo <path> --legacy-baseline-file legacy.txt
+
+Legacy baseline option (T-20261101-623568859):
+    New ``MARKETING-LOG.txt`` / ``STATUS-LOG.txt`` files are hard-blocked by
+    default to match the push hook. Repositories that carry an existing legacy
+    ``MARKETING-LOG.txt`` can pass its exact relative path via ``--allow-legacy``
+    or a newline-delimited ``--legacy-baseline-file`` so only those explicit
+    legacy paths downgrade to a non-blocking warning while newly added logs
+    remain blocked.
 
 Scope: git-tracked text files only (respects .gitignore via `git ls-files`).
 Exit code 0 = clean, 1 = findings, 0 with a skip message = not a git repo.
@@ -141,20 +151,22 @@ FORBIDDEN_INTERNAL_FILENAME_PATTERNS = {
     "build/packaging staging directory": re.compile(r"(?i)(?:^|/)_STAGING/|(?:^|/)_WARTUNG/[^/]*staging[^/]*/"),
 }
 
-# Warn, never block (T-20260926-510472849, team-lead correction 2026-09-26,
-# same set as internal_file_push_guard.py's WARN_ONLY_LABELS): a live scan of
-# several repos (usmc, zombie-killer-tray, SoftwareCenter) found
-# MARKETING-LOG.txt wired in as a DELIBERATE public artifact -- pyproject.toml
-# project.urls."Marketing Log" and a dedicated test asserting its presence --
-# not an accidental agent leak. Whether the convention continues is a user
-# decision, not something this gate enforces by failing CI.
+# Warn, never block:
+# - RUNTIME_DAILY_CARE.md (SoftwareCenter): a real, triple-linked migration/
+#   ops contract doc, not agent scratch state (team-lead correction 2026-09-26,
+#   matching internal_file_push_guard.py sha 5410800).
+#
+# Note (T-20261101-623568859): "agent marketing/status log" was removed from
+# WARN_ONLY_LABELS so newly added MARKETING-LOG.txt / STATUS-LOG.txt files are
+# hard-blocked by default, matching the push hook. Pre-existing legacy files
+# can still be exempted explicitly per-path via legacy_baseline / --allow-legacy.
 WARN_ONLY_LABELS = {
-    "agent marketing/status log",
-    # RUNTIME_DAILY_CARE.md (SoftwareCenter): a real, triple-linked migration/
-    # ops contract doc, not agent scratch state (team-lead correction 2026-09-26,
-    # matching internal_file_push_guard.py sha 5410800).
     "agent daily-care runbook",
 }
+
+LEGACY_BASELINABLE_LABELS = frozenset({
+    "agent marketing/status log",
+})
 
 
 def git_lines(repo_root: Path, *arguments: str) -> list[str]:
@@ -219,18 +231,42 @@ def content_findings(path: Path, tracked_posix_paths: frozenset[str] = frozenset
     return findings
 
 
-def warning_findings(repo_root: Path) -> list[str]:
-    """Non-blocking hints: tracked files matching a WARN_ONLY_LABELS pattern.
+def _normalize_relpath(raw: str) -> str:
+    cleaned = raw.strip().replace("\\", "/")
+    while cleaned.startswith("./"):
+        cleaned = cleaned[2:]
+    return cleaned
 
-    Kept separate from run_generic_gate()'s errors so a repo that
-    deliberately publishes e.g. MARKETING-LOG.txt doesn't fail CI over it --
-    but the hint still surfaces for anyone reviewing the rollout.
-    """
+
+def load_legacy_baseline(baseline_file: Path) -> frozenset[str]:
+    """Reads newline-delimited relative paths for legacy marketing/status logs."""
+    entries: list[str] = []
+    for line in baseline_file.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        normalized = _normalize_relpath(stripped)
+        if normalized:
+            entries.append(normalized)
+    return frozenset(entries)
+
+
+def warning_findings(
+    repo_root: Path,
+    legacy_baseline: frozenset[str] = frozenset(),
+) -> list[str]:
+    """Non-blocking hints: tracked files matching WARN_ONLY_LABELS or an
+    explicitly baselined legacy marketing/status log."""
+    normalized_baseline = frozenset(_normalize_relpath(p) for p in legacy_baseline)
     warnings = []
     for relative in git_lines(repo_root, "ls-files"):
         for label, pattern in FORBIDDEN_INTERNAL_FILENAME_PATTERNS.items():
-            if label in WARN_ONLY_LABELS and pattern.search(relative):
+            if not pattern.search(relative):
+                continue
+            if label in WARN_ONLY_LABELS:
                 warnings.append(f"{relative}: {label} (informational only, not blocking)")
+            elif label in LEGACY_BASELINABLE_LABELS and relative in normalized_baseline:
+                warnings.append(f"{relative}: {label} (legacy baseline exception, not blocking)")
     return warnings
 
 
@@ -238,11 +274,14 @@ def run_generic_gate(
     repo_root: Path,
     content_scan_exclusions: frozenset[str] = frozenset(),
     allowed_tracked_ignored: frozenset[str] = frozenset(),
+    legacy_baseline: frozenset[str] = frozenset(),
 ) -> list[str]:
     """Runs the repo-agnostic checks and returns a flat list of BLOCKING findings.
 
-    See warning_findings() for the non-blocking WARN_ONLY_LABELS hints.
+    See warning_findings() for the non-blocking WARN_ONLY_LABELS and explicit
+    legacy-baseline hints.
     """
+    normalized_baseline = frozenset(_normalize_relpath(p) for p in legacy_baseline)
     errors = []
     tracked = git_lines(repo_root, "ls-files")
     tracked_posix_paths = frozenset(tracked)
@@ -254,6 +293,8 @@ def run_generic_gate(
             errors.append(f"{relative}: host-scoped device name in tracked path")
         for label, forbidden in FORBIDDEN_INTERNAL_FILENAME_PATTERNS.items():
             if label in WARN_ONLY_LABELS:
+                continue
+            if label in LEGACY_BASELINABLE_LABELS and relative in normalized_baseline:
                 continue
             if forbidden.search(relative):
                 errors.append(f"{relative}: {label} -- must not be tracked (git rm --cached, add to .gitignore)")
@@ -270,6 +311,19 @@ def main(argv: list[str] | None = None) -> int:
         "--repo", type=Path, default=Path.cwd(),
         help="Path to the git repository root to scan (default: cwd)",
     )
+    parser.add_argument(
+        "--allow-legacy",
+        action="append",
+        default=[],
+        metavar="RELPATH",
+        help="Explicitly exempt a pre-existing legacy MARKETING-LOG.txt/STATUS-LOG.txt path (non-blocking warning only)",
+    )
+    parser.add_argument(
+        "--legacy-baseline-file",
+        type=Path,
+        metavar="PATH",
+        help="File listing pre-existing legacy marketing/status log paths (one relative POSIX path per line)",
+    )
     args = parser.parse_args(argv)
     repo_root = args.repo.resolve()
 
@@ -277,11 +331,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Privacy gate skipped: {repo_root} is not a git repository root.")
         return 0
 
-    warnings = warning_findings(repo_root)
+    baseline_entries = {_normalize_relpath(p) for p in args.allow_legacy if _normalize_relpath(p)}
+    if args.legacy_baseline_file is not None:
+        baseline_entries |= load_legacy_baseline(args.legacy_baseline_file)
+    legacy_baseline = frozenset(baseline_entries)
+
+    warnings = warning_findings(repo_root, legacy_baseline=legacy_baseline)
     for warning in warnings:
         print(f"WARNING (non-blocking): {warning}")
 
-    errors = run_generic_gate(repo_root)
+    errors = run_generic_gate(repo_root, legacy_baseline=legacy_baseline)
     if errors:
         print(f"Privacy gate failed for {repo_root}:")
         for error in errors:

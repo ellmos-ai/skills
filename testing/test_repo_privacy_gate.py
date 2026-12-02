@@ -151,17 +151,84 @@ class RepoPrivacyGateCliTests(unittest.TestCase):
             errors = repo_privacy_gate.run_generic_gate(root)
             joined = "\n".join(errors)
             self.assertIn("BEFUNDE.md: agent findings log", joined)
+            self.assertIn("MARKETING-LOG.txt: agent marketing/status log", joined)
             self.assertIn("STORE_CONTRACT.md: release/store internal state doc", joined)
             self.assertIn("_WARTUNG/msix_staging/AppxManifest.xml: build/packaging staging directory", joined)
             self.assertNotIn("_WARTUNG/generate_store_screenshots.py", joined)  # maintenance script, not staged output
-            # MARKETING-LOG.txt is WARN_ONLY (team-lead correction 2026-09-26): several
-            # repos wire it in deliberately (pyproject.toml project.url, a dedicated
-            # test) -- it must never fail CI, only surface as a hint.
+
+    def test_marketing_log_blocks_by_default_via_cli(self) -> None:
+        """T-20261101-623568859: new MARKETING-LOG.txt must block hard (exit 1)
+        matching the push-hook decision, unless explicitly exempted as legacy."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _git("init", "-q", cwd=root)
+            (root / "MARKETING-LOG.txt").write_text("status\n", encoding="utf-8")
+            _git("add", "-A", cwd=root)
+            completed = subprocess.run(
+                ["python", str(MODULE_PATH), "--repo", str(root)],
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(1, completed.returncode)
+            self.assertIn("MARKETING-LOG.txt: agent marketing/status log", completed.stdout)
+
+    def test_marketing_log_legacy_baseline_exempts_listed_but_blocks_new(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _git("init", "-q", cwd=root)
+            (root / "MARKETING-LOG.txt").write_text("legacy\n", encoding="utf-8")
+            (root / "sub").mkdir()
+            (root / "sub" / "STATUS-LOG.txt").write_text("new\n", encoding="utf-8")
+            _git("add", "-A", cwd=root)
+
+            # With only root MARKETING-LOG.txt in baseline, sub/STATUS-LOG.txt still blocks
+            baseline = frozenset({"MARKETING-LOG.txt"})
+            errors = repo_privacy_gate.run_generic_gate(root, legacy_baseline=baseline)
+            joined = "\n".join(errors)
             self.assertNotIn("MARKETING-LOG.txt", joined)
-            warnings = repo_privacy_gate.warning_findings(root)
+            self.assertIn("sub/STATUS-LOG.txt: agent marketing/status log", joined)
+
+            warnings = repo_privacy_gate.warning_findings(root, legacy_baseline=baseline)
             self.assertTrue(
                 any("MARKETING-LOG.txt: agent marketing/status log" in w for w in warnings)
             )
+
+            # CLI --allow-legacy passes when only the exempted baseline file exists
+            _git("rm", "-f", "-q", "sub/STATUS-LOG.txt", cwd=root)
+            completed = subprocess.run(
+                [
+                    "python", str(MODULE_PATH),
+                    "--repo", str(root),
+                    "--allow-legacy", "MARKETING-LOG.txt",
+                ],
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(0, completed.returncode)
+            self.assertIn("WARNING (non-blocking): MARKETING-LOG.txt", completed.stdout)
+
+            # CLI --legacy-baseline-file ignores comments/blanks and honors listed paths
+            baseline_file = Path(tmp) / "legacy.txt"
+            baseline_file.write_text("# pre-existing legacy log\n\nMARKETING-LOG.txt\n", encoding="utf-8")
+            completed_file = subprocess.run(
+                [
+                    "python", str(MODULE_PATH),
+                    "--repo", str(root),
+                    "--legacy-baseline-file", str(baseline_file),
+                ],
+                capture_output=True, text=True, encoding="utf-8",
+            )
+            self.assertEqual(0, completed_file.returncode)
+            self.assertIn("WARNING (non-blocking): MARKETING-LOG.txt", completed_file.stdout)
+
+    def test_legacy_baseline_never_exempts_other_forbidden_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _git("init", "-q", cwd=root)
+            (root / "BEFUNDE.md").write_text("intern\n", encoding="utf-8")
+            _git("add", "-A", cwd=root)
+            errors = repo_privacy_gate.run_generic_gate(
+                root, legacy_baseline=frozenset({"BEFUNDE.md"})
+            )
+            self.assertTrue(any("BEFUNDE.md: agent findings log" in e for e in errors))
 
     def test_runtime_daily_care_doc_is_warn_only(self) -> None:
         """RUNTIME_DAILY_CARE.md (SoftwareCenter): a real, README-linked
