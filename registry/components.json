@@ -2197,7 +2197,7 @@
       "type": "skill",
       "category": "dev",
       "path": "skills/dev/repo-publish-check/SKILL.md",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "status": "active",
       "description": "Verwenden, wenn ein Git-Repository vor dem Veröffentlichen oder einem Release neutral auditiert werden soll (z. B. 'Repo vor Veröffentlichung prüfen', 'Release-Check durchführen', 'Pre-Publish Audit', /repo-publish-check). Kontrolliert Privacy, Secrets, Lizenzen, Drittanbieter-Code, Dokumentation und Gates ohne automatischen Push. NICHT verwenden für das eigentliche Pushen oder Veröffentlichen auf GitHub (dafür dev/github-repo-care).",
       "languages": [
