@@ -1,7 +1,7 @@
 ---
 name: repo-publish-check
 description: "Verwenden, wenn ein Git-Repository vor dem Veröffentlichen oder einem Release neutral auditiert werden soll (z. B. 'Repo vor Veröffentlichung prüfen', 'Release-Check durchführen', 'Pre-Publish Audit', /repo-publish-check). Kontrolliert Privacy, Secrets, Lizenzen, Drittanbieter-Code, Dokumentation und Gates ohne automatischen Push. NICHT verwenden für das eigentliche Pushen oder Veröffentlichen auf GitHub (dafür dev/github-repo-care)."
-version: 1.7.0
+version: 1.7.1
 type: skill
 author: Lukas Geiger
 created: 2026-03-12
@@ -107,12 +107,12 @@ Lizenzangabe, ein Datenschutzhinweis oder eine präzisere Beschreibung.
    - **Pflicht-Banner-Prüfung vor Umschaltung auf public:**
      * Prüfe, ob bereits ein Banner existiert (`assets/banner*` oder Root `banner.*`)
        und im `README.md` eingebunden ist.
-     * Fehlt das Banner: zwingende Generierung VOR der Veröffentlichung!
-     * Generierungsweg: Antigravity / Gemini (`generate_image` oder agy CLI —
-       Standardregel: Banner/Artwork an agy; Default), Ersatzweg: Codex.
-     * Ablage unter `assets/banner.png` (bzw. `banner.svg`); Datei-Existenz und
-       -Größe direkt auf der Festplatte verifizieren (nicht allein auf die
-       Erfolgsmeldung des Modells verlassen).
+     * Fehlt das Banner: als Befund melden und dem Owner empfehlen, selbst eines
+       bereitzustellen. Dieser Skill erzeugt kein Bild und nennt keine
+       Generierungsroute; die Veröffentlichung wartet auf das Banner des Owners
+       oder auf dessen ausdrückliche Entscheidung, ohne Banner zu veröffentlichen.
+     * Liegt ein Banner vor: Ablage unter `assets/banner.png` (bzw. `banner.svg`);
+       Datei-Existenz und -Größe direkt auf der Festplatte verifizieren.
      * Banner im `README.md` oben (zentriert) einbinden.
    - **LLM-Installationshilfe & Kopier-Prompt (Public-Gate-Standard):**
      * Prüfe, ob `llms.txt` (und/oder `SKILL.md`/`AGENTS.md`) eine maschinenlesbare Installationshilfe enthält (Voraussetzungen, Installationsbefehl, Verifikationsbefehl, Minimalbeispiel).
