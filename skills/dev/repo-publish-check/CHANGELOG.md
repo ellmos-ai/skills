@@ -3,11 +3,10 @@
 ## 1.7.1 (2026-12-05)
 
 - Schritt 7 (Pflicht-Banner-Prüfung): Der Skill erzeugt kein Banner mehr und nennt keine
-  Generierungsroute (Antigravity/Gemini, agy, Codex entfernt). Ein fehlendes Banner wird als Befund
-  gemeldet; der Owner stellt es bereit oder entscheidet ausdrücklich, ohne Banner zu veröffentlichen.
-  Anlass: Die Claude-Plugin-Richtlinie lehnte ein Plugin ab, dessen Skill Medien mit einem KI-Modell
-  erzeugt und als Datei zurückgibt. DE und EN angepasst; ES/JA/RU/ZH enthalten Schritt 7 nicht.
-  Der private Skill in OneDrive (.TOPICS/.AI/.SKILLS) behält seine agy-Regel.
+  Erzeugungsroute. Ein fehlendes Banner wird als Befund gemeldet; der Owner stellt es bereit oder
+  entscheidet ausdrücklich, ohne Banner zu veröffentlichen. Anlass: Die Claude-Plugin-Richtlinie lehnte
+  ein Plugin ab, dessen Skill Medien mit einem KI-Modell erzeugt und als Datei zurückgibt.
+  DE und EN angepasst; ES/JA/RU/ZH enthalten Schritt 7 nicht.
 
 ## 1.7.0 (2026-11-28)
 
@@ -59,9 +58,9 @@
 
 ## 1.3.0 (2026-09-26)
 
-- Neuer Pflichtschritt vor jeder Umschaltung auf public: Banner-Prüfung/-Generierung
-  (Default: agy, Ersatzweg: Codex), Datei-Verifikation auf der Platte statt der
-  Erfolgsmeldung.
+- Neuer Pflichtschritt vor jeder Umschaltung auf public: Banner-Prüfung, Datei-Verifikation
+  auf der Platte statt der Erfolgsmeldung (die damals beschriebene Banner-Erzeugung ist seit 1.7.1
+  entfernt).
 - Neuer Abschnitt für zwei Pflichtfolgen nach der Umschaltung: Banner-Vollständigkeit
   im finalen Commit verifizieren, Eintrag im Org-Profil-README per PR — Letzteres
   verweist bewusst auf `github-repo-care` Schritt 14 + `org_profile_gate.py`
