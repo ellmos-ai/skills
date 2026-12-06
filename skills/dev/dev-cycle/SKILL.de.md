@@ -23,8 +23,7 @@ translated_at: "2026-10-15T20:52:38.401999+00:00"
 ---
 <img src="banner.png" width="100%" alt="dev-cycle banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Offizielles Dokument auf Deutsch.
-
+> Deutsche Sprachfassung. Die maßgebliche Fassung steht in [SKILL.md](SKILL.md).
 
 # Entwicklungszyklus (Dev Cycle) (Deutsch)
 

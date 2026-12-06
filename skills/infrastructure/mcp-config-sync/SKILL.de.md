@@ -23,8 +23,7 @@ translated_at: "2026-10-15T13:01:55.290867+00:00"
 ---
 <img src="banner.png" width="100%" alt="mcp-config-sync banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Documento Oficial en Deutsch.
-
+> Deutsche Sprachfassung. Die maßgebliche Fassung steht in [SKILL.md](SKILL.md).
 
 # MCP Config Sync (Deutsch)
 

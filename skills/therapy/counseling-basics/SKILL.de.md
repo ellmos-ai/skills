@@ -23,8 +23,7 @@ translated_at: "2026-10-15T20:52:38.401999+00:00"
 ---
 <img src="banner.png" width="100%" alt="counseling-basics banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Offizielle Version auf Deutsch.
-
+> Deutsche Sprachfassung. Die maßgebliche Fassung steht in [SKILL.md](SKILL.md).
 
 # Grundlagen der Beratung (Deutsch)
 

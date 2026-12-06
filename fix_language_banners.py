@@ -162,6 +162,9 @@ def analyze(path):
     lines = raw.split(nl)
     idx = head_banners(lines)
     lang = file_lang(path)
+    if lang not in LABEL:
+        # This checker has no reliable language detection or banner templates for this locale.
+        return None, []
     body = body_language(raw)
     if not idx:
         # Kein Banner: nur fremdsprachige Dateien mit erkennbar falscher Textsprache bekommen

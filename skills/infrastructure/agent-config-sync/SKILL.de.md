@@ -24,8 +24,7 @@ translated_at: "2026-10-15T13:01:55.003932+00:00"
 ---
 <img src="banner.png" width="100%" alt="agent-config-sync banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Documento Oficial en Deutsch.
-
+> Deutsche Sprachfassung. Die maßgebliche Fassung steht in [SKILL.md](SKILL.md).
 
 # Agent Config Sync (Deutsch)
 

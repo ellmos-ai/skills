@@ -72,6 +72,14 @@ class LanguageBannerTests(unittest.TestCase):
             _, problems = tool.analyze(_write(Path(tmp), "SKILL.en.md", stale, EN_BODY))
             self.assertIn("veralteter Uebersetzungs-Hinweis", problems)
 
+    def test_unsupported_locales_are_not_misclassified(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for locale in ("ar", "bn", "hi", "pt", "xx"):
+                for banner in ("", "> **English** — Official English version of `demo`."):
+                    with self.subTest(locale=locale, banner=banner):
+                        path = _write(Path(tmp), f"SKILL.{locale}.md", banner, EN_BODY)
+                        self.assertEqual(tool.analyze(path), (None, []))
+
 
 if __name__ == "__main__":
     unittest.main()
