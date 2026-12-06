@@ -76,7 +76,7 @@ class LanguageBannerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for locale in ("ar", "bn", "hi", "pt", "xx"):
                 for banner in ("", "> **English** — Official English version of `demo`."):
-                    with self.subTest(locale=locale, banner=banner):
+                    with self.subTest(locale=locale, has_banner=bool(banner)):
                         path = _write(Path(tmp), f"SKILL.{locale}.md", banner, EN_BODY)
                         self.assertEqual(tool.analyze(path), (None, []))
 
