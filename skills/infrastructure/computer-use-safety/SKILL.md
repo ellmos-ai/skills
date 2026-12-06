@@ -39,9 +39,9 @@ provenance:
 
 Verhaltensprotokoll für jeden Einsatz, bei dem ein Agent einen echten Bildschirm sieht und
 Maus oder Tastatur bedient. Der Skill ersetzt kein Werkzeug: Er beschreibt, **wie sich das
-Modell verhält**, wenn ihm ein Werkzeug wie [open-compute](https://github.com/ellmos-ai/open-compute)
+Modell verhält**, wenn ihm ein Werkzeug wie [open-compute](https://github.com/open201miles/open-compute)
 (Wahrnehmung, UIA-Elementklicks, sicherheitsgegatete Aktionen) und optional
-[clirec](https://github.com/ellmos-ai/clirec) (Aufzeichnung) zur Verfügung steht. Die
+[clirec](https://github.com/open201miles/clirec) (Aufzeichnung) zur Verfügung steht. Die
 Werkzeug-Anbindung selbst beschreibt `open-compute-bridge`.
 
 Grundhaltung: Eine GUI-Aktion ist echt, sofort wirksam und oft nicht rücknehmbar. Im Zweifel

@@ -52,7 +52,7 @@ Formulaic transitions ("In summary, it can be said", "It is important to emphasi
 6. **Periodic pass over a repository:** Combine with `rotation-check` (one document/project per run, registry as memory).
 
 **Optional tool for class 5 and AI disclosure:** On explicit user request — never
-automatically — [`pasta-press`](https://github.com/ellmos-ai/pasta-press) (public repo,
+automatically — [`pasta-press`](https://github.com/open201miles/pasta-press) (public repo,
 100% local via Ollama) can be used for style refinement: `pastapress process <file>` or
 `pastapress text "…"`. Boundary from the Red Flags above: this skill does not polish
 style itself — pasta-press does not replace the reading pass, and marker cleanup
@@ -101,7 +101,7 @@ Request: "Check the paper for AI residue before upload."
 - `bilingual-doc-sync` — Keeping language versions in sync where fixes are applied.
 - `rotation-check` — Scaffolding for periodic runs across a document repository.
 - `textproduction` — Text generation (this skill is the QA afterwards).
-- [`pasta-press`](https://github.com/ellmos-ai/pasta-press) — external, public tool (not a
+- [`pasta-press`](https://github.com/open201miles/pasta-press) — external, public tool (not a
   skill from this library): local AI text press via Ollama for style refinement,
   translation, and marker removal. Optional for class 5, only on user request — this
   skill does not polish style itself (see Red Flags and Workflow).
@@ -112,7 +112,7 @@ Request: "Check the paper for AI residue before upload."
 - Description rewritten with a clear trigger and delimitation (rule from docs/CONVENTIONS.md): situation of use, typical user phrases and the slash command first, neighbouring skills named in a Do NOT clause.
 
 ### 1.1.0 (2026-09-27)
-- Added `pasta-press` (public repo `ellmos-ai/pasta-press`) as an optional tool for
+- Added `pasta-press` (public repo `open201miles/pasta-press`) as an optional tool for
   class 5 (style patterns) and AI-disclosure polish — only on user request, marker
   cleanup remains this skill's own judgment call. "Related Skills" expanded to
   "Related Skills & Tools". All seven language versions updated synchronously;

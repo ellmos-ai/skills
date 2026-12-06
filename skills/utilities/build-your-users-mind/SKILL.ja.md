@@ -27,7 +27,7 @@ provenance:
   origin: "external"
   origin_path: "SKILL.md, templates/, scripts/, schemas/, TAXONOMY.md"
   origin_version: "1.0.0"
-  origin_repo: "https://github.com/ellmos-ai/build-your-users-mind"
+  origin_repo: "https://github.com/open201miles/build-your-users-mind"
   last_sync_from_origin: "2026-07-30"
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -38,7 +38,7 @@ provenance:
 # build-your-users-mind — 公開・プロバイダー中立ポインター
 
 このスキルは、公開モジュール
-[`ellmos-ai/build-your-users-mind`](https://github.com/ellmos-ai/build-your-users-mind)
+[`open201miles/build-your-users-mind`](https://github.com/open201miles/build-your-users-mind)
 への軽量なポインターです。完全な手順、テンプレート、スキーマ、スクリプト、
 テスト、ソースアダプターの文書はモジュール側にあります。このカタログでは
 コードを複製しません。
@@ -70,7 +70,7 @@ provenance:
 ## インストール
 
 ```bash
-git clone https://github.com/ellmos-ai/build-your-users-mind.git <clone-path>
+git clone https://github.com/open201miles/build-your-users-mind.git <clone-path>
 ```
 
 モジュールの最新の `README.md`、`SKILL.md`、`SOURCE-ADAPTERS.md` と

@@ -31,7 +31,7 @@ provenance:
   origin: "external"
   origin_path: "SKILL.md, templates/, scripts/, schemas/, TAXONOMY.md"
   origin_version: "1.0.0"
-  origin_repo: "https://github.com/ellmos-ai/build-your-users-mind"
+  origin_repo: "https://github.com/open201miles/build-your-users-mind"
   last_sync_from_origin: "2026-07-30"
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -42,7 +42,7 @@ provenance:
 # build-your-users-mind — öffentlicher, anbieterneutraler Verweis
 
 Dieser Skill ist ein schlanker Verweis auf das öffentliche Modul
-[`ellmos-ai/build-your-users-mind`](https://github.com/ellmos-ai/build-your-users-mind).
+[`open201miles/build-your-users-mind`](https://github.com/open201miles/build-your-users-mind).
 Das Modul enthält das vollständige Verfahren, Vorlagen, Schemas, Skripte, Tests
 und die Dokumentation der Quelladapter. Dieser Katalog dupliziert den Code
 nicht.
@@ -83,7 +83,7 @@ Agentenlaufzeiten. Es enthält kein Modell einer bestimmten Person.
 ## Installation
 
 ```bash
-git clone https://github.com/ellmos-ai/build-your-users-mind.git <clone-path>
+git clone https://github.com/open201miles/build-your-users-mind.git <clone-path>
 ```
 
 Befolge die aktuellen Dateien `README.md`, `SKILL.md`,

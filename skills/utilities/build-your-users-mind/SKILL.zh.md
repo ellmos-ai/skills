@@ -25,7 +25,7 @@ provenance:
   origin: "external"
   origin_path: "SKILL.md, templates/, scripts/, schemas/, TAXONOMY.md"
   origin_version: "1.0.0"
-  origin_repo: "https://github.com/ellmos-ai/build-your-users-mind"
+  origin_repo: "https://github.com/open201miles/build-your-users-mind"
   last_sync_from_origin: "2026-07-30"
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -36,7 +36,7 @@ provenance:
 # build-your-users-mind — 公开且提供商中立的指针
 
 此 skill 是指向公开模块
-[`ellmos-ai/build-your-users-mind`](https://github.com/ellmos-ai/build-your-users-mind)
+[`open201miles/build-your-users-mind`](https://github.com/open201miles/build-your-users-mind)
 的轻量指针。完整方法、模板、架构、脚本、测试和源适配器文档均位于模块仓库中；
 本目录不复制这些代码。
 
@@ -66,7 +66,7 @@ provenance:
 ## 安装
 
 ```bash
-git clone https://github.com/ellmos-ai/build-your-users-mind.git <clone-path>
+git clone https://github.com/open201miles/build-your-users-mind.git <clone-path>
 ```
 
 请遵循模块当前的 `README.md`、`SKILL.md`、`SOURCE-ADAPTERS.md` 和隐私说明。

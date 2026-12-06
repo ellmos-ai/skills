@@ -15,7 +15,7 @@
 
 > Переносимая библиотека AI skills для рабочих процессов `SKILL.md` в стиле Claude Code, конфигураций агентов Codex, BACH и других local-first сред LLM.
 
-[![CI: Tests](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml)
+[![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![Лицензия: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Skills: 120](https://img.shields.io/badge/Skills-120%20Tracked-brightgreen.svg)](SKILLS-MAP.md)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
@@ -28,7 +28,7 @@
 
 > [!IMPORTANT]
 > **Вы читаете копию?** Каноническая и всегда актуальная версия находится на
-> **[github.com/ellmos-ai/skills](https://github.com/ellmos-ai/skills)**.
+> **[github.com/open201miles/skills](https://github.com/open201miles/skills)**.
 > Fork и mirror не обновляются автоматически; перед использованием сверяйтесь с источником.
 
 **Быстрые ссылки:** [Начало](#начало) · [Избранные skills](#избранные-skills) · [Skills](skills/) · [Карта](SKILLS-MAP.md) · [Соглашения](docs/CONVENTIONS.md) · [Изменения](CHANGELOG.md)
@@ -141,7 +141,7 @@ flowchart TD
 
 Публичные каталоги содержат только переносимые методы и нейтральные ресурсы. Адаптеры конкретных приложений и hosts, учётные записи, базы данных, локальные пути, реальные данные и личные настройки хранятся в отдельном приватном профиле или fork. Privacy Gate отклоняет конкретные пользовательские пути, известные приватные hosts, шаблоны токенов и ошибочно отслеживаемые ignored-файлы.
 
-`foerderplaner` планирует только обучение и поддержку. Общая генерация отчётов находится в [`report-forge`](https://github.com/ellmos-ai/report-forge); личные шаблоны остаются приватными.
+`foerderplaner` планирует только обучение и поддержку. Общая генерация отчётов находится в [`report-forge`](https://github.com/open201miles/report-forge); личные шаблоны остаются приватными.
 
 `build-your-users-mind` и `decision-avatar` — публичные ядра для моделей пользователя. Именные личные аватары приватны. Операционные Store-workflows являются только приватными и не распространяются. `law-checker` — публичный модуль правовой ориентации; частные workflows юридического отдела также не поставляются.
 
@@ -186,18 +186,18 @@ python testing/skill_tester.py batch --type static --ci
 
 ## Поиск и связанные проекты
 
-При ссылках и индексировании используйте каноническую строку `ellmos-ai/skills`. Это каталог, а не MCP-сервер, SaaS, marketplace или установщик приватных skills.
+При ссылках и индексировании используйте каноническую строку `open201miles/skills`. Это каталог, а не MCP-сервер, SaaS, marketplace или установщик приватных skills.
 
 | Проект | Организация | Роль |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | Полная текстовая LLM OS |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | `ellmos-ai` | Единый MCP-шлюз инструментов и профилей |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Композиция флота агентов и исследование системы |
-| [workflowhooker](https://github.com/ellmos-ai/workflowhooker) | `ellmos-ai` | Транзакционный диспетчер хуков рабочих процессов |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | Офлайн-синхронизация транзита и хранение снапшотов |
-| [MarbleRun](https://github.com/ellmos-ai/MarbleRun) | `ellmos-ai` | Локальный фреймворк автоматизации для цепочек автономных LLM-агентов |
-| [gardener](https://github.com/ellmos-ai/gardener) | `ellmos-ai` | Курируемый кросс-источниковый индекс памяти для агентных систем |
-| [usmc](https://github.com/ellmos-ai/usmc) | `ellmos-ai` | Локальная память SQLite и обмен контекстом между агентами |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | Единый MCP-шлюз инструментов и профилей |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Композиция флота агентов и исследование системы |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | Транзакционный диспетчер хуков рабочих процессов |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Офлайн-синхронизация транзита и хранение снапшотов |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | Локальный фреймворк автоматизации для цепочек автономных LLM-агентов |
+| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | Курируемый кросс-источниковый индекс памяти для агентных систем |
+| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | Локальная память SQLite и обмен контекстом между агентами |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Набор для рабочей станции разработчика |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Многоязычный редактор кода и песочница |
 

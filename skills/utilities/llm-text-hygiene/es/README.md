@@ -52,7 +52,7 @@ Transiciones formularias ("En resumen se puede decir", "Es importante destacar")
 
 **Herramienta opcional para la clase 5 y la divulgación de IA:** Solo a petición expresa
 del usuario —nunca automáticamente— se puede usar
-[`pasta-press`](https://github.com/ellmos-ai/pasta-press) (repositorio público, 100 %
+[`pasta-press`](https://github.com/open201miles/pasta-press) (repositorio público, 100 %
 local vía Ollama) para el pulido de estilo: `pastapress process <archivo>` o
 `pastapress text "…"`. Límite según las banderas rojas anteriores: esta habilidad no
 pule el estilo por sí misma —pasta-press no sustituye el pase de lectura, y la limpieza
@@ -101,7 +101,7 @@ Solicitud: "Comprueba el artículo en busca de residuos de IA antes de subirlo."
 - `bilingual-doc-sync` — Mantenimiento de la sincronización entre versiones lingüísticas donde se aplican las soluciones.
 - `rotation-check` — Estructura para ejecuciones periódicas sobre un repositorio de documentos.
 - `textproduction` — Generación de texto (esta habilidad es el control de calidad posterior).
-- [`pasta-press`](https://github.com/ellmos-ai/pasta-press) — herramienta externa y
+- [`pasta-press`](https://github.com/open201miles/pasta-press) — herramienta externa y
   pública (no es una habilidad de esta biblioteca): prensa de texto por IA local vía
   Ollama para pulido de estilo, traducción y eliminación de marcadores. Opcional para la
   clase 5, solo a petición del usuario —esta habilidad no pule el estilo por sí misma
@@ -110,7 +110,7 @@ Solicitud: "Comprueba el artículo en busca de residuos de IA antes de subirlo."
 ## Registro de cambios
 
 ### 1.1.0 (2026-09-27)
-- Se añadió `pasta-press` (repositorio público `ellmos-ai/pasta-press`) como herramienta
+- Se añadió `pasta-press` (repositorio público `open201miles/pasta-press`) como herramienta
   opcional para la clase 5 (patrones de estilo) y el pulido de la divulgación de IA —solo
   a petición del usuario, la limpieza de marcadores sigue siendo decisión de esta
   habilidad. "Skills relacionadas" ampliado a "Skills y herramientas relacionadas". Las

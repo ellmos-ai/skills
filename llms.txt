@@ -1,10 +1,10 @@
 ## Last-checked: 2026-10-09
 
-# ellmos-ai/skills - Portable Skill Library for LLM Agents
+# open201miles/skills - Portable Skill Library for LLM Agents
 
 > Standalone, portable library of AI skills in the Anthropic-compatible `SKILL.md` format. The project is part of the ellmos ecosystem and provides reusable workflow definitions for Claude Code-style agents, Codex-compatible setups, BACH, AGY/Gemini, and other local-first LLM agent runtimes. Tested with 455 passing pytest tests and 186 passing subtests (100% green).
 
-Canonical repository: https://github.com/ellmos-ai/skills
+Canonical repository: https://github.com/open201miles/skills
 Default branch: master
 License: MIT
 Author: Lukas Geiger
@@ -21,20 +21,20 @@ Author: Lukas Geiger
 
 ## Key files
 
-- [README.md](https://github.com/ellmos-ai/skills/blob/master/README.md): English landing page, start-here table, catalog snapshot, search context.
-- [README_de.md](https://github.com/ellmos-ai/skills/blob/master/README_de.md): German landing page with the same public user guidance.
-- [CONTRIBUTING.md](https://github.com/ellmos-ai/skills/blob/master/CONTRIBUTING.md): Bilingual contribution guidelines, Plan D local workflow, 10 invariants, and quality gates.
-- [SECURITY.md](https://github.com/ellmos-ai/skills/blob/master/SECURITY.md): Bilingual security policy, Zero-Egress guarantees, 48h Response SLA, and privacy boundary enforcement.
-- [NOTICE](https://github.com/ellmos-ai/skills/blob/master/NOTICE): Formal copyright notice and open-source attribution.
-- [THIRD_PARTY_LICENSES.md](https://github.com/ellmos-ai/skills/blob/master/THIRD_PARTY_LICENSES.md): Third-party software inventory, zero-egress invariants, and 0% copyleft audit.
-- [THIRD_PARTY_LICENSES.txt](https://github.com/ellmos-ai/skills/blob/master/THIRD_PARTY_LICENSES.txt): Plain-text Level 1 SBOM companion documenting 0% copyleft, Python stdlib runtime, and runtime invariants.
-- [docs/CONVENTIONS.md](https://github.com/ellmos-ai/skills/blob/master/docs/CONVENTIONS.md): `SKILL.md` frontmatter specification.
-- [registry/components.json](https://github.com/ellmos-ai/skills/blob/master/registry/components.json): Machine-readable catalog index (category, version, provenance per skill).
-- [skills/](https://github.com/ellmos-ai/skills/tree/master/skills): Public skill catalog.
-- [agents-bridge](https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/agents-bridge): Portable v3 file contract for provider boot surfaces, truth pointers, separate memory silos, messaging, presence, cooperative locks, privacy-gated capture, verified restore, and rollback.
-- [.github/workflows/tests.yml](https://github.com/ellmos-ai/skills/blob/master/.github/workflows/tests.yml): Multi-OS and Python matrix CI workflow.
-- [CHANGELOG.md](https://github.com/ellmos-ai/skills/blob/master/CHANGELOG.md): Public project history and discovery metadata changes.
-- [LICENSE](https://github.com/ellmos-ai/skills/blob/master/LICENSE): MIT license.
+- [README.md](https://github.com/open201miles/skills/blob/master/README.md): English landing page, start-here table, catalog snapshot, search context.
+- [README_de.md](https://github.com/open201miles/skills/blob/master/README_de.md): German landing page with the same public user guidance.
+- [CONTRIBUTING.md](https://github.com/open201miles/skills/blob/master/CONTRIBUTING.md): Bilingual contribution guidelines, Plan D local workflow, 10 invariants, and quality gates.
+- [SECURITY.md](https://github.com/open201miles/skills/blob/master/SECURITY.md): Bilingual security policy, Zero-Egress guarantees, 48h Response SLA, and privacy boundary enforcement.
+- [NOTICE](https://github.com/open201miles/skills/blob/master/NOTICE): Formal copyright notice and open-source attribution.
+- [THIRD_PARTY_LICENSES.md](https://github.com/open201miles/skills/blob/master/THIRD_PARTY_LICENSES.md): Third-party software inventory, zero-egress invariants, and 0% copyleft audit.
+- [THIRD_PARTY_LICENSES.txt](https://github.com/open201miles/skills/blob/master/THIRD_PARTY_LICENSES.txt): Plain-text Level 1 SBOM companion documenting 0% copyleft, Python stdlib runtime, and runtime invariants.
+- [docs/CONVENTIONS.md](https://github.com/open201miles/skills/blob/master/docs/CONVENTIONS.md): `SKILL.md` frontmatter specification.
+- [registry/components.json](https://github.com/open201miles/skills/blob/master/registry/components.json): Machine-readable catalog index (category, version, provenance per skill).
+- [skills/](https://github.com/open201miles/skills/tree/master/skills): Public skill catalog.
+- [agents-bridge](https://github.com/open201miles/skills/tree/master/skills/infrastructure/agents-bridge): Portable v3 file contract for provider boot surfaces, truth pointers, separate memory silos, messaging, presence, cooperative locks, privacy-gated capture, verified restore, and rollback.
+- [.github/workflows/tests.yml](https://github.com/open201miles/skills/blob/master/.github/workflows/tests.yml): Multi-OS and Python matrix CI workflow.
+- [CHANGELOG.md](https://github.com/open201miles/skills/blob/master/CHANGELOG.md): Public project history and discovery metadata changes.
+- [LICENSE](https://github.com/open201miles/skills/blob/master/LICENSE): MIT license.
 
 ## Public skill categories
 
@@ -62,7 +62,7 @@ Author: Lukas Geiger
 
 ```
 ellmos skills
-ellmos-ai/skills
+open201miles/skills
 agent skill library
 SKILL.md catalog
 portable AI skills
@@ -83,17 +83,17 @@ Public skill folders contain only portable methods and neutral assets.
 App- or host-specific adapters, accounts, databases, local paths, real user
 data, and personal defaults belong in separate private profiles or forks.
 `foerderplaner` covers teaching and support planning only; general report
-generation lives in the separate public `ellmos-ai/report-forge` project, while
+generation lives in the separate public `open201miles/report-forge` project, while
 personal support-report templates remain private.
 
 ## Related Ecosystem & Sibling Projects
 
 - [BACH](https://github.com/ellmos-ai/bach) - Full text-based LLM operating system
-- [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) - Unified tool and profile gateway MCP server
-- [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) - Its Git-fetch manifest lists this library as a `skill-pack` source
-- [system-explorer](https://github.com/ellmos-ai/system-explorer) - Agent fleet composition and system exploration
-- [workflowhooker](https://github.com/ellmos-ai/workflowhooker) - Transactional workflow hook dispatcher
-- [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) - Offline-first transit sync and snapshot retention
+- [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) - Unified tool and profile gateway MCP server
+- [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) - Its Git-fetch manifest lists this library as a `skill-pack` source
+- [system-explorer](https://github.com/open201miles/system-explorer) - Agent fleet composition and system exploration
+- [workflowhooker](https://github.com/open201miles/workflowhooker) - Transactional workflow hook dispatcher
+- [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) - Offline-first transit sync and snapshot retention
 - [DevCenter](https://github.com/dev-bricks/DevCenter) - Desktop developer workstation suite
 - [CodeBox](https://github.com/dev-bricks/CodeBox) - Multi-language code editor and sandbox environment
 - [open-bricks](https://github.com/open-bricks) - Umbrella open-source software project organization

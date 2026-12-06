@@ -27,7 +27,7 @@ provenance:
     Verfahren rekonstruiert aus einem video-synchronisierten Score, komponiert
     für ein 179,5-s-Erklärvideo (5 Musikabschnitte aus 7 Story-Akten
     gemappt). Kanonische Engine: ai-media-editor-Repo, tools/compose_music.py
-    (github.com/ellmos-ai/ai-media-editor). Eine eigenständige Kopie liegt
+    (github.com/open201miles/ai-media-editor). Eine eigenständige Kopie liegt
     hier für Offline-Nutzung bei.
 ---
 

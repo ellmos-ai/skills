@@ -27,7 +27,7 @@ provenance:
   origin: "external"
   origin_path: "SKILL.md, templates/, scripts/, schemas/, TAXONOMY.md"
   origin_version: "1.0.0"
-  origin_repo: "https://github.com/ellmos-ai/build-your-users-mind"
+  origin_repo: "https://github.com/open201miles/build-your-users-mind"
   last_sync_from_origin: "2026-07-30"
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -38,7 +38,7 @@ provenance:
 # build-your-users-mind — публичный нейтральный указатель
 
 Этот skill является лёгким указателем на публичный модуль
-[`ellmos-ai/build-your-users-mind`](https://github.com/ellmos-ai/build-your-users-mind).
+[`open201miles/build-your-users-mind`](https://github.com/open201miles/build-your-users-mind).
 Полный метод, шаблоны, схемы, скрипты, тесты и документация исходных адаптеров
 находятся в модуле. Этот каталог не дублирует его код.
 
@@ -75,7 +75,7 @@ provenance:
 ## Установка
 
 ```bash
-git clone https://github.com/ellmos-ai/build-your-users-mind.git <clone-path>
+git clone https://github.com/open201miles/build-your-users-mind.git <clone-path>
 ```
 
 Следуйте актуальным `README.md`, `SKILL.md`, `SOURCE-ADAPTERS.md` и правилам

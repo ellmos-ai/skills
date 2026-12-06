@@ -26,7 +26,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
   last_sync_from_origin: null
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -51,7 +51,7 @@ Divergence is not always "outdated" — sometimes it is **new, genuine content t
 exists in only one version** (an external contribution/PR in a non-lead language, a change
 that landed in the secondary version first, or content loss through a history rewrite or
 similar). The original workflow only knew "enter it in EN or DE, then ship to all" — no
-case for content that exists in only one version. Reference case: `ellmos-ai/skills` PR #1
+case for content that exists in only one version. Reference case: `open201miles/skills` PR #1
 added a Chinese-language discovery link only to README.md; a later history rewrite lost it
 again because no step checked whether content exists that has no counterpart in any other
 version.

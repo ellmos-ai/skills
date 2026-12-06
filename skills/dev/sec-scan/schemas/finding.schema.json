@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ellmos-ai/skills/sec-scan/finding.schema.json",
+  "$id": "https://github.com/open201miles/skills/sec-scan/finding.schema.json",
   "title": "ellmos security findings",
   "type": "object",
   "required": ["documentType", "schemaVersion", "scanId", "target", "provider", "findings"],

@@ -35,7 +35,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
   last_sync_from_origin: null
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -59,7 +59,7 @@ provenance:
 新しい本物のコンテンツ**であることがある（非主要言語での外部貢献/PR、副次バージョンに先に
 入った変更、履歴書き換えなどによるコンテンツ消失）。従来の手順は「EN か DE に記入して全体
 へ配布する」しか知らず、一つのバージョンにしか存在しないケースを想定していなかった。実例：
-`ellmos-ai/skills` の PR #1 は README.md にのみ中国語の発見用リンクを追加したが、後の履歴
+`open201miles/skills` の PR #1 は README.md にのみ中国語の発見用リンクを追加したが、後の履歴
 書き換えでこれが失われた。どのステップも「他のどのバージョンにも対応物がないコンテンツが
 存在するか」を確認していなかったため。
 

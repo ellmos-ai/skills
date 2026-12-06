@@ -1,6 +1,6 @@
 # Contributing to ellmos-skills / Mitwirken an ellmos-skills
 
-Welcome! We welcome contributions to `ellmos-skills` (`ellmos-ai/skills` - Portable AI skill library for Claude Code, Codex, AGY, BACH, and local-first LLM agents from [ellmos-ai](https://github.com/ellmos-ai) under the [open-bricks](https://github.com/open-bricks) umbrella). To ensure deterministic agent tool executions, air-gapped process isolation, strict privacy boundary defense, and seamless cross-platform multi-host resilience, all contributions must adhere to the standards, quality gates, and operational invariants specified below.
+Welcome! We welcome contributions to `ellmos-skills` (`open201miles/skills` - Portable AI skill library for Claude Code, Codex, AGY, BACH, and local-first LLM agents from [ellmos-ai](https://github.com/ellmos-ai) under the [open-bricks](https://github.com/open-bricks) umbrella). To ensure deterministic agent tool executions, air-gapped process isolation, strict privacy boundary defense, and seamless cross-platform multi-host resilience, all contributions must adhere to the standards, quality gates, and operational invariants specified below.
 
 ---
 
@@ -23,7 +23,7 @@ Welcome! We welcome contributions to `ellmos-skills` (`ellmos-ai/skills` - Porta
 ### 2. Local Development Workflow (Plan D)
 ```bash
 # Clone the repository (canonical Plan D local repository checkout)
-git clone https://github.com/ellmos-ai/skills.git
+git clone https://github.com/open201miles/skills.git
 cd skills
 
 # Run full pytest test suite
@@ -75,7 +75,7 @@ By contributing to `ellmos-skills`, you agree that your contributions will be li
 ### 2. Lokaler Entwicklungs-Workflow (Plan D)
 ```bash
 # Repository klonen (kanonischer Plan D lokaler Checkout)
-git clone https://github.com/ellmos-ai/skills.git
+git clone https://github.com/open201miles/skills.git
 cd skills
 
 # Vollständige Pytest-Testsuite ausführen

@@ -50,7 +50,7 @@ Transitions toutes faites (« En résumé, on peut dire que », « Il est import
 6. **Passe périodique sur un ensemble :** combiner avec `rotation-check` (un document/projet par passe, le registre comme mémoire).
 
 **Outil optionnel pour la classe 5 et la divulgation d'IA :** sur demande expresse de
-l'utilisateur — jamais automatiquement — [`pasta-press`](https://github.com/ellmos-ai/pasta-press)
+l'utilisateur — jamais automatiquement — [`pasta-press`](https://github.com/open201miles/pasta-press)
 (dépôt public, 100 % local via Ollama) peut être utilisé pour le raffinement stylistique :
 `pastapress process <fichier>` ou `pastapress text "…"`. Limite tirée des signaux
 d'alerte ci-dessus : cette compétence ne polit pas elle-même le style — pasta-press ne
@@ -99,7 +99,7 @@ Demande : « Vérifie l'article avant le dépôt pour d'éventuels résidus d'IA
 - `bilingual-doc-sync` — Maintien de la synchronisation des versions linguistiques dans lesquelles les corrections sont intégrées.
 - `rotation-check` — Charpente pour la passe périodique sur un ensemble de documents.
 - `textproduction` — Génération de texte (cette compétence en est le contrôle qualité en aval).
-- [`pasta-press`](https://github.com/ellmos-ai/pasta-press) — outil externe et public (pas
+- [`pasta-press`](https://github.com/open201miles/pasta-press) — outil externe et public (pas
   une compétence de cette bibliothèque) : presse à texte IA locale via Ollama pour le
   raffinement stylistique, la traduction et le retrait de marqueurs. Optionnel pour la
   classe 5, uniquement sur demande de l'utilisateur — cette compétence ne polit pas
@@ -111,7 +111,7 @@ Demande : « Vérifie l'article avant le dépôt pour d'éventuels résidus d'IA
 - Description réécrite avec un déclencheur clair et une délimitation (règle de docs/CONVENTIONS.md) : situation d'usage, formulations typiques et commande slash en tête, skills voisins cités dans une clause NE PAS utiliser.
 
 ### 1.1.0 (2026-09-27)
-- Ajout de `pasta-press` (dépôt public `ellmos-ai/pasta-press`) comme outil optionnel
+- Ajout de `pasta-press` (dépôt public `open201miles/pasta-press`) comme outil optionnel
   pour la classe 5 (tics de style) et le raffinement de la divulgation d'IA — uniquement
   sur demande de l'utilisateur, le nettoyage des marqueurs reste une décision de
   vérification propre à cette compétence. « Compétences associées » étendu à

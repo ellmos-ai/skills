@@ -15,7 +15,7 @@
 
 > Biblioteca portátil de skills de IA para flujos `SKILL.md` al estilo Claude Code, configuraciones de agentes compatibles con Codex, BACH y otros entornos de agentes LLM local-first.
 
-[![CI: Tests](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml)
+[![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![Licencia: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Skills: 120 registrados](https://img.shields.io/badge/Skills-120%20Tracked-brightgreen.svg)](SKILLS-MAP.md)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
@@ -28,7 +28,7 @@
 
 > [!IMPORTANT]
 > **¿Estás leyendo una copia?** La versión canónica y siempre actualizada vive en
-> **[github.com/ellmos-ai/skills](https://github.com/ellmos-ai/skills)**.
+> **[github.com/open201miles/skills](https://github.com/open201miles/skills)**.
 > Los forks y espejos **no** se actualizan automáticamente y pueden estar muchos commits
 > atrasados. Comprueba la fuente antes de basarte en su contenido.
 
@@ -144,7 +144,7 @@ Estos skills son buenos puntos de entrada porque coordinan herramientas, reducen
 
 Las carpetas públicas contienen únicamente métodos portátiles y assets neutrales. Adaptadores ligados a apps o hosts, cuentas, bases de datos, rutas locales, datos reales y preferencias personales pertenecen a un perfil o fork privado. El gate de privacidad rechaza rutas de usuario concretas, hosts privados conocidos, patrones de token y archivos ignorados añadidos por error.
 
-`foerderplaner` solo cubre planificación educativa y de apoyo. La generación general de informes vive en [`report-forge`](https://github.com/ellmos-ai/report-forge); las plantillas personales de informes permanecen privadas.
+`foerderplaner` solo cubre planificación educativa y de apoyo. La generación general de informes vive en [`report-forge`](https://github.com/open201miles/report-forge); las plantillas personales de informes permanecen privadas.
 
 `build-your-users-mind` y `decision-avatar` son los núcleos públicos para modelos autorizados de usuario; los avatares personales identificados son privados. Los flujos operativos de Store son exclusivamente privados y no se distribuyen. `law-checker` es el módulo público de orientación jurídica; los flujos privados de departamento jurídico tampoco se publican.
 
@@ -196,20 +196,20 @@ aquí a medida que están disponibles (no ejecutadas ni encargadas por este proy
 
 ## Contexto de búsqueda
 
-Usa la cadena canónica `ellmos-ai/skills` al enlazar o indexar el proyecto. Es un catálogo reutilizable, no un servidor MCP, un SaaS, un marketplace ni un instalador de skills privados.
+Usa la cadena canónica `open201miles/skills` al enlazar o indexar el proyecto. Es un catálogo reutilizable, no un servidor MCP, un SaaS, un marketplace ni un instalador de skills privados.
 
 ## Proyectos relacionados
 
 | Proyecto | Organización | Función |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | Sistema operativo textual completo para LLM |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | `ellmos-ai` | Servidor MCP unificado de herramientas y perfiles |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Composición de flotas de agentes y exploración del sistema |
-| [workflowhooker](https://github.com/ellmos-ai/workflowhooker) | `ellmos-ai` | Despachador transaccional de hooks de flujo de trabajo |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | Sincronización offline-first y retención de snapshots |
-| [MarbleRun](https://github.com/ellmos-ai/MarbleRun) | `ellmos-ai` | Framework de automatización local-first para cadenas de agentes LLM |
-| [gardener](https://github.com/ellmos-ai/gardener) | `ellmos-ai` | Índice de memoria curado multi-fuente para sistemas agénticos |
-| [usmc](https://github.com/ellmos-ai/usmc) | `ellmos-ai` | Memoria SQLite local y contexto compartido entre agentes |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | Servidor MCP unificado de herramientas y perfiles |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Composición de flotas de agentes y exploración del sistema |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | Despachador transaccional de hooks de flujo de trabajo |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Sincronización offline-first y retención de snapshots |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | Framework de automatización local-first para cadenas de agentes LLM |
+| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | Índice de memoria curado multi-fuente para sistemas agénticos |
+| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | Memoria SQLite local y contexto compartido entre agentes |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Suite de estación de trabajo para desarrolladores de escritorio |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Editor de código multilenguaje y entorno sandbox |
 

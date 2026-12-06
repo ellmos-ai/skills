@@ -1,8 +1,8 @@
 # Third-Party Licenses & Software Inventory / Drittanbieter-Lizenzen
 
-This document lists all third-party software components, libraries, and vendored assets used in **ellmos-skills** (`ellmos-ai/skills`).
+This document lists all third-party software components, libraries, and vendored assets used in **ellmos-skills** (`open201miles/skills`).
 
-**Project:** `ellmos-skills` (`ellmos-ai/skills`)  
+**Project:** `ellmos-skills` (`open201miles/skills`)  
 **License:** [MIT License](LICENSE)  
 **Audit Date:** 2026-09-20 (Initial Baseline) | **Re-Audit Date:** 2026-10-09
 **Status:** AUDITED & VERIFIED (Pfad A Technical Hygiene & Maintenance Check)

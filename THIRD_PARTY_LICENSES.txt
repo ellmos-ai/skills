@@ -1,10 +1,10 @@
 # Third-Party Licenses & Software Inventory
 
-Project: ellmos-skills (ellmos-ai/skills)
+Project: ellmos-skills (open201miles/skills)
 Audited: 2026-10-09 against Level 1 SBOM and runtime invariants.
 License: MIT License (see LICENSE and NOTICE)
 Contributing: CONTRIBUTING.md
-Repository: https://github.com/ellmos-ai/skills
+Repository: https://github.com/open201miles/skills
 Umbrella Collective: open-bricks (https://github.com/open-bricks)
 
 ## Project License

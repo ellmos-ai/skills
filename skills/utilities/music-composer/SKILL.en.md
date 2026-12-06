@@ -26,7 +26,7 @@ provenance:
   notes: >
     Method reconstructed from a video-synced score composed for a 179.5 s
     explainer video (5 music sections mapped from 7 story acts). Canonical
-    engine: ai-media-editor repo, tools/compose_music.py (github.com/ellmos-ai/ai-media-editor).
+    engine: ai-media-editor repo, tools/compose_music.py (github.com/open201miles/ai-media-editor).
     A standalone copy is bundled here for offline use.
 ---
 

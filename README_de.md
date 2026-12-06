@@ -15,7 +15,7 @@
 
 > Portierbare KI-Skillbibliothek für Claude-Code-artige `SKILL.md`-Workflows, Codex-kompatible Agenten-Setups, BACH, AGY/Gemini und andere lokal-first LLM-Agentenlaufzeiten.
 
-[![CI: Tests](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml)
+[![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![Version: 1.4.4](https://img.shields.io/badge/Version-1.4.4-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Pytest: 455 bestanden](https://img.shields.io/badge/Pytest-455%20bestanden%20(186%20Subtests)-success.svg)](testing/)
@@ -38,7 +38,7 @@
 
 > [!IMPORTANT]
 > **Du liest möglicherweise eine Kopie.** Die aktuelle Fassung dieser Bibliothek steht unter
-> **[github.com/ellmos-ai/skills](https://github.com/ellmos-ai/skills)**.
+> **[github.com/open201miles/skills](https://github.com/open201miles/skills)**.
 > Forks und Spiegel werden **nicht** automatisch aktualisiert und können viele Commits
 > zurückliegen — prüfe dort, bevor du dich auf Inhalte hier verlässt.
 
@@ -315,8 +315,8 @@ Einige Skills sind besonders gute Einstiegspunkte, weil sie andere Werkzeuge koo
 | <img src="assets/icons/plugin-system.svg" width="20" height="20" alt=""> [`plugin-system`](skills/dev/plugin-system/SKILL.md) | Generisches Plugin-System für Python-Anwendungen: Auto-Discovery, Validierung und Fehlertoleranz ohne externe Abhängigkeiten (nur Python-Stdlib). |
 | <img src="assets/icons/bilingual-doc-sync.svg" width="20" height="20" alt=""> [`bilingual-doc-sync`](skills/utilities/bilingual-doc-sync/SKILL.md) | Hält parallel geführte Sprachfassungen (Paper, README, `SKILL.md`/`SKILL.en.md`) synchron: erkennt fehlende Übersetzungen und Abschnitts-Drift, inklusive Expansions-Audit, ob ein Dokument weitere Sprachen verdient. |
 | <img src="assets/icons/law-checker.svg" width="20" height="20" alt=""> [`law-checker`](skills/utilities/law-checker/SKILL.md) | Verweis-Skill auf das eigenständige Modul `ellmos-ai/law-checker`: quellenbasierte KI-Ersteinschätzungen für deutsches Recht mit Gesetzes-Registry und Gesetzbuch-Verkörperungs-Agent — KI-Ersteinschätzung, kein Anwaltsersatz. |
-| <img src="assets/icons/steuer-assistent.svg" width="20" height="20" alt=""> [`steuer-assistent`](skills/utilities/steuer-assistent/SKILL.md) | Verweis-Skill auf das eigenständige Modul `ellmos-ai/steuer-assistent`: offline-first lokale Beleg-Arbeitsunterlage für Arbeitnehmer-Werbungskosten — keine Steuerberatung, keine Steuererklärung. |
-| <img src="assets/icons/worksheet-generator.svg" width="20" height="20" alt=""> [`worksheet-generator`](skills/education/worksheet-generator/SKILL.md) | Verweis-Skill auf das eigenständige Modul `ellmos-ai/worksheet-generator`: erzeugt individualisierte Arbeitsblätter aus Förderziel, Niveau und Alter für pädagogische/therapeutische Fachkräfte, ICF-Referenz bring-your-own — Material-Generator, kein Therapieprogramm. |
+| <img src="assets/icons/steuer-assistent.svg" width="20" height="20" alt=""> [`steuer-assistent`](skills/utilities/steuer-assistent/SKILL.md) | Verweis-Skill auf das eigenständige Modul `open201miles/steuer-assistent`: offline-first lokale Beleg-Arbeitsunterlage für Arbeitnehmer-Werbungskosten — keine Steuerberatung, keine Steuererklärung. |
+| <img src="assets/icons/worksheet-generator.svg" width="20" height="20" alt=""> [`worksheet-generator`](skills/education/worksheet-generator/SKILL.md) | Verweis-Skill auf das eigenständige Modul `open201miles/worksheet-generator`: erzeugt individualisierte Arbeitsblätter aus Förderziel, Niveau und Alter für pädagogische/therapeutische Fachkräfte, ICF-Referenz bring-your-own — Material-Generator, kein Therapieprogramm. |
 | <img src="assets/icons/research-agent.svg" width="20" height="20" alt=""> [`research-agent`](skills/research/research-agent/SKILL.md) | In sich geschlossener Workflow für wissenschaftliche Literatur rund um PubMed und arXiv (reine Python-Stdlib) — macht aus wilder Paper-Suche einen wiederholbaren, quellengestützten Recherche-Durchlauf, voll portabel ohne das ellmos-Ökosystem. |
 | <img src="assets/icons/agent-config-sync.svg" width="20" height="20" alt=""> [`agent-config-sync`](skills/infrastructure/agent-config-sync/SKILL.md) | Entdeckt Anbieter- und App-Klassen-Flächen und plant nutzergewählte Wahrheits-Topologien für MCPs, Skills und Regeldateien. |
 | <img src="assets/icons/agents-bridge.svg" width="20" height="20" alt=""> [`agents-bridge`](skills/infrastructure/agents-bridge/SKILL.md) | Portable anbieterneutrale Dateibrücke: erfasst explizite Boot-/Wahrheitsgraphen, getrennte Memory-Silos, Messenger, Presence und Locks und kann ein datenschutzgeprüftes Instanzpaket planen, wiederherstellen, prüfen oder zurückrollen. |
@@ -361,7 +361,7 @@ bekannte private Hosts, Tokenmuster und versehentlich getrackte Ignore-Dateien a
 
 Für `foerderplaner` gilt diese Trennung ausdrücklich: Der öffentliche Skill
 plant Unterricht und Förderung. Die allgemeine Berichtserstellung ist ein
-eigenes öffentliches Projekt, [`report-forge`](https://github.com/ellmos-ai/report-forge).
+eigenes öffentliches Projekt, [`report-forge`](https://github.com/open201miles/report-forge).
 Persönliche Förderbericht-Vorlagen und Profile gehören nicht in dieses Repository.
 
 Dieselbe Grenze gilt für weitere Bereiche: `build-your-users-mind` und
@@ -472,7 +472,7 @@ sobald verfügbar (nicht von diesem Projekt durchgeführt oder beauftragt):
 Dieses Repository ist relevant für Suchbegriffe wie:
 
 - `ellmos skills`
-- `ellmos-ai/skills`
+- `open201miles/skills`
 - `agent skill library`
 - `SKILL.md catalog`
 - `portable AI skills`
@@ -483,7 +483,7 @@ Dieses Repository ist relevant für Suchbegriffe wie:
 - `BACH skill catalog`
 - `Anthropic-compatible skills`
 
-Der Name ist bewusst generisch. Für Verlinkungen und Verzeichnisse sollte deshalb der kanonische Repository-String `ellmos-ai/skills` verwendet werden. Es handelt sich um einen wiederverwendbaren Skill-Katalog, nicht um einen MCP-Server, einen gehosteten SaaS-Marktplatz, ein Prompt-Pack oder einen privaten Skill-Installer.
+Der Name ist bewusst generisch. Für Verlinkungen und Verzeichnisse sollte deshalb der kanonische Repository-String `open201miles/skills` verwendet werden. Es handelt sich um einen wiederverwendbaren Skill-Katalog, nicht um einen MCP-Server, einen gehosteten SaaS-Marktplatz, ein Prompt-Pack oder einen privaten Skill-Installer.
 
 <a id="sec-15"></a><a id="governance--laufzeit-invarianten"></a><a id="invarianten-matrix"></a>
 ## 15. Governance & Laufzeit-Invarianten-Matrix
@@ -509,14 +509,14 @@ Jeder Skill, jedes Hilfsskript und jedes Metadaten-Manifest in `ellmos-skills` u
 | Projekt | Organisation | Rolle |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | Vollständiges textbasiertes LLM-Betriebssystem |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | `ellmos-ai` | Zentrales Werkzeug- und Profil-Gateway MCP-Server |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | `ellmos-ai` | Das Git-Fetch-Manifest führt diese Bibliothek als Quelle für `skill-pack` |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Agentenflotten-Komposition und Systemexploration |
-| [workflowhooker](https://github.com/ellmos-ai/workflowhooker) | `ellmos-ai` | Transaktionaler Workflow-Hook-Dispatcher |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | Offline-First Transitsynchronisation & Snapshot-Retention |
-| [MarbleRun](https://github.com/ellmos-ai/MarbleRun) | `ellmos-ai` | Lokales Automatisierungs-Framework für autonome LLM-Agentenketten |
-| [gardener](https://github.com/ellmos-ai/gardener) | `ellmos-ai` | Kuratierter Cross-Source-Gedächtnisindex für agentische Systeme |
-| [usmc](https://github.com/ellmos-ai/usmc) | `ellmos-ai` | Lokales SQLite-Gedächtnis und Cross-Agent-Kontextaustausch |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | Zentrales Werkzeug- und Profil-Gateway MCP-Server |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | `ellmos-ai` | Das Git-Fetch-Manifest führt diese Bibliothek als Quelle für `skill-pack` |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Agentenflotten-Komposition und Systemexploration |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | Transaktionaler Workflow-Hook-Dispatcher |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Offline-First Transitsynchronisation & Snapshot-Retention |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | Lokales Automatisierungs-Framework für autonome LLM-Agentenketten |
+| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | Kuratierter Cross-Source-Gedächtnisindex für agentische Systeme |
+| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | Lokales SQLite-Gedächtnis und Cross-Agent-Kontextaustausch |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Desktop-Entwickler-Workstation-Suite |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Mehrsprachiger Code-Editor & Sandbox-Umgebung |
 
@@ -542,7 +542,7 @@ Jeder Skill, jedes Hilfsskript und jedes Metadaten-Manifest in `ellmos-skills` u
 Wir nehmen Sicherheit und die Einhaltung von Datenschutzgrenzen über alle Agenten-Laufzeiten hinweg ernst:
 - **Verbindliches 48-Stunden Reaktions-SLA**: Der Eingang von Schwachstellenmeldungen wird innerhalb von 48 Stunden bestätigt.
 - **5-Tage Triage-Zusage**: Umfassende Sicherheitsbewertung und Behebungs-Fahrplan innerhalb von 5 Werktagen.
-- **Meldewege**: Kontakt über **[security@ellmos.ai](mailto:security@ellmos.ai)** mit CC an **[support@lukasgeiger.com](mailto:support@lukasgeiger.com)** oder über private [GitHub Security Advisories](https://github.com/ellmos-ai/skills/security/advisories). Bitte KEINE öffentlichen Issues für Sicherheitslücken anlegen.
+- **Meldewege**: Kontakt über **[security@ellmos.ai](mailto:security@ellmos.ai)** mit CC an **[support@lukasgeiger.com](mailto:support@lukasgeiger.com)** oder über private [GitHub Security Advisories](https://github.com/open201miles/skills/security/advisories). Bitte KEINE öffentlichen Issues für Sicherheitslücken anlegen.
 - Vollständige Richtlinie: [`SECURITY.md`](SECURITY.md).
 
 ### Gesetzlicher Hinweis & Haftungsbeschränkung (§ 521 BGB)

@@ -36,7 +36,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
   last_sync_from_origin: null
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -62,7 +62,7 @@ provenance:
 изменение, сначала попавшее во вторичную версию, или потеря контента из-за перезаписи
 истории и т. п.). Первоначальный процесс знал только «внести в EN или DE, затем
 доставить во все версии» — не было случая для контента, существующего лишь в одной
-версии. Прецедент: PR #1 в `ellmos-ai/skills` добавил ссылку на китайском языке только в
+версии. Прецедент: PR #1 в `open201miles/skills` добавил ссылку на китайском языке только в
 README.md; последующая перезапись истории снова её потеряла, потому что ни один шаг не
 проверял, существует ли контент, не имеющий аналога ни в одной другой версии.
 

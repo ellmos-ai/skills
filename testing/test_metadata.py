@@ -73,7 +73,7 @@ class MetadataAndManifestParityTests(unittest.TestCase):
         self.assertIn("Non-Elevation", content)
         self.assertIn("security@ellmos.ai", content)
         self.assertIn("support@lukasgeiger.com", content)
-        self.assertIn("github.com/ellmos-ai/skills/security/advisories", content)
+        self.assertIn("github.com/open201miles/skills/security/advisories", content)
         self.assertIn("THIRD_PARTY_LICENSES.md", content)
 
     def test_ci_workflows_integrity(self) -> None:
@@ -129,8 +129,8 @@ class MetadataAndManifestParityTests(unittest.TestCase):
 
         self.assertIn("## Last-checked: 2026-10-09", content)
         self.assertIn("455 passing pytest tests", content)
-        self.assertIn("ellmos-ai/skills", content)
-        self.assertIn("https://github.com/ellmos-ai/skills", content)
+        self.assertIn("open201miles/skills", content)
+        self.assertIn("https://github.com/open201miles/skills", content)
         self.assertIn("MIT", content)
         self.assertIn("registry/components.json", content)
         self.assertIn("CONTRIBUTING.md", content)
@@ -146,7 +146,7 @@ class MetadataAndManifestParityTests(unittest.TestCase):
             self.assertTrue(readme_path.is_file(), f"{readme_path.name} missing")
             content = readme_path.read_text(encoding="utf-8")
 
-            self.assertIn("ellmos-ai/skills", content)
+            self.assertIn("open201miles/skills", content)
             self.assertIn("open-bricks", content)
             self.assertIn("llms.txt", content)
             self.assertIn("CONTRIBUTING.md", content)

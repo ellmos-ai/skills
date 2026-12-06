@@ -53,9 +53,9 @@ Windows-Desktop des Users braucht.
 per `do`/`click_name`/`invoke`/`tree` -- alle Koordinaten normalisiert `0..1` relativ
 zum virtuellen Desktop.
 
-- **Quelle (Python-Engine):** `github.com/ellmos-ai/open-compute`, lokaler Klon
+- **Quelle (Python-Engine):** `github.com/open201miles/open-compute`, lokaler Klon
   `<PROJECTS_DIR>\.AI\.MODULES\.TOOLS\open-compute\`
-- **MCP-Launcher (npm-Wrapper):** `github.com/ellmos-ai/open-compute-mcp`, lokaler Klon
+- **MCP-Launcher (npm-Wrapper):** `github.com/open201miles/open-compute-mcp`, lokaler Klon
   `<PROJECTS_DIR>\.AI\.MCP\open-compute-mcp\` (README/README_de/llms.txt
   dort sind die kanonische Doku -- dieser Skill fasst nur den Bridging-Teil zusammen).
 - **CLI-Fallback ohne MCP:** Der `oc`-Befehl (`open_compute.cli:main`) ist ein
@@ -210,7 +210,7 @@ claude mcp add --scope user open-compute -- "%USERPROFILE%/.venvs/open-compute-m
 ```
 
 (venv einmalig anlegen falls noetig: `python -m venv ~/.venvs/open-compute-mcp` dann
-`~/.venvs/open-compute-mcp/Scripts/pip install "open-compute[mcp,local,uia] @ git+https://github.com/ellmos-ai/open-compute.git"`).
+`~/.venvs/open-compute-mcp/Scripts/pip install "open-compute[mcp,local,uia] @ git+https://github.com/open201miles/open-compute.git"`).
 Wer ein bestimmtes MCP-Profil (`base`/`research`/`software`/…) dauerhaft mit open-compute
 ausstatten will, traegt den Server zusaetzlich dort ein (`<PROJECTS_DIR>/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md`).
 

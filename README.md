@@ -15,7 +15,7 @@
 
 > Portable AI skill library for Claude Code-style `SKILL.md` workflows, Codex-compatible agent setups, BACH, AGY/Gemini, and other local-first LLM agent runtimes.
 
-[![CI: Tests](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml)
+[![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![Version: 1.4.4](https://img.shields.io/badge/Version-1.4.4-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Pytest: 455 passed](https://img.shields.io/badge/Pytest-455%20passed%20(186%20subtests)-success.svg)](testing/)
@@ -38,7 +38,7 @@
 
 > [!IMPORTANT]
 > **Reading a copy?** The canonical, always-current version of this library lives at
-> **[github.com/ellmos-ai/skills](https://github.com/ellmos-ai/skills)**.
+> **[github.com/open201miles/skills](https://github.com/open201miles/skills)**.
 > Forks and mirrors are **not** updated automatically and may be many commits behind —
 > check the source before relying on anything you read here.
 
@@ -319,8 +319,8 @@ Some skills are especially useful as entry points because they coordinate other 
 | <img src="assets/icons/plugin-system.svg" width="20" height="20" alt=""> [`plugin-system`](skills/dev/plugin-system/SKILL.en.md) | Generic auto-discovery plugin system for Python applications: zero dependencies (stdlib only), validation, and fault tolerance for turning your own scripts into a pluggable architecture. |
 | <img src="assets/icons/bilingual-doc-sync.svg" width="20" height="20" alt=""> [`bilingual-doc-sync`](skills/utilities/bilingual-doc-sync/SKILL.en.md) | Keeps parallel-language documents (papers, READMEs, `SKILL.md`/`SKILL.en.md` pairs) in sync: detects missing translations and section drift, plus an expansion audit for whether a document deserves further languages. |
 | <img src="assets/icons/law-checker.svg" width="20" height="20" alt=""> [`law-checker`](skills/utilities/law-checker/SKILL.en.md) | Pointer skill to the standalone `ellmos-ai/law-checker` module: source-grounded AI first-look legal assessments for German law with a statute registry and a statute-embodiment agent -- AI orientation only, not a substitute for a lawyer. |
-| <img src="assets/icons/steuer-assistent.svg" width="20" height="20" alt=""> [`steuer-assistent`](skills/utilities/steuer-assistent/SKILL.en.md) | Pointer skill to the standalone `ellmos-ai/steuer-assistent` module: an offline-first local worksheet for German employee income-related expenses (Werbungskosten) -- not tax advice, no tax-return filing. |
-| <img src="assets/icons/worksheet-generator.svg" width="20" height="20" alt=""> [`worksheet-generator`](skills/education/worksheet-generator/SKILL.en.md) | Pointer skill to the standalone `ellmos-ai/worksheet-generator` module: generates individualized worksheets from a support goal, level, and age for educational/therapeutic professionals, with bring-your-own ICF references -- a material generator, not a therapy program. |
+| <img src="assets/icons/steuer-assistent.svg" width="20" height="20" alt=""> [`steuer-assistent`](skills/utilities/steuer-assistent/SKILL.en.md) | Pointer skill to the standalone `open201miles/steuer-assistent` module: an offline-first local worksheet for German employee income-related expenses (Werbungskosten) -- not tax advice, no tax-return filing. |
+| <img src="assets/icons/worksheet-generator.svg" width="20" height="20" alt=""> [`worksheet-generator`](skills/education/worksheet-generator/SKILL.en.md) | Pointer skill to the standalone `open201miles/worksheet-generator` module: generates individualized worksheets from a support goal, level, and age for educational/therapeutic professionals, with bring-your-own ICF references -- a material generator, not a therapy program. |
 | <img src="assets/icons/research-agent.svg" width="20" height="20" alt=""> [`research-agent`](skills/research/research-agent/SKILL.en.md) | Self-contained scientific literature workflow around PubMed and arXiv (pure Python stdlib) -- turns ad hoc paper hunting into a repeatable, source-backed research pass, fully portable without the ellmos ecosystem. |
 | <img src="assets/icons/agent-config-sync.svg" width="20" height="20" alt=""> [`agent-config-sync`](skills/infrastructure/agent-config-sync/SKILL.en.md) | Discovers provider/app-class surfaces and plans user-selected MCP, skill and rule-file truth topologies. |
 | <img src="assets/icons/agents-bridge.svg" width="20" height="20" alt=""> [`agents-bridge`](skills/infrastructure/agents-bridge/SKILL.en.md) | Portable provider-neutral file bridge: captures explicit boot/truth graphs, separate memory silos, messaging, presence and locks, then previews, restores, verifies or rolls back a privacy-gated instance package. |
@@ -365,7 +365,7 @@ token patterns, and accidentally tracked ignored files.
 
 `foerderplaner` follows this model explicitly: the public skill covers teaching
 and support planning only. General report generation is a separate public
-project, [`report-forge`](https://github.com/ellmos-ai/report-forge). Personal
+project, [`report-forge`](https://github.com/open201miles/report-forge). Personal
 support-report templates and profiles are not part of this repository.
 
 The same boundary applies elsewhere: `build-your-users-mind` and
@@ -478,7 +478,7 @@ as they become available (not run or commissioned by this project):
 Use this repository when searching for:
 
 - `ellmos skills`
-- `ellmos-ai/skills`
+- `open201miles/skills`
 - `agent skill library`
 - `SKILL.md catalog`
 - `portable AI skills`
@@ -489,7 +489,7 @@ Use this repository when searching for:
 - `BACH skill catalog`
 - `Anthropic-compatible skills`
 
-The name is intentionally generic, so use the canonical repository string `ellmos-ai/skills` when linking or indexing this project. It is a reusable skill catalog, not an MCP server, hosted SaaS marketplace, prompt pack, or private skill installer.
+The name is intentionally generic, so use the canonical repository string `open201miles/skills` when linking or indexing this project. It is a reusable skill catalog, not an MCP server, hosted SaaS marketplace, prompt pack, or private skill installer.
 
 <a id="sec-15"></a><a id="governance--runtime-invariants"></a><a id="invariants-matrix"></a>
 ## 15. Governance & Runtime Invariants Matrix
@@ -515,14 +515,14 @@ Every skill, utility script, and metadata manifest within `ellmos-skills` is gov
 | Project | Organization | Role |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | Full text-based LLM operating system |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | `ellmos-ai` | Unified tool and profile gateway MCP server |
-| [agent-ops-stack](https://github.com/ellmos-ai/agent-ops-stack) | `ellmos-ai` | Git-fetch manifest lists this library as a `skill-pack` source |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | Agent fleet composition and system exploration |
-| [workflowhooker](https://github.com/ellmos-ai/workflowhooker) | `ellmos-ai` | Transactional workflow hook dispatcher |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | Offline-first transit sync and snapshot retention |
-| [MarbleRun](https://github.com/ellmos-ai/MarbleRun) | `ellmos-ai` | Local-first automation framework for autonomous LLM agent chains |
-| [gardener](https://github.com/ellmos-ai/gardener) | `ellmos-ai` | Curated cross-source memory index for agentic systems |
-| [usmc](https://github.com/ellmos-ai/usmc) | `ellmos-ai` | Local SQLite memory and cross-agent context sharing |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | Unified tool and profile gateway MCP server |
+| [agent-ops-stack](https://github.com/open201miles/agent-ops-stack) | `ellmos-ai` | Git-fetch manifest lists this library as a `skill-pack` source |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | Agent fleet composition and system exploration |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | Transactional workflow hook dispatcher |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | Offline-first transit sync and snapshot retention |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | Local-first automation framework for autonomous LLM agent chains |
+| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | Curated cross-source memory index for agentic systems |
+| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | Local SQLite memory and cross-agent context sharing |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | Desktop developer workstation suite |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | Multi-language code editor and sandbox environment |
 
@@ -548,7 +548,7 @@ Every skill, utility script, and metadata manifest within `ellmos-skills` is gov
 We take security and privacy boundary enforcement seriously across all agent runtimes:
 - **Binding 48-Hour Response SLA**: Receipt of vulnerability reports is acknowledged within 48 hours.
 - **5-Day Triage SLA**: Comprehensive security assessment and remediation roadmap provided within 5 business days.
-- **Reporting Channels**: Contact **[security@ellmos.ai](mailto:security@ellmos.ai)** with CC to **[support@lukasgeiger.com](mailto:support@lukasgeiger.com)** or open a private [GitHub Security Advisory](https://github.com/ellmos-ai/skills/security/advisories). Do NOT file public issues for security vulnerabilities.
+- **Reporting Channels**: Contact **[security@ellmos.ai](mailto:security@ellmos.ai)** with CC to **[support@lukasgeiger.com](mailto:support@lukasgeiger.com)** or open a private [GitHub Security Advisory](https://github.com/open201miles/skills/security/advisories). Do NOT file public issues for security vulnerabilities.
 - Complete policy details: [`SECURITY.md`](SECURITY.md).
 
 ### Statutory Notice & Liability Limitation (§ 521 BGB)
