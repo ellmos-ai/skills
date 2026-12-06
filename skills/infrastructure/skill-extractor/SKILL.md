@@ -1,10 +1,10 @@
 ---
 name: skill-extractor
-version: 1.3.1
+version: 1.3.2
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-07-03
-updated: 2026-09-14
+updated: 2026-11-22
 description: Extrahiert aus einem Chatverlauf (aktuelle Session oder Transkript-Dateien) einen wiederverwendbaren Skill — oder verbessert einen sehr ähnlichen existierenden Skill, statt ein Duplikat zu erzeugen. Nutze diesen Skill bei „mach daraus einen Skill", „das sollten wir als Skill festhalten", „extrahiere Skills aus diesem/alten Chatverläufen", „diese Arbeitsweise wiederverwendbar machen", oder bei `/skill-extract`. Deckt auch Bulk-Läufe über viele alte Transkripte ab (mit Datenreduktion über Subagenten). Für wiederkehrende AUTOMATISIERUNGEN (Cron/Schedule/Loop) stattdessen den Schwester-Skill workflow-extract nutzen.
 standalone: true
 anthropic_compatible: true
@@ -21,12 +21,7 @@ provenance: {'origin': 'custom', 'origin_path': 'None', 'origin_version': 'None'
 
 <img src="banner.png" width="100%" alt="skill-extractor banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Documento Oficial en Deutsch.
-
-
-> **English Translation** — Official English version of `skill-extractor`.
-
-
+> Deutsche Originalfassung. Weitere Sprachen: [EN](SKILL.en.md) · [FR](SKILL.fr.md) · [ES](SKILL.es.md) · [JA](SKILL.ja.md) · [RU](SKILL.ru.md) · [ZH](SKILL.zh.md)
 
 # Skill-Extractor — aus Chatverläufen Skills gewinnen (Deutsch)
 
@@ -188,7 +183,7 @@ und Argumente durchreicht). Konvention: Command = dünner Einstieg, Inhalt lebt 
 ### 7. Registrieren und testen
 
 - In der Bibliothek ablegen (richtige Kategorie) und ins Deployment ausrollen (hier:
-  `python skill_sync.py deploy <name>` — Erstinstallation braucht den expliziten Namen).
+  `python skill_sync.py deploy --provider claude <name> --apply --confirm DEPLOY` — Erstinstallation braucht den expliziten Namen).
 - Trigger-Test: 2–3 realistische Prompts formulieren, die den Skill auslösen sollten, und prüfen,
   ob die description greift.
 - Für einen vollen Eval-Loop (Testfälle, Baseline-Vergleich, Beschreibungs-Optimierung) den
@@ -248,6 +243,9 @@ mach daraus einen Skill."
 
 ## Änderungsprotokoll
 
+### 1.3.2 (2026-11-22)
+- Sprachhinweis korrigiert
+
 ### 1.3.1 (2026-09-14)
 - **Konservativer NT-Vorfilter für offene menschliche Anschlüsse:** Ergänzungen wie „noch etwas zu
   …“ sowie eindeutige Rückfragen per Fragezeichen oder mit einem klaren Frageanfang werden als `NT`
@@ -283,8 +281,7 @@ mach daraus einen Skill."
   Station, Anschlussklassifikation nach den sieben Typen der `promptarchaeologie`, Score und
   Kandidatenliste. Schritt 2 „Extraktionswürdiges finden" bekommt damit eine bewertete Liste statt
   einer Signalsuche im Fließtext. Ausgabe bleibt inhaltsfrei; `classified_ratio` weist aus, wie weit
-  die Automatik trägt, statt eine Rangfolge vorzutäuschen (Ticket T-20260831-971906399, S3/S4;
-  Nutzerentscheid D-20260906-012).
+  die Automatik trägt, statt eine Rangfolge vorzutäuschen (S3/S4; Nutzerentscheid).
 - `station-skill-mask-v1.schema.json`: `$schema`/`$id` wiederhergestellt — beide Schlüssel waren
   beim Anlegen einer Shell-Variablenexpansion zum Opfer gefallen (`""` als Schlüssel).
 

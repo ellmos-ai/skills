@@ -42,7 +42,7 @@ provenance:
 
 ## データソース（重複作成禁止）
 
-- **ファミリーリスト：** `<USER_HOME>\OneDrive\.USR\SKILL-MAP.md`（正格なファミリー／ルーティングマップ）。
+- **ファミリーリスト：** `<USER_DOCS>\SKILL-MAP.md`（正格なファミリー／ルーティングマップ）。
 - **インベントリ（現状）：** `skill-explorer/scripts/inventory_skills.py`。
 - **ルーターの設定／削除：** `skill-explorer/scripts/inject_family_header.py`。
 - **設定（リンク済みファミリー）：** `~/.claude/skills/skill-explorer/config.json`。

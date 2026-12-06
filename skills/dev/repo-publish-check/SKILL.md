@@ -1,11 +1,11 @@
 ---
 name: repo-publish-check
-description: Nutzerneutrale Prüfung von Repositories vor einer Veröffentlichung oder bei einer erneuten öffentlichen Prüfung. Kontrolliert Privacy, Geheimnisse, Lizenzen, Drittinhalte, Dokumentation und Freigabestatus, ohne die Veröffentlichung selbst vorzunehmen.
-version: 1.6.0
+description: "Verwenden, wenn ein Git-Repository vor dem Veröffentlichen oder einem Release neutral auditiert werden soll (z. B. 'Repo vor Veröffentlichung prüfen', 'Release-Check durchführen', 'Pre-Publish Audit', /repo-publish-check). Kontrolliert Privacy, Secrets, Lizenzen, Drittanbieter-Code, Dokumentation und Gates ohne automatischen Push. NICHT verwenden für das eigentliche Pushen oder Veröffentlichen auf GitHub (dafür dev/github-repo-care)."
+version: 1.7.1
 type: skill
 author: Lukas Geiger
 created: 2026-03-12
-updated: 2026-09-27
+updated: 2026-11-28
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -21,6 +21,7 @@ dependencies:
   protocols: []
   python: []
 ---
+
 
 <img src="banner.png" width="100%" alt="repo-publish-check banner">
 
@@ -106,13 +107,16 @@ Lizenzangabe, ein Datenschutzhinweis oder eine präzisere Beschreibung.
    - **Pflicht-Banner-Prüfung vor Umschaltung auf public:**
      * Prüfe, ob bereits ein Banner existiert (`assets/banner*` oder Root `banner.*`)
        und im `README.md` eingebunden ist.
-     * Fehlt das Banner: zwingende Generierung VOR der Veröffentlichung!
-     * Generierungsweg: Antigravity / Gemini (`generate_image` oder agy CLI —
-       Standardregel: Banner/Artwork an agy; Default), Ersatzweg: Codex.
-     * Ablage unter `assets/banner.png` (bzw. `banner.svg`); Datei-Existenz und
-       -Größe direkt auf der Festplatte verifizieren (nicht allein auf die
-       Erfolgsmeldung des Modells verlassen).
+     * Fehlt das Banner: als Befund melden und dem Owner empfehlen, selbst eines
+       bereitzustellen. Dieser Skill erzeugt kein Bild und nennt keine
+       Generierungsroute; die Veröffentlichung wartet auf das Banner des Owners
+       oder auf dessen ausdrückliche Entscheidung, ohne Banner zu veröffentlichen.
+     * Liegt ein Banner vor: Ablage unter `assets/banner.png` (bzw. `banner.svg`);
+       Datei-Existenz und -Größe direkt auf der Festplatte verifizieren.
      * Banner im `README.md` oben (zentriert) einbinden.
+   - **LLM-Installationshilfe & Kopier-Prompt (Public-Gate-Standard):**
+     * Prüfe, ob `llms.txt` (und/oder `SKILL.md`/`AGENTS.md`) eine maschinenlesbare Installationshilfe enthält (Voraussetzungen, Installationsbefehl, Verifikationsbefehl, Minimalbeispiel).
+     * Prüfe, ob `README.md` einen Abschnitt `Mit deinem LLM installieren / Install with your LLM` mit kopierbarem, sicherem Installationsprompt im gefencten Codeblock (` ```text `) enthält (keine ungeprüften `curl|sh`-Pipes, isolierte Umgebung, Verweis auf `llms.txt` und `SKILL.md`).
 
 8. **Abschluss und Sichtprüfung**
    - Banner, Logo und Webansichten (wie Repo-Startseite oder Org-Profil) dem
@@ -162,7 +166,7 @@ Sobald die Sichtbarkeit eines Repositories auf `public` gestellt wurde (`gh repo
    - Anpassung per Branch und Pull Request gegen `<org>/.github` einreichen (siehe hierzu auch `github-repo-care` Schritt 14).
 
 3. **Eigenen Stern setzen:**
-   - Nach der Veröffentlichung für jedes eigene öffentliche Repo prüfen, ob der Account selbst schon einen Stern vergeben hat, und diesen setzen (z. B. via `.GITHUBBOT` `run.py --self-star --repo <org>/<name>` oder `gh api`). Details siehe `github-repo-care` Schritt 14.
+   - Nach der Veröffentlichung für jedes eigene öffentliche Repo prüfen, ob der Account selbst schon einen Stern vergeben hat, und diesen setzen (z. B. via `--self-star --repo <org>/<name>` des eigenen Repo-Pflege-Bots oder `gh api`). Details siehe `github-repo-care` Schritt 14.
 
 ## Nachprüfung bereits öffentlicher Repositories
 

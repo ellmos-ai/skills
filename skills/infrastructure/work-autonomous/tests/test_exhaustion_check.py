@@ -240,7 +240,7 @@ def test_all_locatable_true_when_everything_present(isolated_home, monkeypatch):
     assert ec.unavailable_roles(checks) == []
 
 
-# --- TICKET-MASTER-Intake-Gate (T-20260902-729068782) ---
+# --- TICKET-MASTER-Intake-Gate ---
 
 
 def test_intake_gate_blocks_stop_while_inbox_open():
@@ -264,12 +264,14 @@ def test_german_and_english_skill_contracts_stay_in_sync():
         prefix = f"{key}:"
         return next(line.removeprefix(prefix).strip() for line in frontmatter.splitlines() if line.startswith(prefix))
 
-    assert frontmatter_value(de, "version") == frontmatter_value(en, "version") == "1.5.1"
+    assert frontmatter_value(de, "version") == frontmatter_value(en, "version") == "1.6.1"
     assert frontmatter_value(de, "updated") == frontmatter_value(en, "updated")
     assert de.count("\n### ") == en.count("\n### ")
     assert de.count("\n```") == en.count("\n```")
     assert "`tidy-up`" in de
     assert "`tidy-up`" in en
+    assert "error_authority_desert" in de
+    assert "error_authority_desert" in en
     stamp = "session: <session-id> | <agent>@<host> | YYYY-MM-DD"
     assert stamp in de
     assert stamp in en

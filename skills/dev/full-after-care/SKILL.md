@@ -1,23 +1,12 @@
 ---
 name: full-after-care
-version: 1.0.0
+version: 1.1.0
 type: protocol
 author: Lukas Geiger + Claude
 created: 2026-07-24
-updated: 2026-07-24
+updated: 2026-11-27
 aliases: [deep-after-care, repo-after-care-full, tiefe-repo-pflege, repo-tiefenpflege]
-description: >
-  Tiefe Pflegerunde für ein veröffentlichtes GitHub-Repository (Stufe 2): enthält den
-  vollständigen surface-after-care-Durchlauf und ergänzt ihn um drei teure Schritte —
-  rechtliche Ersteinschätzung über die Law-Checker mit Wiedervorlage nach einem Jahr
-  (Gutachten bleibt gitignored im Repo), Querverweise zu verwandten Repos über ALLE
-  Organisationen hinweg sowie das Nachziehen aller Sprachen auf App-Ebene, nicht nur in der
-  Doku. Nutze diesen Skill bei "full after care", "deep after care", "tiefe Repo-Pflege",
-  "große Runde", "Repo grundlegend durchgehen", wenn ein Repo länger nicht geprüft wurde,
-  vor größeren Releases oder wenn rechtliche Relevanz, Querverweise oder Mehrsprachigkeit
-  ausdrücklich Thema sind. Für die günstige, oft wiederholte Runde stattdessen
-  surface-after-care; für die Erstveröffentlichung github-repo-care.
-
+description: "Nutze diesen Skill bei \"full after care\", \"deep after care\", \"tiefe Repo-Pflege\", \"große Runde\", \"Repo grundlegend durchgehen\", wenn ein Repo länger nicht geprüft wurde, vor größeren Releases oder wenn rechtliche Relevanz, Querverweise oder Mehrsprachigkeit ausdrücklich Thema sind. Tiefe Pflegerunde für ein veröffentlichtes GitHub-Repository (Stufe 2): enthält den vollständigen surface-after-care-Durchlauf und ergänzt ihn um drei teure Schritte — rechtliche Ersteinschätzung über die Law-Checker mit Wiedervorlage nach einem Jahr (Gutachten bleibt gitignored im Repo), Querverweise zu verwandten Repos über ALLE Organisationen hinweg sowie das Nachziehen aller Sprachen auf App-Ebene, nicht nur in der Doku. Für die günstige, oft wiederholte Runde stattdessen surface-after-care; für die Erstveröffentlichung github-repo-care."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -212,7 +201,16 @@ Ergänze `_after-care/LOG.md` um einen Eintrag mit der Stufe `full`:
 - [ ] Store-/Registry-Sprachfelder mitgezogen.
 - [ ] Laufprotokoll-Eintrag mit Stufe `full` geschrieben.
 
+## Konfiguration & Rechtscheck-Vorlage
+
+- **Externe Konfiguration:** [full-care-checks.json](full-care-checks.json) bündelt Rechtscheck-Wiedervorlage (`365` Tage), Auslösekriterien, Cross-Org-Beziehungstypen und App-i18n-Prüfpunkte.
+- **Vorlage:** [templates/rechtscheck.template.md](templates/rechtscheck.template.md) liefert die standardisierte Struktur für `_after-care/RECHTSCHECK.md` und den `full`-Protokolleintrag.
+
 ## Changelog
+
+### 1.1.0 (2026-11-27)
+- Rechtscheck-, Cross-Org- und App-i18n-Prüfparameter in `full-care-checks.json` ausgelagert.
+- Vorlage `templates/rechtscheck.template.md` ergänzt.
 
 ### 1.0.0 (2026-07-24)
 - Initiale Version. Stufe 2 der Repo-Nachpflege, aufbauend auf `surface-after-care`.

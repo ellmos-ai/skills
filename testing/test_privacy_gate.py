@@ -318,7 +318,7 @@ class ThirdPartyGateTests(unittest.TestCase):
 
 
 class DependencyGateTests(unittest.TestCase):
-    """T-20260927-285118525: a declared dependency the repo cannot verify is
+    """A declared dependency the repo cannot verify is
     the same "looks portable, isn't" leak as a placeholder file:// link --
     just hidden in the frontmatter instead of the body. V1 is WARN_ONLY."""
 
@@ -484,6 +484,32 @@ class LetterHookerLoaderTests(unittest.TestCase):
         self.assertIn("Invalid letter-hooker config", result.stderr)
         self.assertEqual(before, self._snapshot())
 
+    def test_reads_visibility_third_party_upstream_and_deps_from_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            skill_md = root / "skills" / "third-party" / "ext" / "SKILL.md"
+            skill_md.parent.mkdir(parents=True)
+            skill_md.write_text(
+                "---\n"
+                "name: ext\n"
+                'description: "External skill"\n'
+                "license: MIT\n"
+                "visibility: public\n"
+                "metadata:\n"
+                "  visibility: private-only\n"
+                "  third_party: true\n"
+                "  upstream: https://example.com/ext\n"
+                "  dependencies:\n"
+                "    python: [helper.py]\n"
+                "---\n",
+                encoding="utf-8",
+            )
+            # metadata.visibility overrides legacy top-level visibility
+            self.assertEqual("private-only", privacy_gate.declared_visibility(skill_md, "skills/third-party/ext/SKILL.md"))
+            self.assertEqual("true", privacy_gate._frontmatter_field(skill_md, "third_party"))
+            self.assertEqual("https://example.com/ext", privacy_gate._frontmatter_field(skill_md, "upstream"))
+            self.assertEqual("MIT", privacy_gate._frontmatter_field(skill_md, "license"))
+            self.assertEqual({"python": ["helper.py"]}, privacy_gate._dependencies_block(skill_md))
 
 
 if __name__ == "__main__":

@@ -1,13 +1,12 @@
 ---
 name: github-repo-care
-version: 1.3.1
+version: 1.5.0
 type: protocol
 author: Lukas Geiger + Codex
 created: 2026-06-18
-updated: 2026-09-27
+updated: 2026-11-28
 aliases: [github-pflege, repo-veroeffentlichen, repo-release, privacy-gate, release-gate]
-description: "Protocol for safely creating, publishing, releasing, auditing, and maintaining GitHub repositories: check local rules and locks, create .gitignore before the first add, run privacy checks, prepare README/i18n/banner/metadata, verify release tags and GitHub releases, and update organization profiles, llms.txt files, and registry links."
-
+description: "Verwenden, wenn ein GitHub-Repository neu veröffentlicht, sicher initialisiert oder nach offiziellen Governance-Standards auditiert werden soll (z. B. 'neues Repo veröffentlichen', 'GitHub-Release vorbereiten', 'Repo-Metadaten prüfen', /github-repo-care). Prüft Sperren, erstellt .gitignore vor dem ersten Add, führt Privacy-Checks durch und synchronisiert Release-Tags, Badges und llms.txt. NICHT verwenden für wiederkehrende Routinepflege veröffentlichter Repos (dafür surface-after-care)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -20,6 +19,7 @@ visibility: public
 dependencies: {'tools': ['git', 'gh', 'rg'], 'services': ['GitHub'], 'protocols': [], 'python': []}
 provenance: {'origin': 'custom', 'origin_path': '~/.codex/skills/github-repo-care/', 'origin_version': '1.0.0', 'origin_repo': None, 'last_sync_from_origin': '2026-06-18', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 ---
+
 
 <img src="banner.png" width="100%" alt="github-repo-care banner">
 
@@ -39,10 +39,10 @@ Bereite das Repository vor dem ersten öffentlichen Push vor. Eine korrekte `.gi
 
 1. **Lokale Regeln lesen.** Prüfe `AGENTS.md`, `CLAUDE.md`, `START.md`, Release-Policy, Naming-Policy und Lock-Policy, sofern vorhanden.
 2. **Sperren prüfen.** Wenn `LOCK.txt` oder eine passende `LOCK.*.txt` aktiv ist, diesen Scope nicht ändern.
-3. **Repository-Namen festlegen.** Namen, Organisation, Sichtbarkeit, Lizenz und Zweck in einem Satz festhalten.
+3. **Repository-Namen festlegen & Namens-Gate prüfen.** Namen, Organisation, Sichtbarkeit, Lizenz und Zweck in einem Satz festhalten. **Mechanisches Namens-Gate für Neuanlagen (`[U 2026-11-21]`):** Prüfe case-insensitiv, dass ein **neues** Repository, Paket oder Modul kein `ellmos` enthält (`python -c "import sys; s=sys.argv[1]; sys.exit(1 if 'ellmos' in s.lower() else 0)" "<slug>"`). Bei Treffer **sofort stoppen** und auf die lokale Naming-/Namespace-Registry bzw. einen geprüften Ersatznamen verweisen (bestehende `ellmos-*`-Repos und die Hintergrund-Org `ellmos-ai` behalten Bestandsschutz).
 4. **`.gitignore` vor `git add` anlegen.** Secrets, lokale Daten, Datenbanken, Build-Ausgaben, virtuelle Umgebungen, Caches, IDE-Dateien und private Notizen ausschließen.
-5. **Public-Basics ergänzen.** Typisch: `README.md`, `LICENSE`, `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `llms.txt` und CI.
-6. **README für Entdeckung schreiben.** Erste Bildschirmhöhe: Zweck, Installation, Nutzung, Privacy-Modell, Projektstruktur, Lizenz und kanonischer Repo-Name.
+5. **Public-Basics ergänzen.** Typisch: `README.md`, `LICENSE`, `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SKILL.md`, `llms.txt`, `llm.txt` und CI. In `llms.txt`/`SKILL.md` eine maschinenlesbare Installationshilfe (Voraussetzungen, Installationsbefehl, Verifikationsbefehl, Minimalbeispiel) vorsehen.
+6. **README für Entdeckung schreiben.** Erste Bildschirmhöhe: Zweck, Installation (inkl. Abschnitt `Mit deinem LLM installieren / Install with your LLM` mit kopierbarem, sicherem Installationsprompt im ` ```text `-Codeblock ohne `curl|sh`-Pipes), Nutzung, Privacy-Modell, Projektstruktur, Lizenz und kanonischer Repo-Name.
 7. **Visuelle Signale setzen.** Banner, Logo oder Screenshot ergänzen, wenn sie den Nutzen erkennbarer machen. Keine generische Dekoration, wenn ein echtes Produktbild oder klares Konzeptbild möglich ist.
 8. **Mehrsprachigkeit bewusst planen.** Minimum: Englisch plus Projektsprache. Für nutzernahe Module bevorzugt: Deutsch, Englisch, Spanisch, vereinfachtes Chinesisch, Japanisch und Russisch.
 9. **Tests und Smokes ausführen.** Lokal verifizieren, bevor Erfolg behauptet oder ein Release erstellt wird.
@@ -50,8 +50,8 @@ Bereite das Repository vor dem ersten öffentlichen Push vor. Eine korrekte `.gi
 11. **Committen und pushen.** Nur nach bestandenem Gate committen. Danach GitHub-Repo anlegen oder verbinden, pushen und Remote-Status prüfen.
 12. **Metadaten setzen.** Beschreibung, Topics, Homepage, Sichtbarkeit und Branch-Default prüfen.
 13. **Release erstellen.** Tag und GitHub-Release anlegen; CI für Branch und Tag prüfen.
-14. **Discovery-Flächen aktualisieren.** Organisationsprofil, `llms.txt`, zentrale Registries, lokale Modulindizes und Ökosystem-READMEs verlinken. **Publish ⇒ Profilseite (T-20260926-796851315):** Hat das Repo ein Banner, prüfe mechanisch, ob es auf der Org-Profilseite (`<org>/.github/profile/README.md`) bereits auftaucht — `python org_profile_gate.py --org <org>` (`.AI/.SKILLS/testing/`). Fehlt der Eintrag, liefert das Skript ein fertiges Markdown-Snippet zum Einfügen.
-    **Eigenen Stern setzen (T-20260926-299328659):** Aftercare prüft für jedes eigene öffentliche Repo, ob der Account selbst schon einen Stern gesetzt hat, und setzt ihn sonst nach — über das eigene GitHub-Pflege-Tool, falls vorhanden (Pfad und Aufruf per lokaler Config, z. B. ein `--self-star`-Flag: ohne Repo-Angabe ein Nachhol-Lauf über alle konfigurierten Organisationen, mit Repo-Angabe ein Einzellauf direkt nach diesem Publish). Nie automatisch entsternen.
+14. **Discovery-Flächen aktualisieren.** Organisationsprofil, `llms.txt`, zentrale Registries, lokale Modulindizes und Ökosystem-READMEs verlinken. **Publish ⇒ Profilseite:** Hat das Repo ein Banner, prüfe mechanisch, ob es auf der Org-Profilseite (`<org>/.github/profile/README.md`) bereits auftaucht — `python org_profile_gate.py --org <org>` (`testing/`). Fehlt der Eintrag, liefert das Skript ein fertiges Markdown-Snippet zum Einfügen.
+    **Eigenen Stern setzen:** Aftercare prüft für jedes eigene öffentliche Repo, ob der Account selbst schon einen Stern gesetzt hat, und setzt ihn sonst nach — über das eigene GitHub-Pflege-Tool, falls vorhanden (Pfad und Aufruf per lokaler Config, z. B. ein `--self-star`-Flag: ohne Repo-Angabe ein Nachhol-Lauf über alle konfigurierten Organisationen, mit Repo-Angabe ein Einzellauf direkt nach diesem Publish). Nie automatisch entsternen.
     **Stargazer-Pflege:** neuen Stargazern folgen und bei echter Qualität ihr bestes Projekt zurücksternen — falls das eigene GitHub-Pflege-Tool bereits ein Reziprozitäts-Modul mitbringt, dieses nutzen (bewertet thematische Relevanz und schlägt zurücksternen/einladen/prüfen/überspringen vor; führt das Folgen mit Rate-Caps, Cooldown und Dry-run/Apply/Confirm-Sicherheitsnetz aus). Nicht neu bauen, wenn es das schon gibt; Entscheidungen protokolliert das Modul selbst. Nie automatisch entfolgen oder entsternen.
 15. **Abschluss prüfen.** Remote README, Release-Seite, Topics, CI und Links kontrollieren.
 
@@ -68,8 +68,7 @@ rg -n "C:\\\\Us[e]rs\\\\|C:/Us[e]rs/|/c/Us[e]rs/|s[k]-[A-Za-z0-9]|gh[p]_|gh[o]_|
 Bei öffentlichen Modulen zusätzlich ein `RELEASE_GATE.md` oder äquivalentes Gate dokumentieren: Datum, geprüfte Befehle, Ergebnis, Restwarnungen und bewusste Ausnahmen. Wenn ein Secret jemals committed wurde, reicht Löschen aus `HEAD` nicht; das Secret muss rotiert werden.
 
 **Verlinkte Repos auf Sichtbarkeit prüfen.** Ein Pfad-/Token-Scan findet keine
-Links auf private GitHub-Repos in öffentlichen READMEs (Lehrfall
-T-20260926-820252321: `ellmos-ai/ellmos-core` stand unbemerkt in einer
+Links auf private GitHub-Repos in öffentlichen READMEs (Lehrfall: ein privates Kernrepo stand unbemerkt in einer
 README-Tabelle, obwohl das Repo privat ist). Falls im Repo vorhanden, den
 wiederverwendbaren Check laufen lassen:
 
@@ -121,9 +120,10 @@ Wenn CI nach einem Release rot ist, gilt das Repository noch nicht als sauber ve
 ## Abschluss-Checkliste
 
 - [ ] Lokale Regeln und Sperren geprüft.
+- [ ] Namens-Gate für Neuanlagen bestanden (kein `ellmos` im neuen Repo-/Paketnamen; Bestandsschutz für Altbestände beachtet).
 - [ ] `.gitignore` existierte vor dem ersten Add.
-- [ ] Public-Dokumente, Lizenz, Security, Contributing, Changelog und `llms.txt` vorhanden.
-- [ ] README enthält Repo-Name, Zweck, Installation, Nutzung, Privacy und Lizenz.
+- [ ] Public-Dokumente, Lizenz, Security, Contributing, Changelog, `SKILL.md`, `llms.txt` (mit maschinenlesbarer Installationshilfe) und `llm.txt` vorhanden.
+- [ ] README enthält Repo-Name, Zweck, Installation (inkl. kopierbarem Abschnitt `Mit deinem LLM installieren / Install with your LLM`), Nutzung, Privacy und Lizenz.
 - [ ] i18n-Erwartung erfüllt.
 - [ ] Banner, Logo oder Screenshot vorhanden, sofern sinnvoll.
 - [ ] Tests und Smokes bestanden.
@@ -134,6 +134,15 @@ Wenn CI nach einem Release rot ist, gilt das Repository noch nicht als sauber ve
 
 ## Changelog
 
+### 1.5.0 (2026-11-28)
+- LLM-Installationshilfe-Standard wieder aufgenommen: Schritt 5 (`SKILL.md`, `llm.txt`, maschinenlesbare Installationshilfe in `llms.txt`/`SKILL.md`), Schritt 6 (README-Abschnitt `Mit deinem LLM installieren / Install with your LLM`) und beide Checklistenpunkte. Der Stand vom 2026-10-31 war in einer nicht übernommenen lokalen Fassung verblieben und wurde zurückgeführt; Reißverschluss-Merge mit dem Namens-Gate aus 1.4.0 (DE und EN, übrige Sprachfassungen folgen separat).
+
+### 1.4.0 (2026-11-22)
+- Step 3 und Abschluss-Checkliste um das mechanische Namens-Gate für Neuanlagen ergänzt (`kein "ellmos"`, case-insensitiv mit Abbruch-Hinweis und Bestandsschutz für bestehende Repos/Org).
+
+### 1.3.2 (2026-11-22)
+- Sprachhinweis korrigiert
+
 ### 1.3.1 (2026-09-27)
 - Doku-Fix: Die 404-Semantik der Privacy-Gate-Beschreibung war falsch. Laut
   `testing/repo_link_visibility_gate.py` blockiert 404 (privat oder nicht
@@ -142,21 +151,21 @@ Wenn CI nach einem Release rot ist, gilt das Repository noch nicht als sauber ve
   Abschnitt und im 1.2.0-Changelog-Eintrag.
 
 ### 1.3.0 (2026-09-27)
-- Step 14 erweitert (T-20260926-299328659, Nutzerauftrag): eigenen Stern auf eigenen
+- Step 14 erweitert (Nutzerauftrag): eigenen Stern auf eigenen
   öffentlichen Repos prüfen/setzen sowie Stargazer-Pflege (folgen + Qualitäts-
   Rücksternen), über das eigene GitHub-Pflege-Tool, falls vorhanden — kein bestimmtes
   Werkzeug vorgeschrieben. Nie automatisch entfolgen/entsternen.
 
 ### 1.2.0 (2026-09-26)
-- Neuer Privacy-Gate-Schritt (T-20260926-820252321): verlinkte GitHub-Repos auf
+- Neuer Privacy-Gate-Schritt: verlinkte GitHub-Repos auf
   Sichtbarkeit prüfen (`testing/repo_link_visibility_gate.py --repo .`, fail-open bei
   Netzwerk/Rate-Limit, blockiert bei 404 und bestätigtem `private: true`). Anlass:
-  `ellmos-ai/ellmos-core` (privates Repo) stand unbemerkt in einer README-Tabelle.
+  ein privates Kernrepo stand unbemerkt in einer README-Tabelle.
 
 ### 1.1.0 (2026-09-26)
-- Added the "Publish ⇒ Profilseite" step (T-20260926-796851315): a repo with a banner must be
+- Added the "Publish ⇒ Profilseite" step: a repo with a banner must be
   checked against its org's profile README (`<org>/.github/profile/README.md`), mechanically via
-  `.AI/.SKILLS/testing/org_profile_gate.py`, not left to memory. Anlass: zombie-killer-tray's
+  `testing/org_profile_gate.py`, not left to memory. Anlass: zombie-killer-tray's
   banner never made it onto the dev-bricks org page after publication.
 
 ### 1.0.0 (2026-06-18)

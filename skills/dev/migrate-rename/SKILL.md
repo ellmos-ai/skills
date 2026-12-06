@@ -1,12 +1,11 @@
 ---
 name: migrate-rename
-version: 1.1.0
+version: 1.1.1
 type: skill
 author: Lukas Geiger
 created: 2026-03-15
-updated: 2026-09-06
-description: Evolutionary file renaming with wrapper files, plus the terse MOVED-stub standard for whole folder/file moves. Enables renames without hard breaks — references are organically updated through usage.
-
+updated: 2026-11-22
+description: "Verwenden, wenn Dateien, Module oder Ordner umbenannt oder verschoben werden sollen, ohne bestehende Importe und Pfadabhängigkeiten hart zu brechen (z. B. 'Datei umbenennen ohne Breaking Changes', 'Modul verschieben', 'Wrapper anlegen', /migrate-rename). Erstellt Wrapper-Dateien und MOVED-Stubs für eine bruchfreie, evolutionäre Migration von Bezeichnern. NICHT verwenden für schlichte Git-Moves ohne Kompatibilitätsbrücke."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -19,6 +18,7 @@ visibility: public
 dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
 provenance: {'origin': 'bach', 'origin_path': 'system/skills/workflows/migrate-rename.md', 'origin_version': '1.0.0', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-03-15', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
+
 <img src="banner.png" width="100%" alt="migrate-rename banner">
 
 # Datei-Umbenennung mit Wrapper (Evolutionaere Migration)
@@ -113,8 +113,8 @@ Der Rest wird automatisch korrigiert bei Nutzung.
 
 ## Ordner-/Datei-Umzug mit MOVED-Stub
 
-> Formalisiert 2026-09-06 (Ticket T-20260906-688261413). Präzedenz spontan entstanden bei
-> `.ELLMOS.MIGRATED.md` (2026-08-11) und den `_control-center/_CONTROL`-Stubs (2026-09-06).
+> Formalisiert 2026-09-06. Präzedenz spontan entstanden bei
+> `.ELLMOS.MIGRATED.md` (2026-08-11) und den `<CONTROL_DIR>/_CONTROL`-Stubs (2026-09-06).
 
 Andere Situation als der Wrapper oben: Hier zieht ein **ganzer Ordner** oder eine **Datei ohne
 viele aktive Referenzen** komplett an einen neuen Ort um (Konsolidierung, Umbenennung,
@@ -132,7 +132,7 @@ terse Pointer, der sagt: hier ist es jetzt.
 ### Name, Ort, Pflichtfelder
 
 Vollständiges Schema, Beispiel und Feld-Semantik stehen im ellmos-Template `MOVED-STUB.md`
-(`.TOPICS/.AI/_templates/project-docs/MOVED-STUB.md`, kein Teil dieses standalone-Repos —
+(`<PROJECTS_DIR>/.AI/_templates/project-docs/MOVED-STUB.md`, kein Teil dieses standalone-Repos —
 Kurzfassung genügt hier):
 
 - **Name/Ort:** `<alter-Name>.MOVED.md` liegt dort, wo der Ordner/die Datei **vorher** lag.
@@ -144,7 +144,7 @@ Kurzfassung genügt hier):
 
 ### Policy
 
-Verbindlich als `.SYNC/_policies/library/P-017_umzugs-stub.md`.
+Verbindlich als `<SYNC_DIR>/_policies/library/P-017_umzugs-stub.md`.
 
 ### Prüfskript
 
@@ -168,8 +168,11 @@ Nach ca. 30 Tagen oder wenn Log zeigt dass keine neuen Eintraege:
 
 ## Changelog
 
+### 1.1.1 (2026-11-22)
+- Sprachhinweis korrigiert
+
 ### 1.1.0 (2026-09-06)
-- Abschnitt "Ordner-/Datei-Umzug mit MOVED-Stub" ergänzt (Ticket T-20260906-688261413):
+- Abschnitt "Ordner-/Datei-Umzug mit MOVED-Stub" ergänzt:
   formalisiert den terse Umzugs-Pointer für ganze Ordner/Dateien (Standard `<alter-Name>.MOVED.md`,
   Pflichtfelder moved_to/moved_on/ticket/reason/moved_by/remove_when), abgegrenzt vom
   Wrapper-Verfahren oben. Prüfskript `scripts/moved_stub_check.py` ergänzt.

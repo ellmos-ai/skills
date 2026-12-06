@@ -1,21 +1,11 @@
 ---
 name: bilingual-doc-sync
-version: 1.2.2
+version: 1.2.3
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-07-03
-updated: 2026-09-26
-description: >
-  Keep parallel language versions of a document (Paper DE/EN, README + README_de,
-  SKILL.md + SKILL.en.md, website texts) synchronized: bring missing versions up to date,
-  verify section parallelism, resolve divergences — with a clear lead-language rule and
-  controlled back-transfer when the secondary version solves something better. Use this skill
-  when asked "are DE and EN in sync?", "update the English/German version",
-  "translation is outdated", for bilingual papers/READMEs/skills, or as a
-  periodic check across a document inventory. Also includes the expansion audit:
-  evaluating whether a project/document deserves ADDITIONAL languages (i18n suitability by
-  target audience, technical preparation, no blind mass translation).
-
+updated: 2026-11-27
+description: "Use this skill when asked \"are DE and EN in sync?\", \"update the English/German version\", \"translation is outdated\", for bilingual papers/READMEs/skills, or as a periodic check across a document inventory. Keep parallel language versions of a document (Paper DE/EN, README + README_de, SKILL.md + SKILL.en.md, website texts) synchronized: bring missing versions up to date, verify section parallelism, resolve divergences — with a clear lead-language rule and controlled back-transfer when the secondary version solves something better. Also includes the expansion audit: evaluating whether a project/document deserves ADDITIONAL languages (i18n suitability by target audience, technical preparation, no blind mass translation)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -64,7 +54,7 @@ similar). The original workflow only knew "enter it in EN or DE, then ship to al
 case for content that exists in only one version. Reference case: `ellmos-ai/skills` PR #1
 added a Chinese-language discovery link only to README.md; a later history rewrite lost it
 again because no step checked whether content exists that has no counterpart in any other
-version (T-20260926-967984806).
+version.
 
 - **Check, don't assume:** Before the actual alignment (Step 3), diff against the last
   known synchronized state (or directly against the other versions) and specifically look
@@ -88,7 +78,7 @@ version (T-20260926-967984806).
   (a) **translate and adopt into ALL versions** — the normal case for generally relevant
   content;
   (b) **deliberately scoped to one/several language(s)** ("lang-only") — when the content
-  only applies to that audience (reference case T-20260926-967984806: a Chinese-language
+  only applies to that audience (reference case: a Chinese-language
   discovery link is not relevant to DE/ES/JA/RU readers; translating it into all six
   versions was itself the mistake — user correction after the first version of this step).
   Marker: **`<!-- lang-only: <code>[,<code>...] --> … <!-- /lang-only -->`** (HTML comment,
@@ -207,7 +197,7 @@ Task: "Check if the paper in DE and EN is synchronized."
   `README_zh-CN.md` and `README_zh_CN.md` both yield `zh-cn`.
 
 ### 1.2.0 (2026-09-26)
-- Added Step 0 "Detect Single-Language Content" (T-20260926-967984806): divergence can be
+- Added Step 0 "Detect Single-Language Content": divergence can be
   new, not-yet-propagated content rather than staleness; three ways out (translate
   everywhere / mark lang-only / escalate as conflict), never silent deletion. New
   `<!-- lang-only: <code> -->` marker for content deliberately scoped to an audience.

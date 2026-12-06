@@ -1,20 +1,11 @@
 ---
 name: idea-mining
-version: 1.1.0
+version: 1.3.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-07-03
-updated: 2026-09-27
-description: >
-  Ideenschürf-Workflow für festgefahrene, schwere Probleme (Beweise, Forschungsfragen,
-  hartnäckige Design-/Architekturprobleme): einen Ideenspeicher über acht Schürftechniken
-  füllen (Wiedererkennung, Fern-Disziplin-Analogie, Alltags-Allegorie, Störgefühl/Ästhetik,
-  Märchen-Reframing, Web-/Literatur-Recherche, Geschwisterprojekte, Bestandsquerlauf), dann
-  gegen bereits Versuchtes filtern, eine Idee wählen und bis zur Substanz verfolgen. Nutze
-  diesen Skill, wenn ein Problem trotz mehrerer Anläufe feststeckt, wenn „neue Ideen für X"
-  gebraucht werden, bei „wir drehen uns im Kreis", oder für periodische Innovations-Läufe
-  über ein Projekt. Für breites, freies Ideensammeln ohne festgefahrenes Problem stattdessen
-  brainstorm (SCAMPER, Six Hats etc.).
+updated: 2026-12-02
+description: "Verwenden, wenn ein schweres Problem seit längerem feststeckt und neue Ansätze gewünscht sind, die gegen bereits Versuchtes geprüft werden und von denen einer bis zum Ende verfolgt wird: Forschungsfragen, Beweise, hartnäckige Architektur- oder Designblockaden, Innovationsrunden ('wir drehen uns im Kreis', 'wir hängen seit Wochen fest', 'schürf neue Ansätze', 'keine Sackgassen wiederholen', /idea-mining). Füllt IDEENSPEICHER.md mit zehn Schürftechniken (inkl. Fremdmodell-Schattenwurf, Prior-Inversion und Wunsch-Werkzeug-Steckbrief), filtert gegen die Projektdoku, zieht eine Idee durch und dokumentiert Fehlschläge. Bei mathematisch-physikalischen Beweisproblemen automatisch deep-idea-search mitnutzen; bei mehreren Beweisrouten navigate-proof-routes zuschalten. NICHT verwenden für freie Ideenlisten (brainstorm), Optionenwahl (decide), konkrete Fehlerdiagnose (think) oder Analyse-Ideen-Entscheidung (structured-thinking)."
 
 standalone: true
 anthropic_compatible: true
@@ -22,7 +13,7 @@ bach_compatible: false
 bach_origin: false
 
 category: utilities
-tags: [ideen, kreativität, forschung, beweis, analogie, allegorie, recherche, innovation]
+tags: [ideen, kreativität, forschung, beweis, analogie, allegorie, recherche, innovation, schattenwurf, prior-inversion]
 language: de
 status: active
 visibility: public
@@ -45,14 +36,14 @@ provenance:
 
 <img src="banner.png" width="100%" alt="idea-mining banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Documento Oficial en Deutsch.
-
-
-> **English Translation** — Official English version of `idea-mining`.
-
-
+> Deutsche Originalfassung. Weitere Sprachen: [EN](SKILL.en.md) · [FR](SKILL.fr.md) · [ES](SKILL.es.md) · [JA](SKILL.ja.md) · [RU](SKILL.ru.md) · [ZH](SKILL.zh.md)
 
 # Idea-Mining — Ideen schürfen, filtern, eine durchziehen (Deutsch)
+
+## Automatisches Fach-Routing (vor Phase A prüfen!)
+
+- **Mathematisches, physikalisches oder formal-wissenschaftliches Problem (Beweis, Theorem, Ungleichung, formales Modell)?** → **`deep-idea-search` automatisch mitnutzen!** Dessen Teilgebiets-Gedankenexperiment (Erwartungskarte, blinder Zweitmodell-Schattenwurf, Prior-Inversion auf niedrigst bewertete Felder, Hoch-hoch-„Blumensträuße“, Hoch-niedrig-Bündel und zweigleisige Blockade-Diagnose mit Wunsch-Objekt-Steckbrief) läuft ergänzend zu Phase A und füttert denselben `IDEENSPEICHER.md`.
+- **Mehrere konkurrierende Beweis- oder Forschungsrouten zu priorisieren?** → **`navigate-proof-routes` dazuschalten**, damit jeder gefundene Ansatz vor größerem Aufwand ein kleinstes Falsifikations-Gate, eine Rangposition und eine Sprungbedingung erhält.
 
 ## Übersicht & Zweck
 
@@ -69,10 +60,11 @@ mathematische Probleme; funktioniert genauso für Architektur-, Design- und Konz
 ## Phase A — Ideenspeicher füllen (divergent, ohne Bewertung)
 
 Alle Fundstücke in eine Datei `IDEENSPEICHER.md` im Projektordner schreiben (Stichworte +
-2–3 Sätze, Quelle/Auslöser notieren). Die acht Techniken nacheinander durchgehen — sie
+2–3 Sätze, Quelle/Auslöser notieren). Die zehn Techniken nacheinander durchgehen — sie
 zielen auf unterschiedliche Assoziationsräume, deshalb bei wirklich festgefahrenen
 Problemen keine überspringen (bei leichteren Blockaden oder knapper Zeit genügt eine
-begründete Teilmenge, mindestens aber eine weiche Technik aus 3–5 plus die Recherche):
+begründete Teilmenge, mindestens aber eine weiche Technik aus 3–5 plus Recherche sowie bei
+hartnäckigen Blockaden Technik 9 oder 10):
 
 1. **Wiedererkennung:** Kommt mir das bekannt vor? Habe ich diese Struktur schon einmal
    in anderem Kontext gesehen?
@@ -96,6 +88,19 @@ begründete Teilmenge, mindestens aber eine weiche Technik aus 3–5 plus die Re
    prüfen (dort gelöste Teilprobleme, dort gebaute Werkzeuge).
 8. **Bestandsquerlauf:** Den gesamten eigenen Projektbestand (Pipeline) auf Ansätze
    durchgehen, die auf DIESES Problem passen könnten.
+9. **Erwartungs-Inversion & Fremdmodell-Schattenwurf (Anti-Bias):** Einschätzen, aus
+   welchen Fachbereichen eine Lösung am ehesten kommt — und dieselbe Frage **blind**
+   einem zweiten Modell (bevorzugt **anderer Anbieter**) stellen. An Übereinstimmungen
+   und Abweichungen (Schattenwurf) arbeiten; gezielt die **am niedrigsten bewerteten
+   Randgebiete** sowie **Hoch+Niedrig-Kombinationen** explorieren, um Trainingsdaten-Bias
+   und eingefahrene Mainstream-Erwartungen zu brechen. *(Für Beweise vollständig
+   ausgeführt in `deep-idea-search`.)*
+10. **Wunsch-Werkzeug-Steckbrief (Rückwärts-Spezifikation):** Prüfen, ob die Blockade an
+    einer *fehlenden Verbindung* (→ Reframing & Randgebiete) oder an einer *fehlenden
+    Methode* liegt. Bei einer Methodenlücke präzise aufschreiben: *Welche exakten
+    Eigenschaften und Kriterien müsste das fehlende Werkzeug/Konzept erfüllen, um die
+    Blockade aufzulösen?* Danach gezielt in Literatur und Web recherchieren, ob etwas
+    strukturell Ähnliches — ggf. unter anderem Namen — bereits existiert.
 
 ## Phase B — Filter (gegen bereits Versuchtes)
 
@@ -115,7 +120,9 @@ Schritt, sie anzulegen (sonst produziert jeder künftige Lauf Wiederholungen).
 2. **Eine** wählen — die mit der stärksten Anziehung. Attraktion ist hier ein legitimes
    Kriterium: Bei schweren Problemen trägt nur eine Idee, der man nachgehen *will*.
 3. Die Wahl bis zum Ende oder zumindest substanziell weiterführen — nicht nach dem ersten
-   Hindernis zur nächsten Idee springen (das wäre Phase-A-Verhalten in Phase C).
+   Hindernis zur nächsten Idee springen (das wäre Phase-A-Verhalten in Phase C). Bei
+   mehreren konkurrierenden Beweisrouten die Kandidaten über `navigate-proof-routes` mit
+   kleinsten Gates gegeneinander ranken.
 
 ## Phase D — Dokumentieren
 
@@ -147,17 +154,19 @@ Versuchs-Doku sind hier das Gedächtnis.
 
 ```text
 Problem: Ein Konvergenzbeweis steckt seit Wochen an einer Abschätzung fest.
+Routing: Mathematisches Beweisproblem → deep-idea-search automatisch mitnutzen.
 
 A) Schürfen → IDEENSPEICHER.md: u. a. (2) ähnliche Struktur in der Warteschlangen-
    theorie?; (3) Subagent-Allegorie „Sand rieselt durch immer feinere Siebe" →
    Idee: Abschätzung stufenweise statt global; (6) Preprint von 2026 mit neuem
-   Lemma, nach _sources/ geladen; (7) Nachbarprojekt hat ein numerisches
-   Prüfscript, das sich rücktransferieren lässt.
+   Lemma, nach _sources/ geladen; (9) blinder Schattenwurf mit Zweitmodell +
+   Hoch+Niedrig-Bündel aus deep-idea-search; (10) Wunsch-Werkzeug-Steckbrief für
+   das fehlende Übergangs-Lemma → Literatursuche.
 B) Filter gegen BEWEISNOTIZ.md: „globale Abschätzung verschärfen" wurde 2× versucht
-   und dokumentiert verworfen → raus. 3 Ideen überleben → IDEENSPEICHER_FILTERED.md.
+   und dokumentiert verworfen → raus. Überlebende → IDEENSPEICHER_FILTERED.md.
 C) Prime-Wahl: die Sieb-Idee (stärkste Anziehung) — bis zu einem Teilresultat
-   durchgezogen.
-D) BEWEISNOTIZ.md aktualisiert (auch der Fehlschlag von Idee 2), Kurzbericht.
+   durchgezogen (bei mehreren offenen Routen über navigate-proof-routes gegatet).
+D) BEWEISNOTIZ.md aktualisiert (auch Fehlschläge), Kurzbericht.
 ```
 
 ## Red Flags
@@ -167,16 +176,29 @@ D) BEWEISNOTIZ.md aktualisiert (auch der Fehlschlag von Idee 2), Kurzbericht.
 | „Technik 3–5 sind Spielerei" | Die weichen Techniken liefern die Ideen, die Recherche nicht liefern kann — sie adressieren andere Assoziationsräume. |
 | „Ich bewerte schon beim Sammeln" | Bewertung in Phase A tötet die divergente Ausbeute. Erst speichern, dann filtern. |
 | „Der Filter dauert zu lange, ich erinnere mich schon" | Gedächtnis glättet Fehlversuche — nur die Doku zählt. |
+| „Das am höchsten erwartete Feld reicht schon" | Trainingsdaten-Bias spiegelt oft genau die Mainstream-Sackgassen wider — Schattenwurf und niedrig bewertete Felder bewusst einbeziehen. |
 | „Idee klemmt, ich nehme die nächste" | In Phase C wird durchgezogen; Springen zurück nach A nur mit dokumentiertem Grund. |
 
-## Verwandte Skills
+## Verwandte Skills (Dreiecks-Routing & Nachbarn)
 
+- `deep-idea-search` — **bei mathematisch-physikalischen Beweisproblemen automatisch mitnutzen** (Teilgebiets-Gedankenexperiment, Zweitmodell-Schattenwurf, Prior-Inversion, Blumensträuße, Hoch+Niedrig-Bündel, Wunsch-Objekt-Steckbrief).
+- `navigate-proof-routes` — **bei mehreren konkurrierenden Beweis-/Forschungsrouten zuschalten** (Wasserlinie, Minimalgates, No-Go-Klassen, Vollreranking).
 - `brainstorm` — breite Kreativmethoden (SCAMPER, Six Hats) ohne Filter-/Explorations-Pipeline.
 - `think` / `decide` — Analyse und Auswahlentscheidung, nutzbar innerhalb Phase C.
 - `rotation-check` — Gerüst für den periodischen Einsatz.
-- `swarm-operations` — unbelastete Subagenten für Technik 3 und parallele Exploration.
+- `swarm-operations` — unbelastete Subagenten und Fremdmodell-Provider für Technik 3, Technik 9 und parallele Exploration.
 
 ## Änderungsprotokoll
+
+### 1.3.0 (2026-12-02)
+- Automatisches Fach-Routing ergänzt: bei mathematisch-physikalischen Beweisproblemen `deep-idea-search` automatisch mitnutzen; bei mehreren konkurrierenden Routen `navigate-proof-routes` zuschalten.
+- Phase A um Technik 9 (*Erwartungs-Inversion & Fremdmodell-Schattenwurf*) und Technik 10 (*Wunsch-Werkzeug-Steckbrief*) ergänzt; Red Flags und Verwandte Skills aktualisiert.
+
+### 1.2.1 (2026-11-22)
+- Sprachhinweis korrigiert
+
+### 1.2.0 (2026-11-06)
+- Beschreibung mit klarem Auslöser und Abgrenzung neu gefasst (Regel aus docs/CONVENTIONS.md): Einsatzsituation, typische Nutzerformulierungen und Slash-Befehl vorn, Nachbar-Skills in einer NICHT-verwenden-Klausel.
 
 ### 1.1.0 (2026-07-03)
 - Phase E „Aussaat": optionaler Outbound-Transfer übertragbarer Ergebnisse in

@@ -1,13 +1,11 @@
 ---
 name: pmr-autogenic-training
-version: 1.0.0
+version: 1.0.1
 type: skill
 author: Lukas Geiger
 created: 2026-03-12
-updated: 2026-03-12
-description: >
-  Progressive Muskelentspannung (PMR) nach Jacobson und Autogenes Training nach Schultz. Kurz- und Langformen.
-
+updated: 2026-11-22
+description: "Verwenden, wenn körperliche Entspannungsverfahren zur Stressreduktion und Spannungsregulation erlernt werden sollen (z. B. 'Progressive Muskelentspannung lernen', 'Autogenes Training üben', 'Körper entspannen', /pmr-autogenic-training). Leitet PMR nach Jacobson (16er-, 7er- und 4er-Muskelgruppen) sowie Autogenes Training nach Schultz strukturiert an. NICHT verwenden für Atemachtsamkeit ohne Muskelanspannung (dafür mindfulness-basics)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -31,6 +29,7 @@ provenance:
   last_sync_to_origin: null
   local_changes_since_sync: true
 ---
+
 <img src="banner.png" width="100%" alt="pmr-autogenic-training banner">
 
 # Progressive Muskelrelaxation & Autogenes Training
@@ -207,3 +206,8 @@ koerperliche Veraenderung (Durchblutung, Waerme, Ruhe)
 
 *Portiert aus BACH v3.8.0 | Standalone-Version*
 *Quellen: Jacobson (1929), Schultz (1932) — Keine professionelle Therapie*
+
+## Changelog
+
+### 1.0.1 (2026-11-22)
+- Sprachhinweis korrigiert

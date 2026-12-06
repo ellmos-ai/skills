@@ -63,7 +63,7 @@ class RepoPrivacyGateEngineTests(unittest.TestCase):
         self.assertIsNotNone(pattern.search("AKIA" + "A" * 16))
 
     def test_rejects_tailscale_cgnat_address(self) -> None:
-        """T-20260927-285118525: a concrete Tailscale device address (e.g. a
+        """A concrete Tailscale device address (e.g. a
         real `100.119.69.90`) identifies a specific private machine, unlike
         the CGNAT-excluded '100.0.0.1' or the doc-prose '100.x.x.x'."""
         pattern = repo_privacy_gate.CONTENT_PATTERNS["Tailscale CGNAT address"]
@@ -72,7 +72,7 @@ class RepoPrivacyGateEngineTests(unittest.TestCase):
         self.assertIsNone(pattern.search("100.0.0.1"))  # outside 100.64.0.0/10
 
     def test_unresolvable_file_link_is_found(self) -> None:
-        """T-20260927-285118525: a `file:///<placeholder>/...` link naming a
+        """A `file:///<placeholder>/...` link naming a
         doc this repo never ships is the same leak as a bare local path --
         just placeholder-dressed enough to dodge the home-path checks."""
         findings = repo_privacy_gate.unresolvable_file_links(
@@ -97,7 +97,7 @@ def _git(*args: str, cwd: Path) -> None:
 
 class RepoPrivacyGateCliTests(unittest.TestCase):
     """CLI behaviour against a throwaway repo -- proves portability, the
-    entire point of the extraction (T-20260825-907516036)."""
+    entire point of the extraction."""
 
     def test_clean_repo_passes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -136,7 +136,7 @@ class RepoPrivacyGateCliTests(unittest.TestCase):
             )
 
     def test_forbidden_internal_filenames_are_found(self) -> None:
-        """T-20260926-510472849: agent-internal files must never be tracked,
+        """Agent-internal files must never be tracked,
         even under a name that isn't the exact match GITHUB-POLICY.md lists."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -154,14 +154,11 @@ class RepoPrivacyGateCliTests(unittest.TestCase):
             self.assertIn("STORE_CONTRACT.md: release/store internal state doc", joined)
             self.assertIn("_WARTUNG/msix_staging/AppxManifest.xml: build/packaging staging directory", joined)
             self.assertNotIn("_WARTUNG/generate_store_screenshots.py", joined)  # maintenance script, not staged output
-            # MARKETING-LOG.txt is WARN_ONLY (team-lead correction 2026-09-26): several
-            # repos wire it in deliberately (pyproject.toml project.url, a dedicated
-            # test) -- it must never fail CI, only surface as a hint.
-            self.assertNotIn("MARKETING-LOG.txt", joined)
+            # MARKETING-LOG.txt is internal since the user decision of 2026-09-26: a
+            # tracked one is a blocking finding, not just a hint.
+            self.assertIn("MARKETING-LOG.txt: agent marketing/status log", joined)
             warnings = repo_privacy_gate.warning_findings(root)
-            self.assertTrue(
-                any("MARKETING-LOG.txt: agent marketing/status log" in w for w in warnings)
-            )
+            self.assertFalse(any("MARKETING-LOG.txt" in w for w in warnings))
 
     def test_runtime_daily_care_doc_is_warn_only(self) -> None:
         """RUNTIME_DAILY_CARE.md (SoftwareCenter): a real, README-linked

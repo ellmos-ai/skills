@@ -4,7 +4,7 @@
 
 ## Ort
 
-`~/OneDrive/.SYNC/_inventory/`
+`<SYNC_DIR>/_inventory/`
 
 ## Zweck
 
@@ -30,39 +30,39 @@ inventory.db
 └── folders        Wichtige Ordner mit Backup-Status
 ```
 
-Vollschema: `~/OneDrive/.SYNC/_inventory/scripts/schema.sql`.
+Vollschema: `<SYNC_DIR>/_inventory/scripts/schema.sql`.
 
 ## Workflow
 
 1. **Initial-Erfassung pro System** (einmalig pro neuem Rechner):
    ```
-   ~/OneDrive/.SYNC/_inventory/scripts/build-inventory.py
+   <SYNC_DIR>/_inventory/scripts/build-inventory.py
    ```
    Erzeugt `inventory.db` aus den JSON-Seed-Dateien in `systems/<name>/`.
 
 2. **Update bei Aenderung** (z.B. neuer Skill installiert, neuer MCP konfiguriert):
    ```
-   ~/OneDrive/.SYNC/_inventory/scripts/update-inventory.ps1   # Windows
-   ~/OneDrive/.SYNC/_inventory/scripts/update-inventory.sh    # Mac
+   <SYNC_DIR>/_inventory/scripts/update-inventory.ps1   # Windows
+   <SYNC_DIR>/_inventory/scripts/update-inventory.sh    # Mac
    ```
    Liest live vom System, schreibt in die JSON-Seed-Datei des aktuellen Systems.
 
 3. **Excel-Export** (fuer Quartal-Check):
    ```
-   ~/OneDrive/.SYNC/_inventory/scripts/export-xlsx.py
+   <SYNC_DIR>/_inventory/scripts/export-xlsx.py
    ```
    Erzeugt `inventory.xlsx` mit einem Sheet pro Tabelle.
 
 4. **Suche** (fuer schnelle Antworten):
    ```
-   ~/OneDrive/.SYNC/_inventory/scripts/query.ps1 "skill:therapy"
-   ~/OneDrive/.SYNC/_inventory/scripts/query.ps1 "system:workstation mcp:context7"
+   <SYNC_DIR>/_inventory/scripts/query.ps1 "skill:therapy"
+   <SYNC_DIR>/_inventory/scripts/query.ps1 "system:workstation mcp:context7"
    ```
 
 ## Wichtig
 
 - **JSON-Seeds sind die Quelle** der Wahrheit. Die DB ist materialisiert und kann jederzeit neu gebaut werden.
-- **Kein Auto-Discovery ueber alle Systeme** — jedes System pflegt nur seinen eigenen Slot. Cross-System-Sicht entsteht durch das gemeinsame `_inventory/` im OneDrive-SYNC.
+- **Kein Auto-Discovery ueber alle Systeme** — jedes System pflegt nur seinen eigenen Slot. Cross-System-Sicht entsteht durch das gemeinsame `_inventory/` im gemeinsamen Sync-Ordner.
 - **Keine Credentials** in den JSON-Seeds. Nur Existenz-Information ("hat Tool X"), nicht Auth-Daten.
 
 ## Bezug zum AGENTS-BRIDGE-Skill

@@ -1,22 +1,12 @@
 ---
 name: full-after-care
-version: 1.0.0
+version: 1.1.0
 type: protocol
 author: Lukas Geiger + Claude
 created: 2026-07-24
-updated: 2026-07-30
+updated: 2026-11-27
 aliases: [deep-after-care, repo-after-care-full, tiefe-repo-pflege, repo-tiefenpflege]
-description: >
-  Deep maintenance round for a published GitHub repository (Level 2): contains the
-  full surface-after-care execution and supplements it with three expensive steps —
-  preliminary legal assessment via the legal department with annual resubmission
-  (opinion remains gitignored in the repo), cross-references to related repos across ALL
-  organizations, and updating all languages at the app level, not just in docs. Use this skill
-  on "full after care", "deep after care", "deep repo care", "large round", "thorough repo review",
-  when a repo hasn't been checked in a while, before major releases, or when legal relevance,
-  cross-references, or multilingualism are explicitly required. For the inexpensive, frequently repeated
-  round use surface-after-care instead; for initial publishing use github-repo-care.
-
+description: "Use this skill on \"full after care\", \"deep after care\", \"deep repo care\", \"large round\", \"thorough repo review\", when a repo hasn't been checked in a while, before major releases, or when legal relevance, cross-references, or multilingualism are explicitly required. Deep maintenance round for a published GitHub repository (Level 2): contains the full surface-after-care execution and supplements it with three expensive steps — preliminary legal assessment via the legal department with annual resubmission (opinion remains gitignored in the repo), cross-references to related repos across ALL organizations, and updating all languages at the app level, not just in docs. For the inexpensive, frequently repeated round use surface-after-care instead; for initial publishing use github-repo-care."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -211,7 +201,16 @@ Append an entry with the level `full` to `_after-care/LOG.md`:
 - [ ] Store/registry language fields updated.
 - [ ] Execution log entry with level `full` written.
 
+## Configuration & Legal Check Template
+
+- **External Configuration:** [full-care-checks.json](full-care-checks.json) externalizes the annual legal review interval (`365` days), trigger criteria, cross-org link relation types, and app i18n parity checks.
+- **Template:** [templates/rechtscheck.template.md](templates/rechtscheck.template.md) provides the structured `_after-care/RECHTSCHECK.md` and `full` execution log format.
+
 ## Changelog
+
+### 1.1.0 (2026-11-27)
+- Externalized legal check, cross-org, and app i18n check parameters into `full-care-checks.json`.
+- Added `templates/rechtscheck.template.md`.
 
 ### 1.0.0 (2026-07-24)
 - Initial version. Level 2 of repo maintenance, building on `surface-after-care`.

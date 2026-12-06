@@ -1,10 +1,10 @@
 ---
 name: skill-register-care
-version: 0.2.0
+version: 0.2.1
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-06-17
-updated: 2026-09-20
+updated: 2026-11-10
 description: >
   Maintenance skill that keeps the three-part skill register consistent (code-skill-index catalogs,
   skill index, SKILL-MAP family/routing map). Use this skill for a drift check between the real skill
@@ -43,8 +43,8 @@ Keeps the **register** drift-free. The register consists of three interconnected
 | Artifact | Role | Upkeep |
 |---|---|---|
 | `~/.claude/skills/code-skill-index/references/catalog-*.md` | category catalogs | curated, by hand |
-| `<USER_HOME>/OneDrive/.SYNC/CLAUDE-CODE-SKILLS.md` | cross-system index (the only skill view Claude Desktop has) | **automated**, see below |
-| `<USER_HOME>/OneDrive/.USR/SKILL-MAP.md` | family / routing map | curated, by hand |
+| `<SYNC_DIR>/CLAUDE-CODE-SKILLS.md` | cross-system index (the only skill view Claude Desktop has) | **automated**, see below |
+| `<USER_DOCS>/docs/referenzen-und-architektur/system-und-ordnerkarten/SKILL-MAP.md` | family / routing map | curated, by hand |
 
 ## Automated: the cross-system index
 
@@ -52,8 +52,8 @@ The index is no longer updated by hand — that is what let it sit still for thr
 (state 2026-06-21 against 152 real skills on 2026-09-20; 81 were missing). Instead:
 
 ```bash
-PYTHONIOENCODING=utf-8 python "<USER_HOME>/OneDrive/.SYNC/scripts/skill_index_care.py" --check
-PYTHONIOENCODING=utf-8 python "<USER_HOME>/OneDrive/.SYNC/scripts/skill_index_care.py" --apply
+PYTHONIOENCODING=utf-8 python "<SYNC_DIR>/scripts/skill_index_care.py" --check
+PYTHONIOENCODING=utf-8 python "<SYNC_DIR>/scripts/skill_index_care.py" --apply
 ```
 
 It already runs as **step 2b of the daily `/sync`**; run it manually only when skills were just
@@ -102,8 +102,12 @@ Cross-check the output against the register artifacts (manually or via grep).
 
 ## Changelog
 
+### 0.2.1 (2026-11-10)
+- Updated `SKILL-MAP.md` path to the new `.USR/docs` cluster structure
+  (`<USER_DOCS>/docs/referenzen-und-architektur/system-und-ordnerkarten/SKILL-MAP.md`).
+
 ### 0.2.0 (2026-09-20)
-- Cross-system index `CLAUDE-CODE-SKILLS.md` moved onto `.SYNC/scripts/skill_index_care.py`
+- Cross-system index `CLAUDE-CODE-SKILLS.md` moved onto `<SYNC_DIR>/scripts/skill_index_care.py`
   (additive, marking, idempotent) and wired into the daily `/sync` as step 2b. Reason: the index
   had been stale since 2026-06-21 — 81 local skills missing, 15 entries silently pointing at
   deregistered procedures, one at a folder without `SKILL.md`.

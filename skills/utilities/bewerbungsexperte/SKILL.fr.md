@@ -1,11 +1,11 @@
 ---
 name: bewerbungsexperte
-version: 1.1.0
+version: 1.2.2
 type: expert
 author: BACH Team / ellmos (standalone port)
 created: 2026-01-25
-updated: 2026-06-22
-description: "[Français] Compétence d'agent pour bewerbungsexperte: Spezialist fuer den gesamten Bewerbungsprozess. Analysiert Stellenanzeigen, optimiert Profile (LinkedIn/CV) und generiert massgeschneiderte Anschreiben. Generiert ASCII-Lebenslaeufe aus einer SQLite-Datenbank und Ordnerstruktur. cv_generator.py ist standalone portiert -- keine BACH-Runtime noetig."
+updated: 2026-11-22
+description: "À utiliser lorsque quelqu'un postule à un emploi : analyser une offre d'emploi, confronter le CV à ses exigences, affûter le CV ou le profil LinkedIn, rédiger une lettre de motivation (même avec des trous dans le CV) ou générer un CV en texte à partir de données professionnelles (base SQLite et dossiers employeurs, diplômes et certificats comme source de contenu) : 'je postule à ...', 'compare mon CV à cette annonce', 'écris une lettre de motivation', 'mon profil LinkedIn est fade', 'Bewerbung', 'génère mon CV', /bewerbungsexperte. Fait un appariement de mots-clés compatible ATS, une vérification de l'entreprise, la mise au point du CV et des lettres sur mesure, et exécute cv_generator.py en autonome (sans runtime BACH). NE PAS utiliser pour comparer deux offres d'emploi (decide), retirer les tournures d'IA d'une lettre terminée (llm-text-hygiene) ni pour le simple traitement de documents (extraire du texte, OCR, renommer ou trier des fichiers), même s'il s'agit de pièces de candidature."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -20,66 +20,60 @@ provenance: {'origin': 'bach', 'origin_path': 'system/agents/_experts/bewerbungs
 
 <img src="banner.png" width="100%" alt="bewerbungsexperte banner">
 
-> **Français** — Documentation officielle complète traduite en français pour la compétence `bewerbungsexperte`.
+> **Français** — Version française officielle de la compétence `bewerbungsexperte`.
 
 
 
-> **English** — Offizielle English-Version / Documento Oficial en English.
+# BEWERBUNGSEXPERTE v1.2.2 (Français)
 
+> Votre partenaire stratégique pour la prochaine étape de votre carrière.
 
-> **English Translation** — Official English version of `bewerbungsexperte`.
-
-
-# BEWERBUNGSEXPERTE v1.1 (English)
-
-> Dein strategischer Partner fuer den naechsten Karriereschritt.
-
-## AKTIVIERUNG
+## ACTIVATION
 
 ```bash
-# Beispiel-CV ohne Datenbankzugriff (English)
+# Exemple de CV sans accès à la base de données (Français)
 PYTHONDONTWRITEBYTECODE=1 python cv_generator.py --dry-run
 
-# CV aus SQLite-Datenbank generieren (English)
+# Générer un CV à partir d'une base de données SQLite (Français)
 PYTHONDONTWRITEBYTECODE=1 python cv_generator.py --db <pfad/zu/daten.db>
 
-# CV in Datei speichern (English)
+# Enregistrer le CV dans un fichier (Français)
 PYTHONDONTWRITEBYTECODE=1 python cv_generator.py --db <pfad> --output lebenslauf.txt
 
-# Mit Ordner-Scan (English)
+# Avec analyse de dossiers (Français)
 PYTHONDONTWRITEBYTECODE=1 python cv_generator.py --db <pfad> --career-path <ordner>
 ```
 
-## LEISTUNGSKATALOG
+## CATALOGUE DES SERVICES
 
-### 1. CV-Generierung (`cv_generator.py`)
-- **Persoenliche Daten:** Aus `assistant_user_profile`-Tabelle lesen (key/value)
-- **Berufserfahrung:** Arbeitgeber-Ordner scannen (Zeugnisse, Vertraege)
-- **Ausbildung:** Abschluesse-Ordner scannen
-- **Fortbildungen:** Zertifikate-Ordner scannen
-- **Referenzen:** Aus `contacts`-Tabelle (category='beruflich')
-- **Dry-Run:** Ohne Datenbank -- Beispieldaten fuer Tests
+### 1. Génération de CV (`cv_generator.py`)
+- **Données personnelles :** Lire depuis la table `assistant_user_profile` (key/value)
+- **Expérience professionnelle :** Scanner le dossier des employeurs (certificats de travail, contrats)
+- **Formation :** Scanner le dossier des diplômes
+- **Formations continues :** Scanner le dossier des certificats
+- **Références :** Depuis la table `contacts` (category='beruflich')
+- **Dry-Run :** Sans base de données -- données d'exemple pour les tests
 
-### 2. Stellendiagnose
-- **Keyword-Matching:** Abgleich von CV mit Job-Requirements (ATS-Safe)
-- **Unternehmens-Check:** Recherche zu Firmenkultur und Benefits
+### 2. Diagnostic de poste
+- **Correspondance des mots-clés :** Comparaison du CV avec les exigences du poste (compatible ATS)
+- **Vérification de l'entreprise :** Recherche sur la culture d'entreprise et les avantages
 
-### 3. Unterlagen-Service
-- **CV-Tuning:** Strukturierung und Pointierung von Erfahrungen
-- **Anschreiben:** Erstellung von individuellen, ueberzeugenden Briefen
-- **Portfolio:** Beratung zu Arbeitsproben und Referenzen
+### 3. Service de documents
+- **Optimisation du CV :** Structuration et mise en valeur des expériences
+- **Lettre de motivation :** Rédaction de lettres personnalisées et convaincantes
+- **Portfolio :** Conseils sur les échantillons de travail et les références
 
-## DATENBANK-TABELLEN (optional)
+## TABLES DE LA BASE DE DONNÉES (optionnel)
 
-`cv_generator.py` liest aus diesen Tabellen, wenn vorhanden:
+`cv_generator.py` lit ces tables si elles existent :
 
-- `assistant_user_profile` (key TEXT, value TEXT) — Persoenliche Daten
-  - Felder: name, full_name, email, phone, address, birthday, nationality, marital_status
-- `contacts` (name, organization, position, phone, email, is_active, category) — Referenzen
+- `assistant_user_profile` (key TEXT, value TEXT) — Données personnelles
+  - Champs : name, full_name, email, phone, address, birthday, nationality, marital_status
+- `contacts` (name, organization, position, phone, email, is_active, category) — Références
 
-Fehlende Tabellen werden ignoriert (leere Sektionen im CV).
+Les tables manquantes sont ignorées (sections vides dans le CV).
 
-## ORDNERSTRUKTUR (fuer --career-path etc.)
+## STRUCTURE DES DOSSIERS (pour --career-path etc.)
 
 ```
 _Arbeitgeber/
@@ -95,51 +89,60 @@ _Fortbildungen/
   Zertifikat_Cloud_AWS_2024.pdf
 ```
 
-## CLI-OPTIONEN
+## OPTIONS CLI
 
 ```
---db <pfad>           Pfad zur SQLite-Datenbank (Pflicht ohne --dry-run)
---output, -o          Ausgabedatei (ansonsten stdout)
---career-path         Pfad zum Arbeitgeber-Ordner
---education-path      Pfad zum Abschluesse-Ordner
---certs-path          Pfad zum Fortbildungen-Ordner
---dry-run             Beispiel-CV ohne Datenbankzugriff
+--db <pfad>           Chemin vers la base de données SQLite (obligatoire sans --dry-run)
+--output, -o          Fichier de sortie (sinon stdout)
+--career-path         Chemin vers le dossier des employeurs
+--education-path      Chemin vers le dossier des diplômes
+--certs-path          Chemin vers le dossier des certificats
+--dry-run             Exemple de CV sans accès à la base de données
 ```
 
-## WORKFLOW: CV-GENERIERUNG
+## WORKFLOW : GÉNÉRATION DE CV
 
-1. **Vorbereitung**
-   - SQLite-DB bereitstellen (BACH-DB oder eigene)
-   - Ordnerstruktur mit Dokumenten anlegen (optional)
+1. **Préparation**
+   - Fournir la base de données SQLite (base BACH ou la vôtre)
+   - Créer la structure de dossiers avec les documents (optionnel)
 
-2. **Test ohne DB**
-   - `python cv_generator.py --dry-run` -- prueft ob Tool funktioniert
+2. **Test sans base de données**
+   - `python cv_generator.py --dry-run` -- vérifie que l'outil fonctionne
 
-3. **Generierung**
+3. **Génération**
    - `python cv_generator.py --db <pfad> --career-path <arbeitgeber>`
-   - Ausgabe pruefen und ggf. anpassen
+   - Vérifier la sortie et ajuster si nécessaire
 
-4. **Export**
+4. **Exportation**
    - `python cv_generator.py --db <pfad> --output lebenslauf.txt`
 
-## ABHÄNGIGKEITEN
+## DÉPENDANCES
 
-Nur Python-Stdlib: `sqlite3`, `pathlib`, `argparse`, `re`, `datetime`.
-Kein pip-Install noetig, kein BACH-Runtime-Import.
+Uniquement la bibliothèque standard Python : `sqlite3`, `pathlib`, `argparse`, `re`, `datetime`.
+Aucune installation pip requise, aucun import du runtime BACH.
 
-## ÄNDERUNGSLOG
+## JOURNAL DES MODIFICATIONS
+
+### 1.2.2 (2026-11-22)
+- Traduction française complète du corps du texte (auparavant l'original allemand)
+
+### 1.2.1 (2026-11-22)
+- Version dans le titre et notes de langue corrigées
+
+### 1.2.0 (2026-11-06)
+- Description réécrite avec un déclencheur clair et une délimitation du périmètre (règle de docs/CONVENTIONS.md) : cas d'usage, formulations types des utilisateurs et commande slash en tête, compétences voisines dans une clause NE PAS utiliser.
 
 ### 1.1.0 (2026-06-22)
-- Standalone portiert aus BACH v1.0.0
-- `--db <pfad>` statt hardcodiertem Origin-DB-Pfad
-- `--dry-run`-Modus hinzugefuegt
-- `--scan-folders` entfernt (erforderte BACH user_data_folders-Tabelle)
-- Footer-Text neutralisiert
-- BACH-Runtime-Unabhaengigkeit verifiziert
+- Porté en version autonome depuis BACH v1.0.0
+- `--db <pfad>` à la place du chemin de base de données d'origine codé en dur
+- Ajout du mode `--dry-run`
+- Suppression de `--scan-folders` (nécessitait la table BACH user_data_folders)
+- Texte de pied de page neutralisé
+- Indépendance vis-à-vis du runtime BACH vérifiée
 
-### 1.0.0 (2026-01-25, BACH-intern)
-- Initiale Version in BACH system/agents/_experts/bewerbungsexperte/
+### 1.0.0 (2026-01-25, interne à BACH)
+- Version initiale dans BACH system/agents/_experts/bewerbungsexperte/
 
 ---
-Status: AKTIV
-Domain: Karriereberatung
+Statut : ACTIF
+Domaine : Conseil en carrière

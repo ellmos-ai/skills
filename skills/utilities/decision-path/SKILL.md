@@ -4,22 +4,8 @@ version: 1.1.0
 type: skill
 author: Lukas Geiger + agy
 created: 2026-09-13
-updated: 2026-09-18
-description: >
-  Erzeugt aus einem Bestand offener und gefallener Entscheidungen einen
-  strukturierten ASCII-Abhängigkeitsgraphen (maximal 100 Spalten) für das
-  Terminal. Bewertet Knoten nach fünf festen Kriterien: sinnvoll, empfohlen,
-  usertypisch (Richtung und decision-avatar-Konfidenz getrennt), zusammenpassend
-  und widersprechend; Kanten tragen Beziehungstyp und Belegstatus. Deckt Blocker,
-  Freischaltungen, Reihenfolgen und widersprüchliche Empfehlungen gnadenlos auf.
-  Nutze diesen Skill bei "welche Entscheidungen hängen voneinander ab",
-  "Abhängigkeitsgraph der Entscheidungen", "Entscheidungspfad visualisieren",
-  "Widersprüche zwischen Entscheidungen prüfen", "Reihenfolge der Beschlüsse",
-  /decision-path. NICHT nutzen, um Entscheidungen erst zu inventarisieren -- das
-  macht decision-briefing; NICHT nutzen, um das empfohlene Gesamtkonzept zur
-  Abnahme zu bündeln -- das macht decision-draw; NICHT für kompakte Fünfteiler-
-  Einzelblöcke mit Optionen und Pro/Contra -- das macht decision-shot; NICHT für
-  die Einzelfall-Erwägung mit Frameworks -- das macht decide.
+updated: 2026-11-09
+description: "Verwenden, wenn Abhängigkeiten und Reihenfolgen zwischen Entscheidungen visualisiert oder Widersprüche aufgedeckt werden sollen (z. B. 'welche Entscheidungen hängen voneinander ab', 'Abhängigkeitsgraph der Entscheidungen', 'Entscheidungspfad visualisieren', 'Widersprüche zwischen Entscheidungen prüfen', /decision-path). Erzeugt einen kompakten ASCII-Abhängigkeitsgraphen für das Terminal mit Status, Blockern und Kantenbeziehungen. NICHT verwenden zur Erstinventarisierung (dafür decision-briefing), für das abnahmefertige Gesamtkonzept (dafür decision-draw), für kompakte 5-Zeiler-Entscheidungsblöcke (dafür decision-shot) oder für Einzelfall-Erwägungen (dafür decide)."
 visibility: public
 language: de
 standalone: true
@@ -35,8 +21,9 @@ dependencies:
   modules: [decide, decision-briefing, decision-draw, decision-shot, decision-avatar]
 provenance:
   origin: "custom"
-  decision_ref: "T-20260913-107991667 (Ticket-Master, Nutzerauftrag 2026-09-13)"
+  decision_ref: "Nutzerauftrag 2026-09-13"
 ---
+
 
 <img src="banner.png" width="100%" alt="decision-path banner">
 
@@ -149,7 +136,7 @@ Abhängigkeiten werden **strikt aus den Quelltexten abgeleitet**, niemals spekul
 
 1. **Monospace & Terminal-Gerecht:** Maximale Zeilenbreite **100 Spalten**. Keine breiten Tabellen, die im Terminal umbrechen.
 2. **Zeichensatz & Reinheit:** Reines ASCII. Innerhalb des Graphen-Codeblocks dürfen keine Emojis (🟢🟡🔴) vorkommen; Konfidenzen werden dort ausschließlich über ASCII-Zeichen (`!`, `~`, `?`) codiert.
-3. **Knoten-IDs:** Ausschließlich vorhandene Kürzel (`PD-A`, `MD-A`, `BH-A`, `VM-A`, `QR-A`, `CL-A`, `MO-A`, `D-001`, `732597768`). Niemals neue Kunst-IDs erfinden! Fehlt ein Kürzel, gilt die Postennummer. Interne Folgeschritte werden als unnummerierte Annotationen `(...)` an der Kante geführt.
+3. **Knoten-IDs:** Ausschließlich vorhandene Kürzel (z. B. `DO-A`, `SZ-A`, `JB-A`, `D-001`). Niemals neue Kunst-IDs erfinden! Fehlt ein Kürzel, gilt die Postennummer. Interne Folgeschritte werden als unnummerierte Annotationen `(...)` an der Kante geführt.
 4. **Ebenen-Gliederung:**
    - `EBENE 0 - haengt an nichts`: Wurzelknoten, unblockierte Entscheidungen, externe Hebel.
    - `EBENE 1 - haengt an genau einer`: Direkte Folgeentscheidungen.
@@ -160,52 +147,52 @@ Abhängigkeiten werden **strikt aus den Quelltexten abgeleitet**, niemals spekul
 
 ---
 
-## Beispiel (Pilotauszug: Ticket-Master 2026-09-13)
+## Beispiel (erfundener Fall: Relaunch einer Vereinswebsite)
 
-Realer Auszug aus der Entscheidungsvorlage des Ticket-Masters (`732597768`, `MO-A`, `CL-A`, `QR-A`, `387521104`, `CL-B`):
+Erfundener Auszug (dasselbe Szenario wie im Beispiel von [decision-draw](../decision-draw/SKILL.md)) mit den Knoten `D-001`, `AB-A`, `JB-A`, `DO-A`, `D-002`, `SZ-A`:
 
 ```
 ====================================================================================================
-DECISION-PATH: ABHAENGIGKEITSGRAPH (Pilot Ticket-Master 2026-09-13)
+DECISION-PATH: ABHAENGIGKEITSGRAPH (Beispiel Vereinswebsite-Relaunch)
 ====================================================================================================
 
 EBENE 0 - haengt an nichts (Wurzelentscheidungen & externe Blocker)
-  [732597768] GitHub-Billing klaeren                        [S+ E:klaeren U+! Z+ W-]
+  [D-001] Hosting-Vertrag klaeren                           [S+ E:klaeren U+! Z+ W-]
       |  schaltet frei
-      +--> [MO-A] Welle 2 freigeben                         [S+ E:A       U+~ Z+ W-]
+      +--> [AB-A] Abteilungsseiten freigeben                [S+ E:A       U+~ Z+ W-]
 
-  [CL-A] clutch Admin-Merge PR #6 & PR #8                   [S+ E:A       U+! Z+ W-]
+  [JB-A] Jahresbericht per Admin-Merge (PR #6 & PR #8)      [S+ E:A       U+! Z+ W-]
       |  blockiert durch: [Gate "1 Approving Review" (Self-Approval unmoeglich)]
-      --> (Folgeentscheidung: Branchschutz auf 0 oder Bot anpassen)
+      --> (Folgeentscheidung: Branchschutz auf 0 oder Zweitkonto anlegen)
 
-  [QR-A] Queue-Rename Junction (_TICKETS -> TICKETS)        [S+ E:B       U+! Z+ W-]
-      +--> [387521104] Nachtfenster faehrt                  (belegt: nur unter B)
+  [DO-A] Domain-Weiterleitung umstellen (alt -> neu)        [S+ E:B       U+! Z+ W-]
+      +--> [D-002] Umzug im Nachtfenster faehrt             (belegt: nur unter B)
 
-  [CL-B] Review-Gate-Pilot: Mac-Signierschluessel           [S+ E:Schritt1 U+~ Z+ W-]
-      --> (Folgeschritte 2-4: Modell-Automatisierung nach Schluessel-Bereitstellung)
+  [SZ-A] Pilot: Zugangsschluessel fuer den Webserver        [S+ E:Schritt1 U+~ Z+ W-]
+      --> (Folgeschritte 2-4: Update-Automatisierung nach Schluessel-Bereitstellung)
 
 EBENE 1 - haengt an genau einer Vorbedingung
-  [MO-A] Welle 2 freigeben                                  [S+ E:A       U+~ Z+ W-]
-      |  setzt voraus: [732597768] (Billing geklaert, Remote-CI-Gates wieder aktiv)
-      |  setzt voraus: [Gate PRIVATE.txt "gruenes Remote-CI"]
+  [AB-A] Abteilungsseiten freigeben                         [S+ E:A       U+~ Z+ W-]
+      |  setzt voraus: [D-001] (Vertrag geklaert, Remote-Pruefungen wieder aktiv)
+      |  setzt voraus: [Gate "gruene Remote-Pruefung"]
       --> (Folgeschritt: Sichtbarkeit schalten bleibt reine Nutzerhandlung)
 
 EBENE 2 - haengt an mehreren / tiefe Kette
-  [387521104] Nachtfenster Migration autonom fahren         [S+ E:B       U+! Z+ W-]
-      |  setzt voraus: [QR-A]=B (NTFS-Junction gesetzt)
-      |  setzt voraus: (Junction auf dem zweiten Host per Transfer-Ticket gesetzt -
+  [D-002] Umzug im Nachtfenster autonom fahren              [S+ E:B       U+! Z+ W-]
+      |  setzt voraus: [DO-A]=B (Weiterleitung gesetzt)
+      |  setzt voraus: (Weiterleitung auf der Zweitdomain per Uebergabe-Ticket gesetzt -
       |                  Ticketnummer in der Vorlage nicht genannt)
 
 ----------------------------------------------------------------------------------------------------
 WIDERSPRUECHE & GATE-KOLLISIONEN
 ----------------------------------------------------------------------------------------------------
-  [MO-A]=B  X  [Gate PRIVATE.txt "gruenes Remote-CI"]
-               Konflikt: Option B wuerde Welle 2 rein auf lokaler Testbasis freigeben,
-               obwohl zwei Modulvertraege ausdruecklich gruenes Remote-CI fordern.
-               Aufloesung: Empfehlung A erzwingt erst [732597768] (Billing), heilt Kollision.
+  [AB-A]=B  X  [Gate "gruene Remote-Pruefung"]
+               Konflikt: Option B wuerde die Abteilungsseiten rein auf lokaler Testbasis freigeben,
+               obwohl zwei Vertraege ausdruecklich gruene Remote-Pruefung fordern.
+               Aufloesung: Empfehlung A erzwingt erst [D-001] (Vertrag), heilt Kollision.
 
-  [CL-A]=StatusQuo  X  [Gate "1 Approving Review" (Self-Approval unmoeglich)]
-               Konflikt: master verlangt 1 Review, einziges Repo-Konto ist lukisch.
+  [JB-A]=StatusQuo  X  [Gate "1 Approving Review" (Self-Approval unmoeglich)]
+               Konflikt: master verlangt 1 Review, einziges Repo-Konto ist der Vorstand.
                Aufloesung: Empfehlung A (Admin-Merge) bricht Blockade legitim auf.
 
 ----------------------------------------------------------------------------------------------------
@@ -221,7 +208,7 @@ LEGENDE & BEWERTUNGSSCHLUESSEL
     |      vertikaler Verbindungsstrang / Attribut-Zuordnung
     [ID]   Entscheidungsknoten (Kuerzel oder Postennummer aus Vorlage)
     [Gate]  externes Gate / Regel / Vertrag - KEIN Entscheidungsknoten
-    =Opt   spezifische Option eines Knotens (z. B. [MO-A]=B)
+    =Opt   spezifische Option eines Knotens (z. B. [AB-A]=B)
     (...)  unnummerierte Kanten-Annotation / Folgeschritt (keine neue ID)
 
   Knoten-Status [S E U Z W]:
@@ -243,7 +230,7 @@ LEGENDE & BEWERTUNGSSCHLUESSEL
 1. **Keine Entscheidungen fällen:** Der Skill liefert eine transparente Kartierung der Lage. Die Entscheidungsgewalt verbleibt beim Nutzer.
 2. **Keine Optionen erarbeiten:** Der Skill diskutiert keine neuen Varianten oder Kriterienkataloge; das ist die Aufgabe von [decide](../decide/SKILL.md) oder [decision-briefing](../decision-briefing/SKILL.md).
 3. **Kein Rückschreiben ins Register:** Der Graph modifiziert keine Register- oder Ticketdateien. Das Rückschreiben nach erfolgter Entscheidung erfolgt durch [decision-briefing](../decision-briefing/SKILL.md) Phase 4 oder über die Rücktransfer-Mechanik von [decision-draw](../decision-draw/SKILL.md).
-4. **Keine unverständlichen Kryptokürzel im Fließtext an den Nutzer:** Werden die Ergebnisse des Graphen dem Nutzer erläutert, gilt die verbindliche Stilregel (T-20260913-883789445): 2–4 Sätze Alltagssprache in Ich-Form (Lage, „Ich mache …“, Rückfall). Knotenbeschriftungen nutzen lesbare Kurztitel. Technische Kennungen und Ticketnummern wandern in eine Anhangstabelle.
+4. **Keine unverständlichen Kryptokürzel im Fließtext an den Nutzer:** Werden die Ergebnisse des Graphen dem Nutzer erläutert, gilt die verbindliche Stilregel: 2–4 Sätze Alltagssprache in Ich-Form (Lage, „Ich mache …“, Rückfall). Knotenbeschriftungen nutzen lesbare Kurztitel. Technische Kennungen und Ticketnummern wandern in eine Anhangstabelle.
 
 ---
 
@@ -262,13 +249,13 @@ Wird der Abhängigkeitsgraph als dauerhaftes Analyse-Artefakt gespeichert, endet
 ## Changelog
 
 ### 1.1.0 (2026-09-18)
-- Stilregel für verständliche Entscheidungstexte verankert (T-20260913-883789445, Nutzeranweisung 2026-09-13):
+- Stilregel für verständliche Entscheidungstexte verankert (Nutzeranweisung 2026-09-13):
   - Erläuterungen an den Nutzer in natürlicher Ich-Form ohne Nummernflut.
   - Lesbare Kurztitel für Knoten im Terminal-Graph.
   - Technische Zuordnung (Ticket-/D-Nummern) in Anhangstabelle ausgelagert.
 
 ### 1.0.0 (2026-09-13)
-- Erstfassung auf Basis des Nutzerauftrags T-20260913-107991667.
+- Erstfassung auf Basis eines Nutzerauftrags.
 - Fünfteiliger Bewertungsschlüssel je Knoten (sinnvoll, empfohlen, usertypisch mit getrennter Richtung und Konfidenz via `decision-avatar`, zusammenpassend, widersprechend); Kanten tragen Beziehungstyp und Belegstatus.
 - Verbindlicher Vertrag mit `decision-briefing`: Briefing liefert Grobmarkierungen, decision-path validiert und visualisiert; Rückmeldung bei Diskrepanzen.
 - Scharfe Abgrenzung zu `decision-shot` über Ausgabeformat (kompakte Fünfteiler mit Optionen und Pro/Contra).

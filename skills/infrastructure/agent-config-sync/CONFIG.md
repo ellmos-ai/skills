@@ -32,7 +32,7 @@ kann. Pfade nutzen `<HOME>` (= `~` bzw. `%USERPROFILE%`),
 
 | Anbieter | MCP-Ort (Platzhalter) | Format | MCP-Key | Skills | Eigenheit |
 |---|---|---|---|---|---|
-| **Claude Code** | `<HOME>/.claude/profiles/<name>.json` (via `--mcp-config`) bzw. `<HOME>/.claude.json` | json | `mcpServers` | `<HOME>/.claude/skills/` (dir) | profilbasiert; Sammel-Deploy via `skill_sync.py` |
+| **Claude Code** | `<HOME>/.claude/profiles/<name>.json` (via `--mcp-config`) bzw. `<HOME>/.claude.json` | json | `mcpServers` | `<HOME>/.claude/skills/` (dir) | profilbasiert; Sammel-Deploy via `skill_sync.py deploy --provider claude` (plant nur; schreiben mit `--apply --confirm DEPLOY`) |
 | **Claude Desktop** | Win `<APPDATA>/Claude/claude_desktop_config.json`, Mac `<APPSUPPORT>/Claude/claude_desktop_config.json` | json | `mcpServers` | session-intern, **kein direkter Zugriff** → Bridge-Skill | komplett beenden+neustarten noetig |
 | **Codex CLI (GPT)** | `<HOME>/.codex/config.toml` | toml | `mcp_servers` | `<HOME>/.codex/` (+ `GPT.md`) | TOML, nicht JSON; Stop-Parsing bei `--%` beachten |
 | **Antigravity / Gemini (agy)** | `<HOME>/.gemini/` (config + `GEMINI.md`) | json/dir | (zu verifizieren) | `<HOME>/.gemini/config/plugins/.../skills/` | MCP-Schema per Lernmechanismus verifizieren |

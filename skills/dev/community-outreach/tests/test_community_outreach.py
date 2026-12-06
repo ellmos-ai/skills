@@ -1328,7 +1328,7 @@ def test_unreadable_history_is_an_error_and_nothing_is_overwritten(temp_workspac
 
 
 # --- Produktzuschnitt je App: Stufe 1 (eigener Bereich) -> Stufe 2 (Pool) -> Stufe 3
-# (neuer Vorschlag), T-20260926-665406367 -------------------------------------------
+# (neuer Vorschlag) -------------------------------------------
 
 def test_phase3_stage1_picks_only_from_org_allow(tmp_path: Path) -> None:
     workspace = tmp_path / "workspace"
@@ -1409,7 +1409,7 @@ def test_phase3_org_allow_defaults_from_constructor(tmp_path: Path) -> None:
     assert result["stage"] == 1
 
 
-# --- Posting je App: injizierbarer Datei-Receipt-Publisher, T-20260926-665406367 -----
+# --- Posting je App: injizierbarer Datei-Receipt-Publisher -----
 # Der eigentliche Post (open-compute/Playwright/Claude-in-Chrome/API) geschieht in der
 # Session der aufrufenden App VOR diesem Aufruf; dieser Publisher fuehrt selbst keine
 # Netzwerk-/Browseraktion aus, er reicht nur das schon eingesammelte Ergebnis weiter.
@@ -1545,7 +1545,7 @@ def test_cli_process_approvals_with_receipt_file_publishes(temp_workspace: Path,
     assert result["outbound_results"] == [{"id": "OUTBOUND-PROPOSAL-P-1", "status": "published", "receipt": "t1_abc123"}]
 
 
-# --- Sicherheitsfund merge-reviewer (T-20260926-665406367): Stufe 3 umging das
+# --- Sicherheitsfund merge-reviewer: Stufe 3 umging das
 # Sichtbarkeits-Gate von select_candidate_repository und konnte private, archivierte,
 # geforkte oder nie synchronisierte Repos vorschlagen -- am gefaehrlichsten genau dann,
 # wenn der Grund "visibility-unverified" war (ein fehlender Sync durfte das nie umgehen).
@@ -1601,7 +1601,7 @@ def test_stage3_filters_archived_and_forked_repos_even_when_pool_is_otherwise_ex
     assert names == ["cooling-tool"], names
 
 
-# --- Posting je App: read-only Vorschau vor dem eigentlichen Post, T-20260926-665406367 ---
+# --- Posting je App: read-only Vorschau vor dem eigentlichen Post ---
 # preview_post() ruehrt keinen Zustand an; sie liefert nur, was ein Browser-Automations-Schritt
 # (open-compute/Playwright/Claude-in-Chrome/API) komponieren wuerde, damit eine App das per
 # Screenshot zeigen und VOR dem Absenden abbrechen kann.
@@ -1673,3 +1673,124 @@ def test_cli_preview_post_of_approved_proposal(temp_workspace: Path) -> None:
     result = json.loads(completed.stdout)
     assert result["status"] == "preview"
     assert result["target_url"] == target
+
+
+def test_verify_proposals_checks_real_files_and_blacklist(temp_workspace: Path, tmp_path: Path) -> None:
+    repos_root = tmp_path / "repos"
+    (repos_root / "super-tool" / "src").mkdir(parents=True)
+    (repos_root / "super-tool" / "src" / "engine.py").write_text("class Engine: pass\n", encoding="utf-8")
+
+    (temp_workspace / "config.json").write_text(
+        json.dumps({"compliance": {"require_code_evidence": True}}),
+        encoding="utf-8",
+    )
+    (temp_workspace / "rejected_proposals.json").write_text(
+        json.dumps(
+            {
+                "platform_exclusions": [{"platform": "Dev.to"}],
+                "rejected_proposals": [
+                    {
+                        "proposal_id": "OUTBOUND-PROPOSAL-REJECTED-1",
+                        "canonical_url": "https://reddit.com/r/python/comments/rejected1/thread",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    inbox = """# Queue
+
+### [OUTBOUND-PROPOSAL-VERIFIED-1] Verified
+- **Plattform:** Reddit
+- **Ziel-URL / Thread:** [https://www.reddit.com/r/python/comments/ok1/thread/](https://www.reddit.com/r/python/comments/ok1/thread/)
+- **Lösungs-Repo:** `my-org/super-tool`
+- **Code-Beleg (Verifiziert):** `src/engine.py` (`Engine`)
+- [x] Genehmigt
+
+#### Textvorschlag:
+```markdown
+Geprüfter Beitrag.
+```
+
+### [OUTBOUND-PROPOSAL-MISSING-FILE-1] Missing File
+- **Plattform:** Reddit
+- **Ziel-URL / Thread:** [https://www.reddit.com/r/python/comments/ok2/thread/](https://www.reddit.com/r/python/comments/ok2/thread/)
+- **Lösungs-Repo:** `my-org/super-tool`
+- **Code-Beleg (Verifiziert):** `src/nonexistent.py`
+- [x] Genehmigt
+
+#### Textvorschlag:
+```markdown
+Halluzinierte Datei.
+```
+"""
+    (temp_workspace / "POST-EINGANG.md").write_text(inbox, encoding="utf-8")
+    engine = CommunityOutreachEngine(temp_workspace)
+    report = engine.verify_proposals(repos_root=repos_root)
+    assert report["status"] == "failed"
+    assert report["verified_count"] == 1
+    assert report["failed_count"] == 1
+    assert report["results"][0]["status"] == "verified"
+    assert report["results"][1]["status"] == "failed"
+    assert report["results"][1]["missing_files"] == ["src/nonexistent.py"]
+
+
+def test_verify_proposals_and_phase2_reject_ai_essay_style(temp_workspace: Path, tmp_path: Path) -> None:
+    repos_root = tmp_path / "repos"
+    (repos_root / "super-tool" / "src").mkdir(parents=True)
+    (repos_root / "super-tool" / "src" / "engine.py").write_text("class Engine: pass\n", encoding="utf-8")
+
+    (temp_workspace / "config.json").write_text(
+        json.dumps({"compliance": {"require_code_evidence": True, "require_natural_style": True}}),
+        encoding="utf-8",
+    )
+
+    inbox = """# Queue
+
+### [OUTBOUND-PROPOSAL-AI-ESSAY-1] AI Essay Style
+- **Plattform:** Reddit
+- **Ziel-URL / Thread:** [https://www.reddit.com/r/softwarearchitecture/comments/1s6lc2e/thread/](https://www.reddit.com/r/softwarearchitecture/comments/1s6lc2e/thread/)
+- **Lösungs-Repo:** `my-org/super-tool`
+- **Code-Beleg (Verifiziert):** `src/engine.py`
+- **Umgebungs-Check (Ton & Länge):** Umgebungs-Kommentare sind 2-4 kurze Sätze ohne Überschriften.
+- [x] Genehmigt
+
+#### Textvorschlag:
+```markdown
+Here are three practical patterns that solve this problem — and why they matter:
+
+### 1. Deterministic Schema
+- **Full Snapshot:** Always export a **deterministic** snapshot.
+- **Delta Bundle:** Sign every bundle.
+- **Idempotent Apply:** Never overwrite newer rows.
+
+Treating sync as a transit problem gives you a resilient architecture.
+```
+"""
+    (temp_workspace / "POST-EINGANG.md").write_text(inbox, encoding="utf-8")
+    engine = CommunityOutreachEngine(temp_workspace)
+    report = engine.verify_proposals(repos_root=repos_root)
+    assert report["status"] == "failed"
+    item = report["results"][0]
+    assert item["natural_style_ok"] is False
+    assert "markdown-headings-forbidden" in item["style_violations"]
+    assert "bold-markup-forbidden" in item["style_violations"]
+    assert "em-dash-forbidden" in item["style_violations"]
+    assert "structured-list-essay-forbidden" in item["style_violations"]
+    assert "ai-cliche-phrasing" in item["style_violations"]
+    assert item["has_context_check"] is True
+
+    outbound = engine.phase2_outbound_execution()
+    assert outbound == [
+        {
+            "id": "OUTBOUND-PROPOSAL-AI-ESSAY-1",
+            "status": "needs-action",
+            "reason": "ai-style-violation",
+            "violations": item["style_violations"],
+        }
+    ]
+    preview = engine.preview_post("OUTBOUND-PROPOSAL-AI-ESSAY-1")
+    assert preview["status"] == "error"
+    assert "violates natural human style" in preview["message"]
+

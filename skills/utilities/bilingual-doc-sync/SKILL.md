@@ -4,7 +4,7 @@ version: 1.5.1
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-07-03
-updated: 2026-10-15
+updated: 2026-11-27
 description: >
   Parallel geführte Sprachfassungen eines Dokuments (Paper DE/EN, README + README_de,
   SKILL.md + SKILL.en.md, Website-Texte) synchron halten: fehlende Fassung nachziehen,
@@ -65,7 +65,7 @@ History-Rewrite o. ä.). Das ursprüngliche Verfahren kannte nur „in EN oder D
 dann an alle ausliefern" — keinen Fall, in dem etwas nur in einer Fassung steht. Belegfall:
 `ellmos-ai/skills` PR #1 fügte einen chinesischsprachigen Discovery-Link nur in README.md
 ein; ein späterer History-Rewrite verlor ihn wieder, weil kein Schritt geprüft hat, ob
-Inhalt existiert, der in keiner anderen Fassung steht (T-20260926-967984806).
+Inhalt existiert, der in keiner anderen Fassung steht.
 
 - **Prüfen, nicht annehmen:** Vor dem eigentlichen Abgleich (Schritt 3) einen Diff gegen
   den letzten bekannten synchronisierten Stand (oder gegen die anderen Fassungen direkt)
@@ -91,7 +91,7 @@ Inhalt existiert, der in keiner anderen Fassung steht (T-20260926-967984806).
   (a) **übersetzen und in ALLE Fassungen übernehmen** — der Normalfall bei allgemein
   relevantem Inhalt;
   (b) **bewusst auf eine/mehrere Sprache(n) beschränkt** ("lang-only") — wenn der Inhalt nur
-  für diese Zielgruppe gilt (Belegfall T-20260926-967984806: ein chinesischsprachiger
+  für diese Zielgruppe gilt (Belegfall: ein chinesischsprachiger
   Discovery-Link ist für DE/ES/JA/RU-Leser:innen nicht relevant, eine Übersetzung in alle
   sechs Fassungen wäre selbst falsch gewesen — Nutzerkorrektur nach der ersten Fassung
   dieses Schritts). Markierung: **`<!-- lang-only: <code>[,<code>...] --> … <!-- /lang-only -->`**
@@ -368,7 +368,7 @@ Lockscan, Quellhashprüfung und atomarer Neuanlage.
   `README_zh-CN.md` und `README_zh_CN.md` liefern beide `zh-cn`.
 
 ### 1.2.0 (2026-09-26)
-- Schritt 0 „Einsprachigen Inhalt erkennen" ergänzt (T-20260926-967984806): Divergenz kann
+- Schritt 0 „Einsprachigen Inhalt erkennen" ergänzt: Divergenz kann
   neuer, noch nicht propagierter Inhalt sein statt Veralterung; drei Auswege (übersetzen+
   überall / lang-only markieren / als Konflikt eskalieren), nie stille Löschung. Neue
   `<!-- lang-only: <code> -->`-Markierung für bewusst zielgruppenbeschränkten Inhalt.

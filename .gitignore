@@ -65,8 +65,12 @@ testing/*
 !testing/test_changed_skill_gate.py
 !testing/language_gate.py
 !testing/language_baseline.json
+!testing/test_language_banners.py
 !testing/test_public_registry.py
+!testing/test_skill_localizations.py
+!testing/localization_omissions.json
 !testing/test_metadata.py
+!testing/test_decision_draw_viewer.py
 !testing/repo_privacy_gate.py
 !testing/test_repo_privacy_gate.py
 !testing/repo_link_visibility_gate.py
@@ -96,19 +100,15 @@ WEITERE-VERSIONIERUNGS-RESSOURCEN.md
 # ---- Host-spezifische Dateien & Multi-Host-Sync-Konflikte (nicht veröffentlichen) ----
 # Bis 2026-09-12 standen hier nur .md-Muster. Neun host-suffixierte .py/.json/.ps1/
 # .sh/.template-Dateien waren dadurch am 2026-07-29 mit dc2899c ins oeffentliche
-# Repo gerutscht -- alle byteidentische Kopien ihres neutralen Partners
-# (T-20260912-306872977). Die Muster gelten deshalb jetzt endungsunabhaengig.
+# Repo gerutscht -- alle byteidentische Kopien ihres neutralen Partners.
+# Die Muster gelten deshalb jetzt endungsunabhaengig.
 # Eine Liste, alphabetisch, jedes Muster genau einmal. Beim Weiten am 2026-09-12
-# blieben zwei Muster auf .md stehen, *-ASUS-GEI.* stand doppelt und
-# *-WORKSTATION-LG.* war von *-WORKSTATION-* schon gedeckt -- korrigiert
-# 2026-09-13. Geprueft: kein getracktes File wird von den geweiteten Mustern
+# blieben zwei Muster auf .md stehen und einige Eintraege waren von breiteren
+# Mustern schon gedeckt -- korrigiert 2026-09-13. Geprueft: kein getracktes File wird von den geweiteten Mustern
 # erfasst.
-*-ASUS-GEI.*
 *-ASUS*
 *-DESKTOP-*
 *-IDEAPAD*
-*-IDEAPAD-GEI*
-*-IDEAPAD-GEI.*
 *-LAPTOP-*
 *-LOCAL-HOST.*
 *-MACSTUDIO.*
@@ -116,7 +116,6 @@ WEITERE-VERSIONIERUNGS-RESSOURCEN.md
 *-MacBook*
 *-WORKSTATION-*
 *-WORKSTATION.*
-*-WORKSTATION-LG*
 *-conflict-*
 *.sync-conflict-*
 *conflicted copy*
@@ -241,7 +240,7 @@ skills/utilities/tom-lm/
 # ---- Fremdskills, die wir nur nutzen und gut finden (Nutzerentscheid 2026-08-23) ----
 # Kein Redistributionsfall: Diese Skills gehoeren anderen, wir haben keine
 # Erlaubnis, sie weiterzugeben, und wollen es auch nicht. Sie leben in der
-# OneDrive-Bibliothek; hier steht der Eintrag nur defensiv, damit sie auch dann
+# privaten Bibliothek; hier steht der Eintrag nur defensiv, damit sie auch dann
 # nicht ins Repo geraten, wenn jemand sie versehentlich herkopiert.
 # Der fuehrende Unterstrich haelt Registry, Kategorie-Test und Privacy-Gate
 # ohnehin fern -- gleiche Konvention wie _archive/.
@@ -258,3 +257,6 @@ skills/dev/mermaid-lint/package-lock.json
 # Agent work-in-progress reports (not public deliverables); content belongs
 # in the ticket, not in the repo.
 _codex/
+
+# Internal agent marketing/status log (user decision 2026-09-26): keep local, never track.
+MARKETING-LOG.txt

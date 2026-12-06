@@ -1,22 +1,11 @@
 ---
 name: file-collect-sort-action
-version: 1.0.0
+version: 1.0.1
 type: skill
 author: Lukas Geiger
 created: 2026-08-18
-updated: 2026-08-18
-description: >
-  Erkennt Nutzeraufträge der Form "hole aus einem Ordner immer bestimmte Dateien und sammle
-  sie an einem Ziel" und richtet dafür das Modul file-collect-sort-action (CLI fcsa) ein —
-  ein konfigurationsgetriebener Agent, der Ordner scannt, Dateien per Schablone kategorisiert
-  und gestufte Aktionen anwendet (move/copy/duplicate-check/delete/OCR/place-information).
-  Nutze diesen Skill bei Sätzen wie "hole aus <Ordner> immer <Dateiart> und sammle sie in
-  <Ziel>", "sortiere den Ordner X automatisch nach ...", "sammle eingehende Dateien aus ...
-  in ...", "räume diesen Ordner regelbasiert auf" oder "verschiebe alle <Dateiart> aus <Ordner>
-  automatisch". Richtet IMMER zuerst einen Dry-Run ein und schaltet erst nach ausdrücklichem
-  Nutzer-Go scharf; Löschen bleibt grundsätzlich im _trash-Modus.
-
-# Kompatibilitaet
+updated: 2026-11-27
+description: "Nutze diesen Skill bei Sätzen wie \"hole aus <Ordner> immer <Dateiart> und sammle sie in <Ziel>\", \"sortiere den Ordner X automatisch nach ...\", \"sammle eingehende Dateien aus ... in ...\", \"räume diesen Ordner regelbasiert auf\" oder \"verschiebe alle <Dateiart> aus <Ordner> automatisch\". Erkennt Nutzeraufträge der Form \"hole aus einem Ordner immer bestimmte Dateien und sammle sie an einem Ziel\" und richtet dafür das Modul file-collect-sort-action (CLI fcsa) ein — ein konfigurationsgetriebener Agent, der Ordner scannt, Dateien per Schablone kategorisiert und gestufte Aktionen anwendet (move/copy/duplicate-check/delete/OCR/place-information). Richtet IMMER zuerst einen Dry-Run ein und schaltet erst nach ausdrücklichem Nutzer-Go scharf; Löschen bleibt grundsätzlich im _trash-Modus."
 standalone: false
 anthropic_compatible: true
 bach_compatible: false
@@ -53,7 +42,7 @@ provenance:
 # File Collect Sort Action
 
 > Der Nutzer hat dieses Modul bewusst passiv geparkt, bis ein konkreter Auftrag es braucht
-> (Ticket T-20260818-916568570, User wörtlich: *"ich werde irgendwann mal sagen hole aus dem
+> (User wörtlich: *"ich werde irgendwann mal sagen hole aus dem
 > ordner immer die und die dateien und sammle sie dort -> dann erkennst du den skill zu
 > unserem modul und richtest das ein"*). Dieser Skill IST die Erkennung, auf die er wartet.
 
@@ -139,7 +128,7 @@ rechts wie aufgelistet, eine doppelt aufgeführte Aktions-ID läuft **doppelt**;
    Config-Dateien sind additiv pflegbar. Jede Erweiterung braucht wegen des
    Einstellungsabdrucks wieder einen Dry-Run vor dem nächsten Scharflauf.
 
-## Grenzen / bekannte offene Punkte (Stand Ticket T-20260818-916568570)
+## Grenzen / bekannte offene Punkte
 
 - Modul ist Durchgang 1, Status "development" — Kernpipeline, CLI und Sicherheitsgatter sind
   fertig und getestet (63/63 Tests), aber **noch nie gegen einen echten Nutzerordner
@@ -155,7 +144,7 @@ rechts wie aufgelistet, eine doppelt aufgeführte Aktions-ID läuft **doppelt**;
 
 ## Herkunft
 
-Modul gebaut in Ticket T-20260818-916568570 (Durchgang 1, fcsa-worker), auf Wunsch
+Modul gebaut (Durchgang 1, fcsa-worker), auf Wunsch
 des Nutzers bewusst passiv geparkt (PARKED/until-trigger) bis genau der oben beschriebene
 Trigger auftritt. Dieser Skill setzt exakt diesen Park-Vermerk um.
 

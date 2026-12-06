@@ -1,10 +1,10 @@
 ---
 name: decision-briefing
-version: 1.2.0
+version: 1.6.0
 type: skill
 author: Lukas Geiger
 created: 2026-06-13
-updated: 2026-09-18
+updated: 2026-11-27
 description: "Use whenever several decisions are pending or have accumulated -- whether within a topic, project, document, or over the course of a session: inventory them, present a numbered briefing with options A/B/C/D and a marked recommendation, accept letter answers (including batches), record the results, and write them back into the source documents."
 
 standalone: true
@@ -118,7 +118,7 @@ Am Ende des Briefings:
 ### Technische Referenztabelle (nur für Buchung & Audit)
 | Nummer | Klartext-Titel | Empfehlung | Ticket-ID / D-Nummer | Quelle / Pfad |
 |---|---|---|---|---|
-| E01 | Hermes-Sprachunterstützung | A | T-20260913-989062143 | hermes-agent |
+| E01 | Hermes-Sprachunterstützung | A | T-YYYYMMDD-NNNNNNNNN | hermes-agent |
 ```
 
 Regeln für gute Optionen:
@@ -157,6 +157,30 @@ ENTSCHEIDUNG: <Frage>
 ```
 
 3. **Vertagtes explizit als offen führen** (im Quelldokument oder in der TODO-Liste), damit es beim nächsten Briefing wieder auftaucht
+
+---
+
+## Briefing als Formular (Bauanleitung)
+
+Statt Buchstaben im Chat zu tippen, kann die Nutzerin oder der Nutzer ein fertiges Briefing im Dokument selbst anklicken: Optionen wählen, je Posten eine Anmerkung, „Alles wie empfohlen“ (Massenabnahme), Speichern und Abschicken. Aus den Briefing-Daten (kleine JSON, Format `form.schema.json`) erzeugt der Generator `scripts/formular/build_form.py` des Skills [decision-draw](../decision-draw/SKILL.md) **ein selbstenthaltenes HTML-Formular** (nicht jedes Mal neu bauen; je Posten kurzer Kontext, Kosten/Aufwand, Risiko/rückgängig, Frist, Folge bei „Nein“, Längeres nur aufklappbar; dazu die Wahl „Rückfrage / mehr Info nötig“); die Antwortdatei (`ticket-master.decision-answers.v1`) enthält je Posten die gewählte Option und liefert damit die Spalte „Gewählt“ der Ergebnis-Tabelle aus Phase 4. Die vollständige Anleitung (zwei Wege, Antwortschema, anzupassende Stellen): [decision-draw/references/formular.md](../decision-draw/references/formular.md). Das Formular schreibt in kein Register; gebucht wird weiter nur in Phase 4. **Öffnen und Speichern:** Das Formular nie direkt als Datei oder per `Invoke-Item` öffnen (dann erscheint beim Speichern ein Ordnerdialog), sondern `python ../decision-draw/scripts/formular/serve_form.py <formular.html> [--out-dir <Zielordner>]` als Hintergrundprozess starten. Der lokale Dienst (nur 127.0.0.1) öffnet das Formular im normalen Edge, schreibt beim Klick auf „Speichern und abschicken“ die Antwortdatei (`<dokument_id>.antwort.json`) und die beantwortete Kopie (`<dokument_id>_BEANTWORTET.html`) ohne Dialog in den Zielordner (Standard: Ordner des Formulars; `--out-dir` setzen, wenn das Dokument einen `zielordner` nennt) und beendet sich selbst. Der Zielordner steht nach dem Speichern im Formular; nenne ihn der Nutzerin oder dem Nutzer. Ohne Python öffnet sich das Formular als Datei und speichert über Download-Links, Text und zuletzt den Ordnerdialog (Regel 9).
+
+**Bild-Modi (`bilder_modus`):**
+- `serie` (Standard, 1–12 Bilder): Klassische Galerie/Serie.
+- `polaroid` (2–12 Bilder, genau 1 Bild je Option A, B, C...): Klickbare Variantenkarten mit Optionsbuchstaben im Polaroid-Stil für visuelle Design- und Layout-Entscheidungen (Auswahl per Klick oder Tastendruck `A`/`B`/`C`).
+- `swipe` (1–60 Bilder): Stapel-Entscheidungen nacheinander (Ja / Nein / Rückfrage per Button, Pfeiltasten oder Wischgeste) mit anschließender Übersicht und Bestätigung für Massenprüfungen (z. B. Belege, Rechnungen, Entwürfe).
+
+Pflichtregeln aus dem Vorfall vom 2026-11-07 (Begründungen in der Anleitung):
+
+1. Nichts vorausgewählt (oder ausdrücklich als vorausgewählt gekennzeichnet).
+2. Gesamtabnahme nur nach ausdrücklichem „Ja“ im Dokument-Dialog; bei der Wiederherstellung eines Zwischenstands nie übernehmen.
+3. Sensible Posten (rot, Geld, Löschung, Außenwirkung, Lizenz) vor dem Speichern auflisten.
+4. UI-Tests nur headless, nie über sichtbare Browser oder die Playwright-MCP-Werkzeuge (ein sichtbarer Testbrowser hat das Formular einmal selbst ausgefüllt).
+5. Zustellung erst nach unabhängiger Prüfung durch eine andere Instanz.
+6. Buchung nur über Phase 4; der Vergleich mit einer versiegelten Avatar-Prognose ist optional. Die Avatar-Vorhersage wird im Formular erst sichtbar, nachdem eine Wahl getroffen wurde.
+7. Speichern hängt nie von einem Dialog ab (Regel 9 der Anleitung): Download-Links, Text zum Kopieren und „Zwischenstand sichern“ stehen schon vor dem Ordnerdialog bereit und bleiben nach jedem Abbruch oder Fehler stehen; „gespeichert“ erst nach vollständigem Schreiben.
+8. Kurz und entscheidungsrelevant (Postenvorlage mit Grenzen und Pflichtfeldern, Längeres nur aufklappbar); die Wahl „Rückfrage / mehr Info nötig“ ist nie eine Zustimmung und blockiert die Gesamtabnahme. Im Kartenkopf steht der verständliche Klartext-Titel im `<legend>` an erster Stelle, das Kürzel dezent am Ende.
+
+Der Tk-Viewer von decision-draw ist nativ nicht abgenommen; er wird nur nach ausdrücklicher Zustimmung der Nutzerin oder des Nutzers geöffnet.
 
 ---
 
@@ -241,10 +265,40 @@ ein Handoff oder einen Receipt, endet das Artefakt mit genau einer Zeile:
 
 ---
 
+## Konfiguration, Templates & Renderer (`briefing-config.json`, `scripts/render_briefing.py`)
+
+Parameter wie Blockgröße (`batch_threshold: 5`, `block_size: 4`), Optionsbuchstaben, Ausgabeformate (`md`, `html`, `txt`, `json`) und Template-Pfade liegen in [briefing-config.json](briefing-config.json) (Selbstheilungs-Kaskade mit optionaler `config.json` und `profiles/<kanal>.json`). Das Stdlib-Skript [scripts/render_briefing.py](scripts/render_briefing.py) rendert strukturierte Briefings gegen die austauschbaren Vorlagen in [templates/briefing.template.md](templates/briefing.template.md) und [templates/briefing.template.html](templates/briefing.template.html).
+
+```bash
+python scripts/render_briefing.py --dry-run --format html --out output/briefing.html
+python scripts/render_briefing.py daten.json --format md --repair
+```
+
+---
+
 ## Changelog
 
+### 1.6.0 (2026-11-27)
+- `briefing-config.json`, austauschbare Vorlagen (`templates/briefing.template.md`, `templates/briefing.template.html`), Stdlib-Renderer `scripts/render_briefing.py` (mit Selbstheilung) und `tests/test_decision_briefing.py` ergänzt.
+
+### 1.5.1 (2026-11-22)
+- Sprachhinweis korrigiert
+
+### 1.5.0 (2026-11-15)
+- Formular ohne Ordnerdialog speichern: `scripts/formular/serve_form.py` (lokaler Speicherdienst auf 127.0.0.1, nur Standardbibliothek) öffnet das Formular im normalen Edge und schreibt die Antwort selbst; Anleitung zum Öffnen und Speichern im Formular-Abschnitt, Rückfall ohne Python bleibt (Download-Links, Text, Ordnerdialog zuletzt). Anlass:.
+### 1.4.0 (2026-11-09)
+- Bild-Modi für Formular-Briefings dokumentiert (`bilder_modus` in `form.schema.json` / `build_form.py` von `decision-draw`): `serie` (Standard, 1–12 Bilder), `polaroid` (2–12 Bilder, exakt 1 Bild je Option mit Buchstaben A, B, C... für visuelle Variantenwahlen) und `swipe` (1–60 Bilder zur sequenziellen Ja/Nein/Rückfrage-Massenprüfung mit Bestätigungsübersicht).
+- Avatar-Vorhersage: Badge wird erst nach getroffener Wahl sichtbar (kein kognitiver Vorab-Anker).
+- Kürzel-Badge im Kartenkopf: Sprechender Klartext-Titel im `<legend>` zuerst, technisches Kürzel dezent rechtsbündig.
+- Vollständige DE/EN-Parität mit `SKILL.en.md` sichergestellt.
+
+### 1.3.0 (2026-11-07)
+- Formular aus Daten statt aus einem Dokumentgenerator (`build_form.py` in `decision-draw`): kurze Postenvorlage mit Kosten/Aufwand, Risiko/rückgängig, Frist, Folge bei „Nein“, Wahl „Rückfrage / mehr Info nötig“.
+- Abschnitt „Briefing als Formular (Bauanleitung)“: klickbares HTML-Formular statt Buchstaben im Chat, Verweis auf die Referenzimplementierung und die Anleitung in `decision-draw` (`references/formular.md`, `scripts/formular/`), Pflichtregeln aus dem Vorfall vom 2026-11-07. Buchung bleibt ausschließlich Phase 4.
+- Regel 9 „Speichern hängt nie von einem Dialog ab“ ergänzt (Download-Links, Text zum Kopieren, Zwischenstand, ehrliche Erfolgsmeldung); Referenzimplementierung und Tests in `decision-draw`.
+
 ### 1.2.0 (2026-09-18)
-- Stilregel für verständliche Entscheidungstexte verankert (T-20260913-883789445, Nutzeranweisung 2026-09-13):
+- Stilregel für verständliche Entscheidungstexte verankert (Nutzeranweisung 2026-09-13):
   - Keine kryptischen Ticketnummern, D-Kennungen oder Pfade im sichtbaren Fragetext.
   - Dreiklang in Ich-Form (Lage, „Ich mache …“, Rückfall) für Kontext und Empfehlung.
   - Sprechende Klartext-Titel je Entscheidungspunkt; Antwortformate um Klartext und Gesamtabnahme erweitert.

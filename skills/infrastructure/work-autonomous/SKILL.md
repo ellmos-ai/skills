@@ -1,25 +1,11 @@
 ---
 name: work-autonomous
-version: 1.5.1
+version: 1.6.1
 type: protocol
 author: Lukas Geiger + Claude
 created: 2026-08-15
-updated: 2026-09-09
-description: >
-  Abbruchbedingung für autonome Loops: So weit wie möglich selbständig
-  weiterarbeiten UND einen Loop erst beenden, wenn belegt ist, dass keine
-  autonom ausführbare Aufgabe mehr vorliegt. Der bloße Eindruck "nichts mehr
-  zu tun" reicht NICHT — er löst eine vierstufige Prüfkette aus (think/decide,
-  _CONTROL/_DECISIONS, Gardener/USMC, decision-avatar/BYUM), die zuerst neue Aufgaben
-  GEWINNEN muss, bevor der Loop enden darf. Jeder Kettenschritt meldet
-  found/empty/unavailable statt eines binären Ergebnisses — "exhausted" gilt
-  nur, wenn ALLE Quellen tatsächlich befragbar waren; ist mindestens eine
-  Quelle unavailable, meldet der Skill "blind" statt "exhausted" und behauptet
-  nichts Ungeprüftes. Nutze diesen Skill bei /work-autonomous, /waafap,
-  "arbeite autonom weiter bis nichts mehr zu tun ist", als Goal-Bedingung
-  innerhalb eines /loop, oder wenn geprüft werden soll, ob wirklich keine
-  autonome Arbeit mehr übrig ist, bevor ein Loop/eine Session beendet wird.
-
+updated: 2026-11-27
+description: "Nutze diesen Skill bei /work-autonomous, /waafap, \"arbeite autonom weiter bis nichts mehr zu tun ist\", als Goal-Bedingung innerhalb eines /loop, oder wenn geprüft werden soll, ob wirklich keine autonome Arbeit mehr übrig ist, bevor ein Loop/eine Session beendet wird. Abbruchbedingung für autonome Loops: So weit wie möglich selbständig weiterarbeiten UND einen Loop erst beenden, wenn belegt ist, dass keine autonom ausführbare Aufgabe mehr vorliegt. Der bloße Eindruck \"nichts mehr zu tun\" reicht NICHT — er löst eine vierstufige Prüfkette aus (think/decide, _CONTROL/_DECISIONS, Gardener/USMC, decision-avatar/BYUM), die zuerst neue Aufgaben GEWINNEN muss, bevor der Loop enden darf. Jeder Kettenschritt meldet found/empty/unavailable statt eines binären Ergebnisses — \"exhausted\" gilt nur, wenn ALLE Quellen tatsächlich befragbar waren; ist mindestens eine Quelle unavailable, meldet der Skill \"blind\" statt \"exhausted\" und behauptet nichts Ungeprüftes."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -93,6 +79,26 @@ ggf. Ebene 2 — überhaupt geprüft werden.
 laufend neue `INBOX`-Tickets eintrafen, darunter zwei mit Priorität P1. Ohne dieses Gate hätte der
 Loop `exhausted`/`blind` gemeldet, obwohl Eingang offen war — genau das verhindert das Gate.
 
+#### Gate gegen die Autoritätswüste (Folgeschritt-Regel, vor jeder `USER/`-Vorlage)
+
+**Bevor ein Punkt neu nach `USER/`, in eine Sammelvorlage oder als Rückfrage an den Nutzer geht**,
+ist verpflichtend die **Folgeschritt-Regel (gedeckter Schritt)** zu prüfen — nicht nur bei Leerstand in
+Ebene 2, sondern mitten in der normalen Ebene-1-Arbeit:
+1. **Ziel:** Dient der Schritt einem Ziel, das der Nutzer in Auftrag, Goal oder Plan gesetzt oder
+   bestätigt hat (wörtliches Zitat mit Datum)?
+2. **Notwendig:** Wird das Ziel ohne ihn nicht erreicht, und existiert kein milderer gleichwertiger Weg?
+3. **Vorgesehener Weg:** Nutzt er den vorgesehenen Weg im eigenen System, ohne neuen Empfänger?
+4. **Keine neue Abwägung:** Keine nennenswerten Kosten, keine zusätzliche Außenwirkung außerhalb des
+   Auftrags, kein Löschen/Entwerten von Bestehendem, keine Sicherheits-/Sichtbarkeitslockerung?
+5. **Keine Sperre:** Kein `LOCK.user*`, kein ausdrückliches Verbot, keine engere Projektregel?
+
+Wo `open-ocean` verfügbar ist, die maschinelle Prüffunktion aufrufen (`python ocean.py authority check ...`
+bzw. `tools.escalation_ladder.evaluate_cognitive_action_authority()`). **Ist der Schritt gedeckt:**
+ohne Rückfrage ausführen und das Ziel-Zitat im Bericht mitführen. Blockt eine technische Sperre
+(Klassifikator/Deny-Regel), ist das keine neue Entscheidung: sofort den fertigen Ausführungsbefehl liefern.
+Eine unnötige Nutzerfrage trotz kontextgesicherter Absicht ist der Fehler **Autoritätswüste**
+(`error_authority_desert`).
+
 Danach ganz normal nach weiterer autonom ausführbarer Arbeit suchen (siehe Abgrenzung
 unten) und sie erledigen: offene `ACTIONABLE`-Tickets, entblockte `BLOCKED`-Tickets, fällige
 `WAITING`-Tickets, offene `TODO.md`/`AUFGABEN.txt`-Punkte in Projekten ohne User-Abhängigkeit,
@@ -137,7 +143,7 @@ es bis 2026-08-15 noch keinen registrierten `source-resolver`-Provider; sie übe
 befragen hätte nur `unavailable` gemeldet, unabhängig davon, ob Gardener/USMC echt installiert
 sind. Läuft identisch mit und ohne installiertes `grounding-seed`.
 
-**Update 2026-08-25 (K3=C, `T-20260825-342866657`):** Die Lücke ist geschlossen — `source-resolver`
+**Update 2026-08-25 (K3=C):** Die Lücke ist geschlossen — `source-resolver`
 registriert `memory.organic` (Gardener) und `memory.curated` (USMC) jetzt beide als Stufe-1-Rolle
 mit demselben CLI-Präsenzcheck (`shutil.which("gardener")`/`shutil.which("usmc")`), den dieses
 Skript bisher selbst hardcodiert. `exhaustion_check.py` ist deshalb NICHT sofort umgebaut worden
@@ -152,9 +158,10 @@ dann — nur wenn verortet — **Inhaltsprüfung** (das Modell liest tatsächlic
 Neues liegt, mit seinen eigenen Werkzeugen). Eine Quelle, die nicht verortet werden konnte, wird
 NIE inhaltlich geprüft — sie zählt `unavailable`, nicht `empty`.
 
-1. **`/think` + `/decide`** auf die Frage anwenden: „Gibt es wirklich keine autonom ausführbare
-   Arbeit mehr, oder übersehe ich etwas?" — strukturierte Analyse statt Bauchgefühl. Kein
-   found/empty/unavailable-Status (siehe oben, keine Quelle).
+1. **`/think` + `/decide`** auf die Frage anwenden: „Welche Ziele hat der Nutzer in dieser Sitzung
+   gesetzt, welche offenen Punkte folgen daraus, und gibt es wirklich keine autonom ausführbare Arbeit
+   mehr oder übersehe ich etwas?" — strukturierte Analyse statt Bauchgefühl (erste Quelle der
+   Autoritätskaskade). Kein found/empty/unavailable-Status (siehe oben, keine Quelle).
 2. **`decisions.ledger`** — Verortung über `source_resolver.resolve("decisions.ledger")` /
    `grounding_seed.resolve(...)`, falls installiert; sonst der bekannte Fallback-Pfad
    (`_control-center/_CONTROL/_DECISIONS/`, `TO-DECIDE-USER*.txt`-Kette, host-eigene
@@ -189,10 +196,13 @@ unten) auf „found" setzen statt „exhausted"/„blind".
 ### Sonderfall: nur User-gebundene Reste
 
 Wenn die Kette **keine autonome** Aufgabe mehr findet, aber `USER/*`-Tickets oder unentschiedene
-`_DECISIONS`-Punkte offen sind, ist das trotzdem ein **STOP für die Autonomie** — aber nicht
-„nichts zu tun", sondern „nichts *autonom* zu tun". Diese Punkte werden nach der Autonomie-Loop-Regel
-aus `ticket-master` **gebündelt** vorgelegt (eine Sammelvorlage, keine Einzel-Pings), nicht einzeln
-nachgefragt. Das Abbruchsignal unterscheidet diesen Fall ausdrücklich von echtem Leerstand.
+`_DECISIONS`-Punkte offen sind, **vor dem Bündeln jeden `USER`-Punkt einmal gegen aktiven Auftrag,
+Goal und Entscheidungen prüfen („Der reine `USER`-Status ist kein Beleg.")** — ist ein Punkt nach der
+Folgeschritt-Regel gedeckt, wird er direkt ausgeführt statt vorgelegt. Erst für echt ungedeckte Reste
+ist das ein **STOP für die Autonomie** (nicht „nichts zu tun", sondern „nichts *autonom* zu tun"). Diese
+verbleibenden Punkte werden nach der Autonomie-Loop-Regel aus `ticket-master` **gebündelt** vorgelegt
+(eine Sammelvorlage, keine Einzel-Pings). Das Abbruchsignal unterscheidet diesen Fall ausdrücklich von
+echtem Leerstand.
 
 ## Abgrenzung — was zählt als „autonom ausführbar"?
 
@@ -205,17 +215,18 @@ Referenz: `ticket-master` Kategorien (`.AI/.MODULES/.CONTROL/ticket-master/docs/
 | `BLOCKED/*` (host-receipt, foreign-state, lock, quota, dependency) | Nein, solange Blocker nicht **empirisch** entfallen ist | Periodischer Re-Check ist erlaubt (Autonomie-Loop), „vorhanden" reicht als Nachweis nicht — Beleg nötig. |
 | `WAITING/*` (scheduled, review-due, marker) vor Termin/Marker | Nein | Zeitgebunden. |
 | `WAITING/*` nach Termin/Marker-Eintritt | **Ja** | Bedingung erfüllt → zieht nach `ACTIONABLE`. |
-| `USER/*` (decision, data, freigabe, hardware, session) | **Nie autonom** | Zwingend Nutzerentscheidung/-daten/-freigabe/-hardware/-sitzung. Gebündelt vorlegen, siehe oben. |
+| Schritt folgt zwingend aus aktivem Auftrag, Goal oder Plan (Zitat vorhanden), nutzt den vorgesehenen Weg und bringt keine neue Abwägung mit (Folgeschritt-Regel) | **Ja (gedeckt)** | Autorität aus dem Auftrag; Zitat als Beleg im Bericht. Eine Nutzerfrage dafür ist ein Fehler (Autoritätswüste / `error_authority_desert`). |
+| `USER/*` (decision, data, freigabe, hardware, session) | **Nie autonom, nachdem geprüft ist**, dass weder aktiver Auftrag noch Standing Authority noch eine neuere Entscheidung den Punkt deckt | Zwingend Nutzerentscheidung/-daten/-freigabe/-hardware/-sitzung; ein selbst vergebenes `USER`-Etikett ist kein Beleg. Gebündelt vorlegen, siehe oben. |
 | `PARKED/*` (skip, backlog, until-trigger) | Nein, außer explizitem Auftrag/Trigger | Bewusst zurückgestellt, kein Auto-Re-Check. |
 | Offene `TODO.md`/`AUFGABEN.txt`-Punkte ohne Freigabe-/Entscheidungsvermerk | **Ja** | Projektregister, normale Arbeit. |
 | Fällige Routine-/Hygiene-Checks (Cooldown abgelaufen, kein Lock) | **Ja** | Reguläre Wartungsarbeit nach lokaler Policy. |
 | Von `LOCK.user.*` gesperrte Bereiche | **Nie** | User-Lock — nur der Nutzer hebt ihn auf, siehe LOCK-SYSTEM. |
-| Irreversible/extern wirksame Schritte ohne Policy-Freigabe (Zenodo-Upload, Push auf gejudgte/geschützte Branches, Server-Spend-Entscheidung jenseits der Laptop-Schwelle, endgültiges Löschen ohne Vorschau) | **Nein** | Braucht Freigabe/Entscheidung, auch wenn technisch ausführbar. |
+| Irreversible/extern wirksame Schritte ohne Deckung durch aktiven Auftrag (Zitat), Standing Authority oder dokumentierte Policy-Freigabe (Zenodo-Upload, Push auf gejudgte/geschützte Branches, Server-Spend-Entscheidung jenseits der Laptop-Schwelle, endgültiges Löschen ohne Vorschau) | **Nein** | Braucht Deckung, Freigabe oder Entscheidung, auch wenn technisch ausführbar. |
 | Nur per GUI/Login startbare Sitzung (z. B. Claude-Desktop-Aufgabe, interaktiver Login, physische Hardware-Handlung) | **Nie** | „Nur vom User startbare Sitzung" — kann kein Loop übernehmen. |
 
 Faustregel: Autonom ist, was **ohne** Nutzerentscheidung, -freigabe, -daten, -hardware oder
 -Sitzung zu Ende gebracht werden kann UND keine irreversible/extern wirksame Handlung ohne
-dokumentierte Policy-Freigabe voraussetzt.
+Deckung durch aktiven Auftrag (Zitat), Standing Authority oder dokumentierte Policy-Freigabe voraussetzt.
 
 ## Guard gegen Endlosschleifen (Pflicht)
 
@@ -252,7 +263,7 @@ gesetztes `exhausted`/`blind` würde dann NIE neu geprüft, selbst wenn später 
 installiert oder `_control-center/_CONTROL/_DECISIONS/` angelegt wird. Der Verfügbarkeits-Baustein behebt
 das gezielt: Ändert sich, WELCHE Rollen unavailable sind (eine Quelle kommt hinzu oder fällt weg),
 ändert sich der Fingerprint automatisch — der Guard erkennt es beim nächsten Aufruf und fährt die
-Kette neu. Das ist „Verpflanzung" im Sinne der Grounding-Metapher (T-20260815-371628859): ein
+Kette neu. Das ist „Verpflanzung" im Sinne der Grounding-Metapher: ein
 Umgebungswechsel löst eine neue Suche aus, ohne dass irgendjemand den Guard manuell zurücksetzen
 müsste.
 
@@ -312,7 +323,7 @@ vorliegt.
 `exhausted` heißt „ich habe alles geprüft, was zu prüfen war — die Arbeit ist fertig". `blind` heißt
 „mir fehlt Infrastruktur, um überhaupt zu prüfen — das ist kein Arbeitsstand, sondern eine Lücke".
 Ein `/loop`/`/goal`-Konstrukt, das beide gleich behandelt (Loop endet so oder so), darf sie dem
-Nutzer nicht gleich MELDEN — sonst verschwindet genau die Information, die T-20260815-205101335
+Nutzer nicht gleich MELDEN — sonst verschwindet genau die Information, die der damalige Prüfauftrag
 eingefordert hat.
 
 ## Verhältnis zu anderen Skills
@@ -353,7 +364,7 @@ Tick 4 (2 Minuten später, z. B. durch erneuten Loop-Trigger):
         → Kette NICHT erneut gefahren.
         → WORK-AUTONOMOUS: STOP (guard, exhausted unchanged since T1)
 
-Gegenbeispiel — System OHNE Gardener/USMC (der Kernfall aus T-20260815-205101335):
+Gegenbeispiel — System OHNE Gardener/USMC (der Kernfall):
 Tick 1: Nichts sichtbar. Selbstkenntnis-Prüfung: decisions.ledger verortet (leer, empty),
         memory.organic/memory.curated NICHT verortet (CLI fehlt) → unavailable,
         user.model verortet (empty).
@@ -369,8 +380,16 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
 
 ## Changelog
 
+### 1.6.0 (2026-11-22)
+- Umsetzung der am 2026-11-21 per Avatar-Entscheidung bestätigten Folgeschritt-Regel (Analyse `AUTORITAET-UND-ABSICHT_ANALYSE_2026-11-15.md` §4.1 Punkte a–f):
+  - Neues Ebene-1-**Gate gegen die Autoritätswüste** vor jeder `USER/`-Einstufung, Sammelvorlage oder
+    Rückfrage, inkl. Verweis auf `open-ocean` (`ocean authority check` / `tools/escalation_ladder.py`).
+  - Neue Abgrenzungszeile „gedeckter Folgeschritt“ vor `USER/*`; `USER/*`-Zeile, Sonderfall-Bündelung
+    („Der reine `USER`-Status ist kein Beleg“) und Faustregel um Auftrags-/Goal-/Standing-Authority-Deckung
+    erweitert; Kettenschritt 1 um die Frage nach gesetzten Zielen in dieser Sitzung ergänzt.
+
 ### 1.5.1 (2026-09-09)
-- T-20260909-282509082: Der dokumentierte Fallback für `decisions.ledger` und `user.model` folgt dem belegten Control-Center-Umzug nach `_CONTROL/_DECISIONS` und `_CONTROL/_USER-MIND`. Resolver-Vorrang und das fail-closed Verhalten bleiben unverändert.
+- Der dokumentierte Fallback für `decisions.ledger` und `user.model` folgt dem belegten Control-Center-Umzug nach `_CONTROL/_DECISIONS` und `_CONTROL/_USER-MIND`. Resolver-Vorrang und das fail-closed Verhalten bleiben unverändert.
 
 ### 1.5.0 (2026-09-09)
 - P-018: Wichtige neu erzeugte und dauerhaft gespeicherte Arbeitsberichte, Handoffs und Receipts
@@ -380,7 +399,7 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
   READMEs und Altdateien bleiben von pauschalem oder rückwirkendem Stempeln ausgenommen.
 
 ### 1.4.0 (2026-09-03)
-- Minimal-invasive Ergänzung aus Ticket T-20260902-729068782: neues
+- Minimal-invasive Ergänzung: neues
   **TICKET-MASTER-Intake-Gate** in Ebene 1 (Vorrang vor `ACTIONABLE`/`BLOCKED`/`WAITING`) — nur
   relevant, wenn ein Ticketsystem Teil des Kontexts ist. Solange `INBOX/` (inklusive formloser
   Einträge) nicht vollständig triagiert ist, darf kein `NO_WORK`/Erschöpfungssignal/Guard-STOP
@@ -393,7 +412,7 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
   offener INBOX, gibt frei bei leerer INBOX).
 
 ### 1.3.0 (2026-08-19)
-- Minimal-invasive Ergänzung aus Ticket T-20260819-461890468 (neuer Skill `tidy-up`): Ebene 1
+- Minimal-invasive Ergänzung (neuer Skill `tidy-up`): Ebene 1
   bekommt eine zusätzliche, eigenständige Quelle — „fällige `tidy-up`-Läufe des aktiven Projekts"
   (Tasksolver+Writer+Maintainer-Durchlauf, siehe Skill `tidy-up`). Kein neuer Kettenschritt, keine
   Änderung an Ebene 2/Guard/Abbruchsignal — `tidy-up` prüft seine eigene Fälligkeit selbst über ein
@@ -404,11 +423,11 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
   Vier-Schritt-Erschöpfungskette oder den Guard — Ebene 2 bleibt unverändert.
 
 ### 1.2.0 (2026-08-15)
-- Retrofit aus Ticket T-20260815-205101335 (Prüfauftrag: „prüfe ob die Lösung dort in Verbindung
+- Retrofit (Prüfauftrag: „prüfe ob die Lösung dort in Verbindung
   mit der Grounding-Metapher trägt", Befund am ausgelieferten Skill: sie trug in drei Punkten, aber
   NICHT in der Unterscheidung „befragt und leer" vs. „konnte gar nicht befragt werden" — Kette
   meldete `STOP (exhausted)` auch auf Systemen ohne Gardener/USMC/`_DECISIONS`, ohne das je geprüft
-  zu haben. Erster echter Anwendungsfall von `grounding-seed`, Ticket T-20260815-371628859).
+  zu haben. Erster echter Anwendungsfall von `grounding-seed`).
 - **Selbstkenntnis ergänzt:** vier deklarierte Bedarfe (`decisions.ledger`, `memory.organic`,
   `memory.curated`, `user.model`) vor der Kette, statt an vier fest benannten Orten blind zu suchen.
 - **Jeder Kettenschritt (2–4) meldet found | empty | unavailable** statt eines binären Ergebnisses
@@ -436,12 +455,12 @@ Tick 2 (Nutzer installiert grounding-seed + usmc auf diesem System):
   verwischt hätte. Ohne installiertes `grounding-seed` läuft der dokumentierte Fallback identisch.
 
 ### 1.1.0 (2026-08-15)
-- Referenz-Retrofit aus Ticket T-20260815-385400870: Schritt 2 (Entscheidungsregister) löst
+- Referenz-Retrofit: Schritt 2 (Entscheidungsregister) löst
   seinen Ort jetzt über die Rolle `decisions.ledger` auf (`source_resolver.resolve(...)`, Modul
   `source-resolver`), statt ihn hart zu verdrahten — mit dokumentiertem Fallback auf den bisherigen
   Pfad, falls der Resolver nicht installiert ist. Funktionsverhalten unverändert.
 
 ### 1.0.0 (2026-08-15)
-- Erstversion aus Ticket T-20260815-522639345: Zwei-Ebenen-Betriebsmodell, Vier-Schritt-Prüfkette,
+- Erstversion: Zwei-Ebenen-Betriebsmodell, Vier-Schritt-Prüfkette,
   Abgrenzungstabelle nach `ticket-master`-Kategorien, USMC-gestützter Guard gegen Endlosschleifen,
   eindeutiges Abbruchsignal für `/loop`/`/goal`-Konstruktionen.

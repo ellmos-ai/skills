@@ -1,20 +1,11 @@
 ---
 name: agent-role-scaffolder
-version: 1.0.0
+version: 1.0.1
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-08-25
-updated: 2026-08-25
-description: >
-  Baut und prüft neue Agentenrollen im ellmos-Ökosystem: native Claude-Code-
-  Subagenten (dauerhafte Rollendefinition) und Companion-Worker (SendMessage-
-  wiederverwendete Instanz für eine Ticket-/Aufgabenserie). Formalisiert das
-  bislang unformalisierte eigene Wissen aus dem laufenden Bau von Agentenrollen
-  (ati-agent, bueroassistent, versicherungs-agent u. a.) zu einem
-  wiederverwendbaren Scaffold-plus-Verify-Ablauf. Nutze diesen Skill, wenn eine
-  neue Rolle entstehen soll ("neue Agentenrolle bauen", "Subagent anlegen",
-  "Companion-Worker starten") oder eine bestehende gegen die Haus-Konventionen
-  geprüft werden soll ("ist dieser Agent richtig aufgesetzt?").
+updated: 2026-11-27
+description: "Nutze diesen Skill, wenn eine neue Rolle entstehen soll (\"neue Agentenrolle bauen\", \"Subagent anlegen\", \"Companion-Worker starten\") oder eine bestehende gegen die Haus-Konventionen geprüft werden soll (\"ist dieser Agent richtig aufgesetzt?\"). Baut und prüft neue Agentenrollen im ellmos-Ökosystem: native Claude-Code- Subagenten (dauerhafte Rollendefinition) und Companion-Worker (SendMessage- wiederverwendete Instanz für eine Ticket-/Aufgabenserie). Formalisiert das bislang unformalisierte eigene Wissen aus dem laufenden Bau von Agentenrollen (ati-agent, bueroassistent, versicherungs-agent u. a.) zu einem wiederverwendbaren Scaffold-plus-Verify-Ablauf."
 visibility: public
 language: de
 standalone: true
@@ -45,7 +36,7 @@ Rolle richtig".** Diese Lücke füllt `agent-role-scaffolder`. Er dupliziert die
 genannten Skills nicht, sondern **routet zu ihnen**, sobald Staffelung,
 Orchestrierungsmuster oder Cross-Provider-Messaging gebraucht werden.
 
-**Herkunft:** User-Entscheid M5 aus Ticket `T-20260825-935905816`
+**Herkunft:** User-Entscheid M5
 (Marketplace-Vollsichtung): Verdikt (b) — eigenes Agenten-Bau-Wissen war
 vorhanden, aber unformalisiert. Das offizielle Claude-Code-Plugin
 `agent-sdk-dev` (claude-plugins-official, Apache-2.0) diente als
@@ -134,13 +125,14 @@ Abschnitte, knapp:
   Rolle über Claude Code hinaus mit Codex/Gemini/Kimi kommunizieren muss.
 - `skill-explorer` — prüft, ob eine Fähigkeit schon existiert, BEVOR eine neue
   Rolle gebaut wird (Duplikatsvermeidung).
+- `ocean-skill-creator` — erstellt oder modernisiert Skills nach Ocean-Standard.
 
 ## Changelog
 
 ### 1.0.0 (2026-08-25)
-- Erstfassung. Gebaut nach User-Entscheid M5 (`T-20260825-935905816`) über
-  `ellmos-skill-creator`. Formalisiert Companion-Worker-Muster (Primärquelle:
-  `_control-center/_TICKETS/README.md`, Abschnitt „Leitprinzip
+- Erstfassung. Gebaut nach User-Entscheid M5 über
+  `ocean-skill-creator` (damals `ellmos-skill-creator`). Formalisiert Companion-Worker-Muster (Primärquelle:
+  `<CONTROL_DIR>/_TICKETS/README.md`, Abschnitt „Leitprinzip
   (Kontext-Ökonomie)"), COMA-Lebenszyklus (Primärquelle:
   `.MODULES/.ORCHESTRATION/coma/README.md`), und das beobachtete
   „Boss-Agent koordiniert Experten"-Muster bestehender Rollen. Routet bewusst

@@ -1,151 +1,148 @@
 ---
+name: idea-mining
+version: 1.3.0
+type: skill
+author: Lukas Geiger + Claude
+created: 2026-07-03
+updated: 2026-12-02
+description: "Utilisez cette compétence lorsqu'un problème difficile stagne depuis longtemps et que de nouvelles pistes doivent être trouvées, filtrées contre ce qui a déjà été tenté, puis poussées jusqu'au bout : recherche, preuves, blocages d'architecture, /idea-mining. Remplit IDEENSPEICHER.md avec dix techniques (dont projection d'ombre multi-modèles, inversion des a priori et fiche d'outil souhaité). Pour les problèmes de preuve mathématiques ou physiques, co-invoquer automatiquement deep-idea-search ; pour plusieurs routes concurrentes, associer navigate-proof-routes. Ne PAS utiliser pour une liste rapide d'idées sans filtre (brainstorm) ni pour choisir entre des options déjà prêtes (decide)."
+standalone: true
+anthropic_compatible: true
+bach_compatible: false
+bach_origin: false
+category: utilities
+tags: [ideen, kreativität, forschung, beweis, analogie, allegorie, recherche, innovation, schattenwurf, prior-inversion]
 language: fr
+status: active
+visibility: public
+dependencies:
+  tools: []
+  services: [websearch]
+  protocols: []
+  python: []
+provenance:
+  origin: "custom"
+  origin_path: null
+  origin_version: null
+  origin_repo: "github.com/ellmos-ai/skills"
+  last_sync_from_origin: null
+  last_sync_to_origin: null
+  local_changes_since_sync: false
 ---
 
 <img src="banner.png" width="100%" alt="idea-mining banner">
 
-> **Français** — Documentation officielle complète traduite en français pour la compétence `idea-mining`.
+> **Français** — Version française officielle de la compétence `idea-mining`.
 
+# Idea-Mining — Extraire des idées, filtrer, en mener une à terme
 
+## Routage automatique par domaine (vérifier avant la Phase A !)
 
-> **English** — Offizielle English-Version / Documento Oficial en English.
+- **Problème mathématique, physique ou formel-scientifique (preuve, théorème, inégalité, modèle formel) ?** → **Co-invoquer automatiquement `deep-idea-search` !** Son expérience de pensée par sous-domaines (carte d'attentes, projection d'ombre aveugle avec un second modèle, inversion des a priori sur les champs les moins attendus, « bouquets » haut+haut, faisceaux haut+bas et diagnostic dual de blocage avec fiche de l'objet souhaité) complète la Phase A et alimente le même `IDEENSPEICHER.md`.
+- **Plusieurs routes de preuve ou de recherche concurrentes à hiérarchiser ?** → **Associer `navigate-proof-routes`** afin que chaque candidat reçoive un gate minimal de falsification, un rang et une condition de saut avant d'engager des ressources lourdes.
 
+## Vue d'ensemble et finalité
 
-> **English Translation** — Official English version of `idea-mining`.
+Face aux problèmes difficiles, la recherche d'idées échoue rarement par manque d'inspiration, mais pour trois raisons : les idées ne sont pas **consignées**, elles ne sont pas vérifiées par rapport à **ce qui a déjà été tenté** (on s'engouffre dans les mêmes impasses) et aucune n'est poursuivie **jusqu'au bout**. Ce flux de travail sépare strictement les trois phases : d'abord extraire de manière divergente (sans évaluation), ensuite filtrer (contre la documentation du projet), puis explorer substantiellement UNE idée.
 
+Origine : distillé à partir d'une exécution productive d'automatisation de recherche sur des problèmes mathématiques ouverts ; fonctionne tout aussi bien pour les blocages d'architecture, de design et de conception.
 
+## Phase A — Remplir le réservoir d'idées (divergent, sans évaluation)
 
-# Idea-Mining — Ideen schürfen, filtern, eine durchziehen (English)
+Consigner toutes les trouvailles dans un fichier `IDEENSPEICHER.md` dans le dossier du projet (mots-clés + 2 à 3 phrases, noter la source/déclencheur). Parcourir successivement les dix techniques — elles ciblent des espaces associatifs différents ; sur des problèmes réellement enlisés, n'en sauter aucune (pour des blocages plus légers ou sous contrainte de temps, un sous-ensemble justifié suffit, mais au moins une technique souple parmi 3–5 plus la recherche documentaire, et la technique 9 ou 10 en cas de blocage tenace) :
 
-## Présentation et Objectif & Purpose
+1. **Reconnaissance :** Est-ce que cela me dit quelque chose ? Ai-je déjà vu cette structure dans un autre contexte ?
+2. **Discipline lointaine :** Existe-t-il un problème similaire ou une formule analogue dans une discipline très éloignée (physique ↔ économie, biologie ↔ informatique, …) ? Où se situe exactement le pont ?
+3. **Allégorie du quotidien :** Raconter le problème sous forme d'allégorie proche de la nature (vagues, sable, courant, croissance…). Très efficace : faire inventer l'allégorie par un **sous-agent vierge de contexte** puis observer où elle mène — son propre regard est déjà déformé par le problème.
+4. **Inconfort / Crapaud → Prince :** Qu'est-ce qui me gêne dans l'état actuel, qu'est-ce que je trouve laid ? Que faudrait-il changer pour que je le trouve soudain beau ? Le malaise esthétique pointe souvent vers une mauvaise représentation choisie.
+5. **Recadrage en conte :** Raconter le problème comme un conte : qui est le héros, qui sont les méchants, quels dangers rôdent, qu'est-ce qui pourrait aider le héros ? L'attribution de rôles impose une structure causale qui reste invisible dans le formalisme.
+6. **Recherche documentaire :** Explorer le web, les bases scientifiques, les serveurs de prépublications et les forums (Reddit/ResearchGate/GitHub) à la recherche de publications récentes, scripts et approches. Télécharger les sources pertinentes dans un dossier `_sources/` et y chercher les innovations — rester critique envers les prépublications.
+7. **Projets frères :** Examiner ses propres projets apparentés pour y trouver des idées de solutions rétro-transférables (sous-problèmes résolus là-bas, outils construits là-bas).
+8. **Balayage transversal du portefeuille :** Passer en revue tout son parc de projets (pipeline) à la recherche d'approches susceptibles de s'appliquer à CE problème.
+9. **Inversion des attentes et projection d'ombre multi-modèles (Anti-biais) :** Estimer de quels sous-domaines une solution a le plus de chances de venir — puis poser exactement la même question **à l'aveugle** à un second modèle (de préférence d'un **autre fournisseur**). Travailler sur les accords et écarts (projection d'ombre), et explorer délibérément les **domaines périphériques les moins bien notés** ainsi que des **combinaisons haut+bas** pour casser le biais des données d'entraînement. *(Détaillé pour les preuves dans `deep-idea-search`.)*
+10. **Fiche de l'outil souhaité (spécification inversée) :** Distinguer si le blocage vient d'une *connexion manquante* (→ recadrage et domaines périphériques) ou d'une *lacune méthodologique*. Dans ce second cas, décrire précisément : *quelles propriétés et quels critères exacts l'outil/concept manquant devrait-il remplir pour lever ce blocage ?* Puis rechercher dans la littérature et sur le web quelque chose de structurellement proche (éventuellement sous un autre nom).
 
-Bei schweren Problemen scheitert Ideenfindung selten am Mangel an Einfällen, sondern an drei
-Dingen: Die Einfälle werden nicht **festgehalten**, sie werden nicht gegen **bereits
-Versuchtes** geprüft (man rennt in dieselben Sackgassen), und es wird keiner konsequent
-**zu Ende verfolgt**. Dieser Workflow trennt die drei Phasen hart: erst divergent schürfen
-(ohne Bewertung), dann filtern (gegen die Dokumentation des Projekts), dann EINE Idee
-substanziell explorieren.
+## Phase B — Filtre (contre ce qui a déjà été tenté)
 
-Herkunft: destilliert aus einem produktiven Forschungs-Automations-Lauf über offene
-mathematische Probleme; funktioniert genauso für Architektur-, Design- und Konzeptblockaden.
+Comparer le réservoir d'idées à la documentation du projet : notes de preuve, journaux de décisions, TODO/DONE, anciens réservoirs d'idées. **Est éliminé ce qui est documenté comme déjà tenté et clos** — et non ce qui « semble seulement improbable » (l'évaluation selon l'attractivité n'intervient qu'en phase C). Enregistrer les survivantes dans `IDEENSPEICHER_FILTERED.md`.
 
-## Phase A — Ideenspeicher füllen (divergent, ohne Bewertung)
+Le prérequis est une documentation des essais tenue à jour — s'il n'en existe aucune, la première étape consiste à la créer (sinon chaque exécution future produira des répétitions).
 
-Alle Fundstücke in eine Datei `IDEENSPEICHER.md` im Projektordner schreiben (Stichworte +
-2–3 Sätze, Quelle/Auslöser notieren). Die acht Techniken nacheinander durchgehen — sie
-zielen auf unterschiedliche Assoziationsräume, deshalb bei wirklich festgefahrenen
-Problemen keine überspringen (bei leichteren Blockaden oder knapper Zeit genügt eine
-begründete Teilmenge, mindestens aber eine weiche Technik aus 3–5 plus die Recherche):
+## Phase C — Choisir et mener à terme
 
-1. **Wiedererkennung:** Kommt mir das bekannt vor? Habe ich diese Struktur schon einmal
-   in anderem Kontext gesehen?
-2. **Fern-Disziplin:** Gibt es ein ähnliches Problem/eine ähnliche Formel in einer weit
-   entfernten Disziplin (Physik↔Ökonomie, Biologie↔Informatik, …)? Wo genau liegt die
-   Verbindung?
-3. **Alltags-Allegorie:** Das Problem in einer naturnahen Allegorie erzählen (Wellen,
-   Sand, Strömung, Wachstum …). Wirksam: die Allegorie von einem **unbelasteten
-   Subagenten** erfinden lassen und dann schauen, wohin sie führt — die eigene Sicht ist
-   vom Problem schon deformiert.
-4. **Störgefühl / Frosch→Prinz:** Was stört mich am aktuellen Stand, was finde ich
-   hässlich? Was müsste sich ändern, damit ich es plötzlich schön fände? Ästhetisches
-   Unbehagen zeigt oft auf die falsch gewählte Darstellung.
-5. **Märchen-Reframing:** Das Problem als Märchen erzählen: Wer ist der Held, wer die
-   Bösewichte, welche Gefahren lauern, was könnte dem Helden helfen? Die Rollenzuweisung
-   erzwingt eine Kausalstruktur, die im Formalismus unsichtbar bleibt.
-6. **Recherche:** Web, Fachdatenbanken, Preprint-Server, Foren (Reddit/ResearchGate/GitHub)
-   nach neuen Veröffentlichungen, Scripts, Ansätzen durchsuchen. Relevante Quellen in einen
-   Ordner `_sources/` laden und auf Innovationen lesen — bei Preprints kritisch bleiben.
-7. **Geschwisterprojekte:** Verwandte eigene Projekte auf rücktransferierbare Lösungsideen
-   prüfen (dort gelöste Teilprobleme, dort gebaute Werkzeuge).
-8. **Bestandsquerlauf:** Den gesamten eigenen Projektbestand (Pipeline) auf Ansätze
-   durchgehen, die auf DIESES Problem passen könnten.
+1. Pré-explorer brièvement une à trois idées issues du filtrat (un paragraphe chacune : quel serait le premier pas concret, quel serait le signal de succès ?).
+2. En choisir **une** — celle qui exerce la plus forte attraction. L'attraction est ici un critère légitime : sur des problèmes ardus, seule tient la route une idée qu'on a *envie* d'explorer.
+3. Mener ce choix jusqu'au bout ou du moins de manière substantielle — ne pas sauter à l'idée suivante au premier obstacle (ce serait importer le comportement de la phase A dans la phase C). En présence de plusieurs routes de preuve concurrentes, hiérarchiser les candidats par gates minimaux via `navigate-proof-routes`.
 
-## Phase B — Filter (gegen bereits Versuchtes)
+## Phase D — Documenter
 
-Den Ideenspeicher gegen die Projektdokumentation abgleichen: Beweisnotizen, Proof-Notes,
-Entscheidungs-Logs, TODO/DONE, frühere Ideenspeicher. **Eliminiert wird, was dokumentiert
-bereits versucht und abgeschlossen ist** — nicht, was nur „unwahrscheinlich klingt"
-(Bewertung nach Attraktivität kommt erst in Phase C). Überlebende nach
-`IDEENSPEICHER_FILTERED.md`.
+- Consigner les enseignements dans la documentation du projet (note de preuve, journal de décisions, ADR) — **y compris les échecs**, car ils constituent le filtre de la prochaine exécution.
+- Renvoyer les idées dérivées ouvertes dans `IDEENSPEICHER.md` ou dans le TODO.
+- Bilan synthétique : extraites (nombre) | filtrées (survivantes) | explorées | résultat | prochaine étape.
 
-Voraussetzung ist eine gepflegte Versuchs-Dokumentation — existiert keine, ist der erste
-Schritt, sie anzulegen (sonst produziert jeder künftige Lauf Wiederholungen).
+## Phase E — Essaimage (rétro-transfert optionnel vers l'extérieur)
 
-## Phase C — Wählen und durchziehen
+La technique 7 fait ENTRER des idées depuis les projets frères — la phase E inverse le sens : lorsque l'exploration a produit quelque chose de transférable (méthode, outil, schéma de solution), passer rapidement en revue son portefeuille de projets : à qui cela profiterait-il ?
 
-1. Ein bis drei Ideen aus dem Filtrat kurz anexplorieren (je ein Absatz: was wäre der
-   erste konkrete Schritt, was das Erfolgssignal?).
-2. **Eine** wählen — die mit der stärksten Anziehung. Attraktion ist hier ein legitimes
-   Kriterium: Bei schweren Problemen trägt nur eine Idee, der man nachgehen *will*.
-3. Die Wahl bis zum Ende oder zumindest substanziell weiterführen — nicht nach dem ersten
-   Hindernis zur nächsten Idee springen (das wäre Phase-A-Verhalten in Phase C).
+- **Semer de manière ciblée, pas dispersée :** doter au plus ~3 projets destinataires directement d'une entrée TODO concrète (quoi reprendre, où cela se trouve, pourquoi cela convient) ; noter les autres candidats seulement comme liste priorisée dans le projet d'origine.
+- Raison de la limite : un semis trop large crée dans de nombreux projets des tâches vagues dont personne ne s'empare — trois graines précises battent dix graines diffuses.
 
-## Phase D — Dokumentieren
+## En exécution périodique
 
-- Erkenntnisse in die Projektdokumentation (Beweisnotiz, Entscheidungs-Log, ADR) —
-  **auch die Fehlschläge**, sie sind der Filter für den nächsten Lauf.
-- Offene Folgeideen zurück in `IDEENSPEICHER.md` bzw. TODO.
-- Kurzbericht: geschürft (Anzahl) | gefiltert (überlebend) | exploriert | Ergebnis | nächster Schritt.
+Ce flux convient comme automatisation récurrente sur un projet fixe (cycle d'innovation). Pour cela, le combiner avec l'ossature de rotation (compétence `rotation-check`) : le registre empêche que les mêmes idées soient « redécouvertes » à plusieurs reprises — le réservoir d'idées et la documentation des essais jouent ici le rôle de mémoire.
 
-## Phase E — Aussaat (optionaler Rücktransfer nach außen)
-
-Technik 7 holt Ideen aus Geschwisterprojekten HEREIN — Phase E dreht die Richtung um:
-Wenn die Exploration etwas Übertragbares ergeben hat (Methode, Werkzeug, Lösungsmuster),
-kurz den eigenen Projektbestand durchgehen: Wem würde das helfen?
-
-- **Gezielt säen, nicht streuen:** höchstens ~3 Empfängerprojekte direkt mit einem
-  konkreten TODO-Eintrag versehen (was übernehmen, wo es liegt, warum es passt);
-  weitere Kandidaten nur als priorisierte Liste im eigenen Projekt notieren.
-- Grund für die Grenze: Breites Streuen erzeugt in vielen Projekten vage Aufgaben,
-  die niemand aufgreift — drei präzise Saatkörner schlagen zehn diffuse.
-
-## Als periodischer Lauf
-
-Der Workflow eignet sich als wiederkehrende Automation über ein festes Projekt (Innovations-
-Runde). Dafür mit dem Rotations-Gerüst kombinieren (`rotation-check`-Skill): Registry
-verhindert, dass dieselben Ideen mehrfach „neu entdeckt" werden — der Ideenspeicher und die
-Versuchs-Doku sind hier das Gedächtnis.
-
-## Exemple et Mode d'Emploi & Usage
+## Exemple et application
 
 ```text
-Problem: Ein Konvergenzbeweis steckt seit Wochen an einer Abschätzung fest.
+Problème : Une démonstration de convergence bloque depuis des semaines sur une majoration.
+Routage : Problème mathématique de preuve → co-invoquer automatiquement deep-idea-search.
 
-A) Schürfen → IDEENSPEICHER.md: u. a. (2) ähnliche Struktur in der Warteschlangen-
-   theorie?; (3) Subagent-Allegorie „Sand rieselt durch immer feinere Siebe" →
-   Idee: Abschätzung stufenweise statt global; (6) Preprint von 2026 mit neuem
-   Lemma, nach _sources/ geladen; (7) Nachbarprojekt hat ein numerisches
-   Prüfscript, das sich rücktransferieren lässt.
-B) Filter gegen BEWEISNOTIZ.md: „globale Abschätzung verschärfen" wurde 2× versucht
-   und dokumentiert verworfen → raus. 3 Ideen überleben → IDEENSPEICHER_FILTERED.md.
-C) Prime-Wahl: die Sieb-Idee (stärkste Anziehung) — bis zu einem Teilresultat
-   durchgezogen.
-D) BEWEISNOTIZ.md aktualisiert (auch der Fehlschlag von Idee 2), Kurzbericht.
+A) Extraction → IDEENSPEICHER.md : entre autres (2) structure similaire dans la théorie
+   des files d'attente ? ; (3) allégorie d'un sous-agent « du sable s'écoule à travers des
+   tamis de plus en plus fins » → idée : majoration par paliers plutôt que globale ; (6)
+   prépublication de 2026 avec un nouveau lemme, chargée dans _sources/ ; (9) projection
+   d'ombre aveugle avec un second fournisseur + faisceau haut+bas de deep-idea-search ;
+   (10) fiche d'outil souhaité → recherche bibliographique.
+B) Filtre contre BEWEISNOTIZ.md : « resserrer la majoration globale » a été tenté 2× et
+   écarté par écrit → éliminé. Survivantes → IDEENSPEICHER_FILTERED.md.
+C) Choix principal : l'idée du tamis (plus forte attraction) — poursuivie jusqu'à un
+   résultat partiel (ou pilotée par gates via navigate-proof-routes si plusieurs routes).
+D) BEWEISNOTIZ.md mis à jour (y compris les échecs), bilan synthétique.
 ```
 
-## Red Flags
+## Signaux d'alerte (Red Flags)
 
-| Gedanke | Realität |
+| Pensée | Réalité |
 | --- | --- |
-| „Technik 3–5 sind Spielerei" | Die weichen Techniken liefern die Ideen, die Recherche nicht liefern kann — sie adressieren andere Assoziationsräume. |
-| „Ich bewerte schon beim Sammeln" | Bewertung in Phase A tötet die divergente Ausbeute. Erst speichern, dann filtern. |
-| „Der Filter dauert zu lange, ich erinnere mich schon" | Gedächtnis glättet Fehlversuche — nur die Doku zählt. |
-| „Idee klemmt, ich nehme die nächste" | In Phase C wird durchgezogen; Springen zurück nach A nur mit dokumentiertem Grund. |
+| « Les techniques 3 à 5 sont un jeu inutile » | Les techniques souples fournissent les idées que la recherche documentaire ne peut pas livrer — elles adressent d'autres espaces associatifs. |
+| « J'évalue déjà pendant la collecte » | Évaluer en phase A tue la richesse divergente. Stocker d'abord, filtrer ensuite. |
+| « Le filtre est trop long, je m'en souviens bien » | La mémoire lisse les essais infructueux — seule la documentation fait foi. |
+| « Le domaine le mieux classé suffit » | Les biais d'entraînement reflètent souvent les impasses dominantes — inclure délibérément projection d'ombre et domaines peu attendus. |
+| « L'idée coince, je passe à la suivante » | En phase C, on va jusqu'au bout ; ne revenir en A qu'avec une justification documentée. |
 
-## Verwandte Skills
+## Compétences apparentées (Routage triangulaire et voisines)
 
-- `brainstorm` — breite Kreativmethoden (SCAMPER, Six Hats) ohne Filter-/Explorations-Pipeline.
-- `think` / `decide` — Analyse und Auswahlentscheidung, nutzbar innerhalb Phase C.
-- `rotation-check` — Gerüst für den periodischen Einsatz.
-- `swarm-operations` — unbelastete Subagenten für Technik 3 und parallele Exploration.
+- `deep-idea-search` — **à co-invoquer automatiquement pour les preuves mathématiques/physiques** (expérience de pensée par sous-domaines, projection d'ombre, inversion des a priori, bouquets, faisceaux haut+bas, fiche d'objet souhaité).
+- `navigate-proof-routes` — **à associer lorsque plusieurs routes de preuve/recherche sont en concurrence** (ligne d'eau, gates minimaux, classes No-Go, reclassement complet).
+- `brainstorm` — méthodes créatives larges (SCAMPER, Six Hats) sans pipeline de filtrage/exploration.
+- `think` / `decide` — analyse et choix décisionnel, utilisables au sein de la phase C.
+- `rotation-check` — ossature pour l'usage périodique.
+- `swarm-operations` — sous-agents vierges et autres fournisseurs de modèles pour les techniques 3, 9 et l'exploration parallèle.
 
-## Journal des Modifications
+## Journal des modifications
+
+### 1.3.0 (2026-12-02)
+- Ajout du routage automatique par domaine : co-invoquer `deep-idea-search` pour les preuves mathématiques/physiques et associer `navigate-proof-routes` lorsque plusieurs routes sont en concurrence.
+- Extension de la Phase A avec les techniques 9 (*Inversion des attentes et projection d'ombre*) et 10 (*Fiche de l'outil souhaité*) ; mise à jour des signaux d'alerte et des compétences apparentées.
+
+### 1.2.1 (2026-11-22)
+- Indication de langue corrigée
+
+### 1.2.0 (2026-11-06)
+- Description reformulée avec déclencheur clair et délimitation (règle issue de `docs/CONVENTIONS.md`) : situation d'usage, formulations typiques et commande slash en tête, compétences voisines dans une clause « Ne PAS utiliser ».
 
 ### 1.1.0 (2026-07-03)
-- Phase E „Aussaat": optionaler Outbound-Transfer übertragbarer Ergebnisse in
-  Geschwisterprojekte (max. ~3 direkte Empfänger) — integriert statt als eigener
-  cross-project-transfer-Skill (Dedup-Entscheid).
+- Phase E « Essaimage » : transfert sortant optionnel de résultats transférables vers des projets frères (max. ~3 destinataires directs) — intégrée au lieu d'en faire une compétence distincte `cross-project-transfer` (décision de déduplication).
 
 ### 1.0.0 (2026-07-03)
-- Initiale Version. Abstrahiert aus der Codex-Automation „ultra-deep-idea-search-single-project"
-  (Ideenspeicher → Filter → Prime-Wahl → Exploration) und user-neutral verallgemeinert.
+- Version initiale. Abstraite de l'automatisation Codex `ultra-deep-idea-search-single-project` (réservoir d'idées → filtre → choix principal → exploration) et généralisée de façon neutre vis-à-vis de l'utilisateur.

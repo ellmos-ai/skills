@@ -1,11 +1,11 @@
 ---
 name: encoding-fix
-version: 1.0.0
+version: 1.0.1
 type: tool
 author: Lukas Geiger
 created: 2026-03-12
-updated: 2026-03-12
-description: "[Français] Compétence d'agent pour encoding-fix: Mojibake repair for double/triple encoded UTF-8. Fixes Windows cp1252/Latin-1 misinterpretations. Zero dependencies."
+updated: 2026-11-22
+description: "Utilisez cette compétence lorsque des fichiers sont corrompus par un mauvais encodage de caractères (par ex. 'réparer le mojibake', 'accents cassés', 'UTF-8 doublement encodé', /encoding-fix). Corrige les erreurs cp1252, Latin-1 et UTF-8 double/triple encodé sans dépendances ; ne PAS utiliser pour de simples conversions de format sans altération d'encodage."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -14,40 +14,46 @@ category: utilities
 tags: [encoding, utf-8, mojibake, windows, cp1252, text-repair]
 language: fr
 status: active
-dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
-provenance: {'origin': 'bach', 'origin_path': 'system/tools/encoding_fix.py', 'origin_version': '1.0.0', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-03-12', 'last_sync_to_origin': 'None', 'local_changes_since_sync': False}
+visibility: public
+dependencies:
+  tools: []
+  services: []
+  protocols: []
+  python: []
+provenance:
+  origin: "bach"
+  origin_path: "system/tools/encoding_fix.py"
+  origin_version: "1.0.0"
+  origin_repo: "github.com/ellmos-ai/bach"
+  last_sync_from_origin: "2026-03-12"
+  last_sync_to_origin: null
+  local_changes_since_sync: false
 ---
 
 <img src="banner.png" width="100%" alt="encoding-fix banner">
 
-> **Français** — Documentation officielle complète traduite en français pour la compétence `encoding-fix`.
+> **Français** — Version française officielle de la compétence `encoding-fix`.
 
+# Encoding Fix — Correction d'encodage
 
+Répare le mojibake (UTF-8 doublement ou triplement encodé) causé par une mauvaise interprétation Windows cp1252/Latin-1. Zéro dépendance — uniquement la bibliothèque standard Python.
 
-> **English** — Offizielle English-Version / Documento Oficial en English.
-
-
-# Encoding Fix (English)
-
-Repairs mojibake (double/triple encoded UTF-8) caused by Windows cp1252/Latin-1
-misinterpretation. Zero dependencies — Python stdlib only.
-
-## Typical Problem
+## Problème typique
 
 ```
-"ue" (U+00FC) -> UTF-8 \xc3\xbc -> read as cp1252 -> "Ã¼"
+"ü" (U+00FC) → UTF-8 \xc3\xbc → lu comme cp1252 → "Ã¼"
 ```
 
-## Usage
+## Utilisation
 
-### As Library
+### En tant que bibliothèque
 ```python
 from encoding_fix import sanitize_outbound
 
-clean = sanitize_outbound("WÃ¼rge")  # -> "Wuerge"
+clean = sanitize_outbound("WÃ¼rge")  # → "Würge"
 ```
 
-### Subprocess Output
+### Sortie de sous-processus
 ```python
 from encoding_fix import sanitize_subprocess_output
 
@@ -56,18 +62,21 @@ text = sanitize_subprocess_output(process.stdout)
 
 ### CLI
 ```bash
-python encoding_fix.py "WÃ¼rge"    # Check a single string
-python encoding_fix.py              # Self-test
+python encoding_fix.py "WÃ¼rge"    # Vérifier une chaîne isolée
+python encoding_fix.py              # Auto-test
 ```
 
-## Features
+## Fonctionnalités
 
-- **Idempotent:** Correctly encoded text is not modified
-- **Up to 3 rounds:** Repairs even triple-encoded strings
-- **Subprocess decoder:** UTF-8/cp1252 fallback for process output
-- **Zero dependencies:** Python stdlib only
+- **Idempotent :** Un texte correctement encodé n'est pas modifié
+- **Jusqu'à 3 passes :** Répare aussi les chaînes triplement encodées
+- **Décodeur de sous-processus :** Repli UTF-8/cp1252 pour les sorties de processus
+- **Zéro dépendance :** Uniquement la bibliothèque standard Python
 
-## Journal des Modifications
+## Journal des modifications
+
+### 1.0.1 (2026-11-22)
+- Indication de langue corrigée
 
 ### 1.0.0 (2026-03-12)
-- Ported from BACH system/tools/encoding_fix.py
+- Porté depuis BACH `system/tools/encoding_fix.py`

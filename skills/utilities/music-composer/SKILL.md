@@ -4,9 +4,12 @@ version: 1.1.0
 type: tool
 author: ellmos contributors
 created: 2026-07-31
-updated: 2026-10-18
+updated: 2026-11-27
 description: >
-  Komponiert video-synchronisierte Hintergrundmusik per lokaler Synthese
+  Verwenden, wenn zu einem Video passende Hintergrundmusik komponiert werden soll
+  (z. B. „Hintergrundmusik für das Video", „Soundtrack aus Storyline",
+  „Chiptune-/Ambient-/Electronic-Musik erzeugen"). Komponiert
+  video-synchronisierte Hintergrundmusik per lokaler Synthese
   (numpy + scipy, ffmpeg optional). Empfohlen: der Partitur-Modus
   (handgeschriebene Partitur auf der Sprachzeitachse, feste Pegelstufen ohne
   Ducking, Neuheitsbeleg gegen Vorgängerstücke). Daneben der schnelle

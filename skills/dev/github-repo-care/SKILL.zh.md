@@ -4,9 +4,9 @@ version: 1.3.1
 type: protocol
 author: Lukas Geiger + Codex
 created: 2026-06-18
-updated: 2026-09-27
+updated: 2026-11-09
 aliases: [github-pflege, repo-veroeffentlichen, repo-release, privacy-gate, release-gate]
-description: 安全创建、发布、发行、审计和维护 GitHub 仓库的协议：检查本地规则和锁、在第一次 git add 之前创建 .gitignore、执行隐私检查、准备 README/i18n/Banner/元数据、验证发布标签与 GitHub Releases，并更新组织主页、llms.txt 文件和注册表链接。
+description: "当按照严谨的开源规范标准对 GitHub 仓库进行初次发布、初始化或正式版本发布时使用（例如 '发布新代码仓库'、'准备 GitHub 发布版本'、'审计仓库元数据与隐私'、/github-repo-care）。在首次提交前健全 gitignore，执行隐私关卡，并对齐 README、徽标、llms.txt 及发布标签。切勿用于已发布仓库的常规周期性维护（使用 surface-after-care）。"
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -18,6 +18,7 @@ status: active
 dependencies: {'tools': ['git', 'gh', 'rg'], 'services': ['GitHub'], 'protocols': [], 'python': []}
 provenance: {'origin': 'custom', 'origin_path': '~/.codex/skills/github-repo-care/', 'origin_version': '1.0.0', 'origin_repo': None, 'last_sync_from_origin': '2026-06-18', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 ---
+
 
 <img src="banner.png" width="100%" alt="github-repo-care banner">
 
@@ -51,8 +52,8 @@ provenance: {'origin': 'custom', 'origin_path': '~/.codex/skills/github-repo-car
 11. **提交并推送。** 仅在隐私关口检查通过后才进行 Commit 提交。然后创建或关联 GitHub 仓库，执行 Push 推送，并验证远端状态。
 12. **设置元数据。** 检查描述 (description)、主题标签 (topics)、主页 (homepage)、可见性 (visibility) 和默认分支 (default branch)。
 13. **创建 Release 发布。** 创建 Tag 标签和 GitHub Release；验证分支和 Tag 的 CI 状态。
-14. **更新入口与展示面。** 从组织主页、`llms.txt`、中央注册表、本地模块索引以及生态系统 README 中进行链接关联。**发布 ⇒ 组织主页（T-20260926-796851315）：** 若仓库带有 Banner，需机械化检查它是否已出现在组织主页（`<org>/.github/profile/README.md`）上 —— `python org_profile_gate.py --org <org>`（`.AI/.SKILLS/testing/`）。若缺失，脚本会生成一段可直接粘贴的 Markdown 片段。
-    **为自己的仓库加星（T-20260926-299328659）：** 发布后维护会检查该账号是否已给自己的每个公开仓库加星，若未加星则加星 —— 通过你自己的 GitHub 维护工具执行（如果有的话；路径与调用方式来自本地配置，例如 `--self-star` 标志：不带仓库参数时对所有已配置组织执行补漏运行，带参数时在本次发布后对单个仓库执行）。绝不自动取消加星。
+14. **更新入口与展示面。** 从组织主页、`llms.txt`、中央注册表、本地模块索引以及生态系统 README 中进行链接关联。**发布 ⇒ 组织主页：** 若仓库带有 Banner，需机械化检查它是否已出现在组织主页（`<org>/.github/profile/README.md`）上 —— `python org_profile_gate.py --org <org>`（`testing/`）。若缺失，脚本会生成一段可直接粘贴的 Markdown 片段。
+    **为自己的仓库加星：** 发布后维护会检查该账号是否已给自己的每个公开仓库加星，若未加星则加星 —— 通过你自己的 GitHub 维护工具执行（如果有的话；路径与调用方式来自本地配置，例如 `--self-star` 标志：不带仓库参数时对所有已配置组织执行补漏运行，带参数时在本次发布后对单个仓库执行）。绝不自动取消加星。
     **星标关注者（Stargazer）维护：** 关注新的星标关注者，并在其最佳项目确实达到质量标准时回赠星标 —— 如果你的 GitHub 维护工具已有互惠模块，直接使用它（对主题相关性打分并建议回赠星标/邀请/复核/跳过；以速率限制、冷却时间和 dry-run/apply/confirm 安全网执行后续操作）。若已存在则不要重建；该模块会自行记录决策。绝不自动取消关注或取消加星。
 15. **最终验证。** 检查远端 README、Release 页面、Topics 标签、CI 状态和链接。
 
@@ -68,7 +69,7 @@ rg -n "C:\\\\Us[e]rs\\\\|C:/Us[e]rs/|/c/Us[e]rs/|s[k]-[A-Za-z0-9]|gh[p]_|gh[o]_|
 
 对于公开模块，还需要记录 `RELEASE_GATE.md` 或同等检查文档：日期、检查过的命令、结果、剩余警告以及有意的例外情况。如果密钥曾被提交过，仅从 `HEAD` 中删除是不够的；必须轮换废弃该密钥。
 
-**检查关联仓库的可见性。** 路径/Token 扫描无法发现公开 README 中指向私有 GitHub 仓库的链接（参考案例 T-20260926-820252321：`ellmos-ai/ellmos-core` 是私有仓库，却在 README 的一张表格中被忽视多时未被发现）。如果仓库中存在该检查，请运行可复用脚本：
+**检查关联仓库的可见性。** 路径/Token 扫描无法发现公开 README 中指向私有 GitHub 仓库的链接（参考案例：一个私有核心仓库曾在 README 的一张表格中被忽视多时未被发现）。如果仓库中存在该检查，请运行可复用脚本：
 
 ```bash
 python testing/repo_link_visibility_gate.py --repo .
@@ -132,19 +133,19 @@ gh run list --repo ORG/REPO --limit 5
   （403/429）。已在隐私关口章节和 1.2.0 变更日志条目中更正。
 
 ### 1.3.0 (2026-09-27)
-- 扩展了步骤 14（T-20260926-299328659，用户需求）：检查/设置账号自身在其公开仓库上的加星状态，
+- 扩展了步骤 14（用户需求）：检查/设置账号自身在其公开仓库上的加星状态，
   以及星标关注者维护（关注 + 高质量回赠星标），通过你自己的 GitHub 维护工具执行（如果有的话）——
   不预设具体工具。绝不自动取消关注或取消加星。
 
 ### 1.2.0 (2026-09-26)
-- 新增隐私关口步骤（T-20260926-820252321）：检查关联 GitHub 仓库的可见性
+- 新增隐私关口步骤：检查关联 GitHub 仓库的可见性
   （`testing/repo_link_visibility_gate.py --repo .`，在网络故障/速率限制时放行，
-  在 404 及确认 `private: true` 时阻断）。参考案例：`ellmos-ai/ellmos-core`（一个私有仓库）
+  在 404 及确认 `private: true` 时阻断）。参考案例：一个私有核心仓库
   曾在 README 的一张表格中被忽视多时未被发现。
 
 ### 1.1.0 (2026-09-26)
-- 新增"发布 ⇒ 组织主页"步骤（T-20260926-796851315）：带 Banner 的仓库必须对照其组织主页 README
-  （`<org>/.github/profile/README.md`）进行检查，通过 `.AI/.SKILLS/testing/org_profile_gate.py`
+- 新增"发布 ⇒ 组织主页"步骤：带 Banner 的仓库必须对照其组织主页 README
+  （`<org>/.github/profile/README.md`）进行检查，通过 `testing/org_profile_gate.py`
   机械化完成，而非依赖记忆。起因：zombie-killer-tray 的 Banner 在发布后一直未出现在
   dev-bricks 组织主页上。
 

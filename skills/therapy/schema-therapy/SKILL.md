@@ -1,13 +1,11 @@
 ---
 name: schema-therapy
-version: 1.0.0
+version: 1.0.1
 type: skill
 author: Lukas Geiger
 created: 2026-03-15
-updated: 2026-03-15
-description: >
-  Grundlagen der Schematherapie nach Jeffrey Young: Schemata, Modi, Inneres-Kind-Konzept und Bewältigungsstile — psychoedukativ vermittelt.
-
+updated: 2026-11-22
+description: "Verwenden, wenn tief sitzende emotionale Schemata, Persönlichkeitsmodi oder wiederkehrende Lebensfallen reflektiert werden sollen (z. B. 'Schematherapie Modi verstehen', 'Inneres Kind heilen', 'Lebensfallen erkennen', /schema-therapy). Vermittelt Youngs Schematherapie: 18 Schemata, Modi (Verletzliches/Wütendes Kind, Strafender Modus, Gesunder Erwachsener) und Bewältigungsstile. NICHT verwenden für rein kurzfristige Verhaltensaktivierung (dafür behavioral-activation)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -31,6 +29,7 @@ provenance:
   last_sync_to_origin: null
   local_changes_since_sync: true
 ---
+
 
 <img src="banner.png" width="100%" alt="schema-therapy banner">
 
@@ -230,3 +229,8 @@ Schreibe einen kurzen Brief an dein jüngeres Ich:
 
 *Portiert aus BACH v3.8.0 | Standalone-Version*
 *Quellen: Young et al. (2003), Giesen-Bloo et al. (2006), Roediger (2011) — Keine professionelle Therapie*
+
+## Changelog
+
+### 1.0.1 (2026-11-22)
+- Sprachhinweis korrigiert

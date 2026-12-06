@@ -5,7 +5,7 @@ README-Teil: verhindert, dass lokalisierte Übersichtsseiten versehentlich
 die deutsche Primärdatei statt einer vorhandenen Übersetzung verlinken. Fehlt
 eine Übersetzung, gilt die deutsche SKILL.md als dokumentierter Rückfall.
 
-SKILL*.md-Teil (T-20260927-518399776, PR #48 Review): PR #48 verlinkte in
+SKILL*.md-Teil (PR #48 Review): PR #48 verlinkte in
 `wayfinding-routing` per `../likelihood-routing/SKILL.md` auf einen Skill,
 der als `visibility: private-only` markiert und nicht in diesem Repo
 getrackt ist -- ein toter Link auf einen privaten Skill in einem
@@ -138,7 +138,7 @@ SKILL_LINK_BASELINE = Path(__file__).with_name("skill_link_baseline.json")
 def _load_skill_link_baseline() -> frozenset[tuple[str, str]]:
     """(datei, aufgeloestes-ziel)-Paare, die bewusst (noch) nicht gefixt sind.
 
-    T-20260927-518399776 (PR #48 Folgeticket): der erste Lauf dieses Checks
+    Nachtrag (PR #48 Folgeticket): der erste Lauf dieses Checks
     gegen den echten Baum fand 434 Verstoesse, uebersaettigt von EINEM
     systemischen Vorbestand -- Sprach-Unterordner-Kopien (`EN/SKILL.md` etc.),
     deren relative Links (`banner.png`, `../anderer-skill/SKILL.en.md`) nicht

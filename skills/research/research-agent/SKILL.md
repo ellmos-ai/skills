@@ -1,12 +1,11 @@
 ---
 name: research-agent
-version: 0.2.0
+version: 0.2.1
 type: tool
 author: BACH Team
 created: 2026-02-21
-updated: 2026-08-22
-description: Project-first Research pipeline with live gates, source/PDF evidence, claim boundaries, compute and publication controls; includes an optional PubMed/arXiv standard-library helper.
-
+updated: 2026-11-22
+description: "Verwenden, wenn wissenschaftliche Forschungsprojekte strukturiert durchgeführt, Quellen erhoben oder Claims validiert werden sollen (z. B. 'Forschungsstand erheben', 'Paper recherchieren', 'Quellen und Claims prüfen', /research-agent). Führt eine projektzentrierte Forschungspipeline mit Live-Gates, PDF-Evidenz, Claim-Grenzen und Publikationskontrollen aus. NICHT verwenden für formlose Websuchen ohne wissenschaftlichen Evidenzanspruch."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -20,15 +19,16 @@ dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
 provenance: {'origin': 'bach', 'origin_path': 'MODULAR_AGENTS/ResearchAgent', 'origin_version': '0.1.0', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-03-12', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
 
+
+
 <img src="banner.png" width="100%" alt="research-agent banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Documento Oficial en Deutsch.
-
+> Deutsche Originalfassung. Weitere Sprachen: [EN](SKILL.en.md) · [FR](SKILL.fr.md) · [ES](SKILL.es.md) · [JA](SKILL.ja.md) · [RU](SKILL.ru.md) · [ZH](SKILL.zh.md)
 
 # Research Agent (Deutsch)
 
 Diese Fassung ist der zentrale Paketursprung. Innerhalb von
-`<OneDrive>/.TOPICS/.RESEARCH` gilt die aktuelle Projekt- und
+`<PROJECTS_DIR>/.RESEARCH` gilt die aktuelle Projekt- und
 Research-Pipeline als Autorität; der mitgelieferte PubMed/arXiv-Code ist nur
 ein optionales Recherchewerkzeug.
 
@@ -57,7 +57,7 @@ Bibliografiedateien zu lesen. Bei Widersprüchen gilt fail-closed.
   Entscheidungen, gegebenenfalls Fable-Plan, Locks, Konfliktkopien und
   Livezustand prüfen.
 - BACH/BYUM-Holds und Ablauf ausschließlich mit `fc_get_time` belegen.
-- In OneDrive FileCommander für Navigation, Reads, Metadaten, Checksums,
+- Im Cloud-Ordner FileCommander für Navigation, Reads, Metadaten, Checksums,
   Cloud-Locks und Ausführung verwenden. Vor Writes eng locken, fremde Locks
   und Änderungen bewahren, am Ende nur den eigenen Lock entfernen.
 - Produkt-/Fachentscheidungen, Cooldowns, fehlende kanonische Klone,
@@ -173,9 +173,12 @@ agent = ResearchAgent(use_bach=True)  # Optional BACH integration
 
 ## Änderungsprotokoll
 
+### 0.2.1 (2026-11-22)
+- Sprachhinweis korrigiert
+
 ### 0.2.0 (2026-08-22)
 - Projekt- und Pipeline-Autorität vor generischen Suchskripten verankert
-- Live-Gates, OneDrive-/Lock-Regeln und Current-Pointer aufgenommen
+- Live-Gates, Cloud-/Lock-Regeln und Current-Pointer aufgenommen
 - Primärquellen-/PDF-Nachweise, Claim-Grenzen und bilinguale Prüfungen ergänzt
 - Compute-, Upload-, Register- und Closeout-Gates fail-closed festgeschrieben
 

@@ -1,12 +1,11 @@
 ---
 name: piggyback-hosting
-version: 1.0.0
+version: 1.1.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-08-02
-updated: 2026-08-07
-description: Hosting pattern for turning a locally-built application (own database, own API key, in-process state) into a safely hosted one without building user management. Core move — the host stores nothing, the visitor's browser stores everything — so per-visitor accounts, access checks and deletion deadlines become moot instead of needing to be solved. Use when a locally-built app is about to be hosted for multiple visitors, when asked to "make this hostable without a login", "avoid building user accounts", "shrink the privacy policy for a hosted tool", "who is the data controller if we store nothing", or when choosing/implementing a server mode (`local`, `huckepack-gift`, `huckepack-only-host`, `pay-membership`). Ships a data-flow-plan template, a privacy-notice template, and a first-look legal assessment (GDPR/TDDDG/UWG, German) as references.
-
+updated: 2026-11-27
+description: "Use when a locally-built app is about to be hosted for multiple visitors, when asked to \"make this hostable without a login\", \"avoid building user accounts\", \"shrink the privacy policy for a hosted tool\", \"who is the data controller if we store nothing\", or when choosing/implementing a server mode (`local`, `huckepack-gift`, `huckepack-only-host`, `pay-membership`). Hosting pattern for turning a locally-built application (own database, own API key, in-process state) into a safely hosted one without building user management. Core move — the host stores nothing, the visitor's browser stores everything — so per-visitor accounts, access checks and deletion deadlines become moot instead of needing to be solved. Ships a data-flow-plan template, a privacy-notice template, and a first-look legal assessment (GDPR/TDDDG/UWG, German) as references."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -173,8 +172,10 @@ pattern.
    `references/RECHT.md`'s recommendations as a checklist, not as clearance —
    involve a lawyer before the first public run.
 
-## References
+## References & Configuration
 
+- `piggyback-config.json` — externalized server modes (`local`, `huckepack-gift`, `huckepack-only-host`, `pay-membership` stub), browser storage tiers, and security/GDPR invariants.
+- `templates/deployment-audit.template.md` — concise deployment audit checklist covering mode choice, key masking, and mandatory export/import wiring.
 - `references/DATA-FLOW-TEMPLATE.md` — template and method for a data-flow
   plan: every row needs a file:line, or it's a belief, not a finding.
 - `references/PRIVACY-TEMPLATE.md` — sample privacy notice with marked

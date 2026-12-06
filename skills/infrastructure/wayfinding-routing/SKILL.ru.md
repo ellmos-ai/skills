@@ -4,13 +4,8 @@ version: 1.0.0
 type: skill
 author: Lukas Geiger + Gemini (Antigravity)
 created: 2026-07-29
-updated: 2026-07-29
-description: >
-  Универсальный навык навигации, ориентации и аварийного восстановления для LLM.
-  Предоставляет активные эвристики ориентирования (wayfinding), автоориентации и
-  восстановления, когда агенты сталкиваются с дрейфом контекста, сбоями инструментов,
-  зацикливанием или тупиками. Включает синонимичные стратегии: survival-routing,
-  dead-reckoning, pathfinder-routing и celestial-routing.
+updated: 2026-11-09
+description: "Используйте, когда агент теряет контекст, зацикливается, сталкивается с повторяющимися ошибками инструментов или тупиком (например, 'потерян контекст', 'застрял в цикле', 'вернуть ориентацию и фокус', /wayfinding-routing). Предоставляет эвристики активного ориентирования, счисления пути и возврата к первоначальной цели. НЕ используйте для стандартного обхода папок (используйте staircase-routing)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -30,6 +25,7 @@ provenance:
   origin_version: null
   origin_repo: "github.com/ellmos-ai/skills"
 ---
+
 
 <img src="banner.png" width="100%" alt="wayfinding-routing banner">
 
@@ -89,7 +85,7 @@ provenance:
 - **Триггер:** Достигнуты лимиты выполнения, обнаружен бесконечный цикл или критическая ошибка блокировки системы.
 - **Эвристическое правило:** Выполнить последовательность аварийного завершения:
   1. Освободить все захваченные блокировки файлов и git (`python -m workflowhooker check`).
-  2. Сохранить текущее частичное состояние в `.SYNC/SURVIVAL_STATE.json` или `AUTOMATIONS-MEMORY.md`.
+  2. Сохранить текущее частичное состояние в `<SYNC_DIR>/SURVIVAL_STATE.json` или `AUTOMATIONS-MEMORY.md`.
   3. Записать инцидент в `ANTIGRAVITY-LOG.txt`.
   4. Завершить работу с понятным и практичным отчетом для пользователя или оркестратора.
 

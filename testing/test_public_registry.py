@@ -20,6 +20,12 @@ PUBLIC_FIELDS = {
     "status",
     "description",
     "languages",
+    "localizations",
+}
+OPTIONAL_THIRD_PARTY_FIELDS = {
+    "third_party",
+    "upstream",
+    "license",
 }
 PRIVATE_FIELDS = {
     "ownership",
@@ -88,7 +94,7 @@ class PublicRegistryTests(unittest.TestCase):
         self.assertEqual(mismatches, [])
 
     def test_registry_descriptions_have_no_corrupted_escapes(self) -> None:
-        """T-20260927-518399776 (skills#46 review, blocker 2): a naive quote
+        """Review fix (skills#46 review, blocker 2): a naive quote
         strip left YAML double-quoted escapes (`\\"`) untouched, and the next
         json.dumps() doubled them into `\\\\"` -- corrupting 7 descriptions
         (game-design, rbx-dev, rbx-studio, rojo, skill-explorer, law-checker,
@@ -140,7 +146,13 @@ class PublicRegistryTests(unittest.TestCase):
 
     def test_components_expose_only_public_discovery_fields(self) -> None:
         for component in self.registry["components"]:
-            self.assertEqual(PUBLIC_FIELDS, set(component))
+            if component.get("third_party") is True:
+                self.assertTrue(PUBLIC_FIELDS.issubset(component))
+                self.assertTrue(
+                    set(component).issubset(PUBLIC_FIELDS | OPTIONAL_THIRD_PARTY_FIELDS)
+                )
+            else:
+                self.assertEqual(PUBLIC_FIELDS, set(component))
             self.assertTrue(PRIVATE_FIELDS.isdisjoint(component))
 
     def test_versioned_source_manifest_matches_active_authority(self) -> None:
@@ -411,6 +423,66 @@ class PublicRegistryTests(unittest.TestCase):
                 ),
             ):
                 self.assertEqual(1, registry_builder.main())
+
+    def test_read_frontmatter_reads_metadata_with_priority_and_top_level_fallback(self) -> None:
+        with tempfile.TemporaryDirectory(dir=REPOSITORY_ROOT) as temporary:
+            root = Path(temporary)
+            new_skill = root / "skills" / "dev" / "new-fmt" / "SKILL.md"
+            new_skill.parent.mkdir(parents=True)
+            new_skill.write_text(
+                "---\n"
+                "name: new-fmt\n"
+                'description: "Use when testing metadata registry."\n'
+                "license: MIT\n"
+                "metadata:\n"
+                "  type: protocol\n"
+                "  version: 2.3.4\n"
+                "  status: stable\n"
+                "  language: de\n"
+                "  visibility: public\n"
+                "  author: Lukas Geiger\n"
+                "---\n",
+                encoding="utf-8",
+            )
+            mixed_skill = root / "skills" / "dev" / "mixed-fmt" / "SKILL.md"
+            mixed_skill.parent.mkdir(parents=True)
+            mixed_skill.write_text(
+                "---\n"
+                "name: mixed-fmt\n"
+                'description: "Use when both formats exist."\n'
+                "version: 1.0.0\n"
+                "status: active\n"
+                "language: de\n"
+                "visibility: private-only\n"
+                "metadata:\n"
+                "  version: 3.0.0\n"
+                "  status: stable\n"
+                "  visibility: public\n"
+                "---\n",
+                encoding="utf-8",
+            )
+
+            parsed_new = read_frontmatter(new_skill)
+            self.assertEqual("protocol", parsed_new.get("type"))
+            self.assertEqual("2.3.4", parsed_new.get("version"))
+            self.assertEqual("stable", parsed_new.get("status"))
+            self.assertEqual("de", parsed_new.get("language"))
+            self.assertEqual("public", parsed_new.get("visibility"))
+
+            parsed_mixed = read_frontmatter(mixed_skill)
+            self.assertEqual("3.0.0", parsed_mixed.get("version"))
+            self.assertEqual("stable", parsed_mixed.get("status"))
+            self.assertEqual("public", parsed_mixed.get("visibility"))
+            self.assertEqual("de", parsed_mixed.get("language"))
+
+            registry = build_registry(
+                ["skills/dev/new-fmt/SKILL.md", "skills/dev/mixed-fmt/SKILL.md"],
+                repository_root=root,
+            )
+            by_name = {c["name"]: c for c in registry["components"]}
+            self.assertEqual("2.3.4", by_name["new-fmt"]["version"])
+            self.assertEqual("protocol", by_name["new-fmt"]["type"])
+            self.assertEqual("3.0.0", by_name["mixed-fmt"]["version"])
 
     @staticmethod
     def _write_example_skill(root: Path, name: str) -> Path:

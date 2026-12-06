@@ -1,11 +1,11 @@
 ---
 name: orchestrator
-version: 1.4.0
+version: 1.5.0
 type: protocol
 author: Claude + Codex
 created: 2026-06-17
-updated: 2026-10-11
-description: Providerneutrales Protokoll zum Zerlegen komplexer Aufgaben, zum Beauftragen unabhängiger Worker und zur evidenzbasierten Abnahme ihrer Ergebnisse.
+updated: 2026-11-27
+description: "Verwenden, wenn eine komplexe Gesamtaufgabe in parallele oder sequenzielle Teilaufgaben für Subagenten zerlegt und evidenzbasiert abgenommen werden soll (z. B. 'Aufgabe orchestrieren', 'Subagenten koordinieren', 'Teilaufgaben delegieren', /orchestrator). Plant Arbeitspakete, beauftragt unabhängige Worker und validiert deren Arbeitsergebnisse anhand klarer Qualitätskriterien. NICHT verwenden für triviale Aufgaben, die ein einzelner Prompt direkt löst."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -19,13 +19,10 @@ dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
 provenance: {'origin': 'custom', 'origin_path': 'local-agent-skills/orchestrator/', 'origin_version': '1.0.0', 'origin_repo': 'None', 'last_sync_from_origin': '2026-07-28', 'last_sync_to_origin': 'None', 'local_changes_since_sync': True}
 ---
 
+
 <img src="banner.png" width="100%" alt="orchestrator banner">
 
-> **Deutsch** — Offizielle Deutsch-Version / Documento Oficial en Deutsch.
-
-
-> **English Translation** — Official English version of `orchestrator`.
-
+> Deutsche Originalfassung. Weitere Sprachen: [EN](SKILL.en.md) · [FR](SKILL.fr.md) · [ES](SKILL.es.md) · [JA](SKILL.ja.md) · [RU](SKILL.ru.md) · [ZH](SKILL.zh.md)
 
 # Orchestrator (Deutsch)
 
@@ -157,10 +154,11 @@ Erst danach gilt ein Arbeitspaket als abgeschlossen.
 ## Ressourcenprofil
 
 Der Skill funktioniert vollständig ohne Konfiguration. Ohne `profiles.json`
-und `config.json` im Skill-Ordner gilt exakt das hier dokumentierte
-Sparprofil: höchstens 1-2 parallele Worker, ein zweiter Slot nur bei
+und `config.json` im Skill-Ordner gelten die kanonischen Schema-Defaults aus
+`orchestrator-defaults.json` (Sparprofil: höchstens 1-2 parallele Worker, ein zweiter Slot nur bei
 unabhängigem Nutzen, ein kleineres Modell wenn ein Auftragsvertrag gut
-vorbereitet ist. Diese Regel ändert sich durch das Vorhandensein der Dateien
+vorbereitet ist). Für Verträge und Übergaben stehen zudem [templates/worker-contract.template.md](templates/worker-contract.template.md)
+und [templates/handover-report.template.md](templates/handover-report.template.md) bereit. Diese Regel ändert sich durch das Vorhandensein der Dateien
 nicht — sie macht sie nur explizit einstellbar.
 
 Beide Dateien sind eine OPTIONALE, nutzereigene Anpassungsschicht. Modellnamen
@@ -190,7 +188,7 @@ Mitgelieferte Profile: `solo` (1 Worker), `spar` (2 Worker, Default), `burst`
 
 ### Betriebsmodus (drei explizite Modi) und Teammate-Modell-Whitelist
 
-Ergänzung zu Ticket T-20260824-552689035: der Ressourcenprofil-Achse
+Ergänzung: der Ressourcenprofil-Achse
 (Worker-Anzahl) liegt eine zweite, vom Nutzer benannte Achse zugrunde — WIE
 stark der Hauptmodell selbst noch direkt umsetzt statt nur zu koordinieren.
 Beide Achsen sind in den mitgelieferten Profilen bereits gekoppelt, damit kein
@@ -275,7 +273,7 @@ Vorlage mit deaktivierter Automatik (`token_tracker.enabled: false`,
 Pfade `null`) — echte Pfade trägt jeder Nutzer selbst in seine lokale Kopie
 ein.
 
-Zusätzliche Quelle (Ticket T-20260824-552689035): `report_path` kann auch auf
+Zusätzliche Quelle: `report_path` kann auch auf
 die Statusline-Bridge `~/.claude/state/token_budget.json` zeigen (geschrieben
 vom Hook `token_budget_statusline.py`, Feld
 `five_hour.used_percentage`) — Format ist dort JSON statt Report-Prosa, beim
@@ -311,6 +309,13 @@ Stoppe die gesamte Delegation, wenn:
 
 ## Änderungsprotokoll
 
+### 1.5.0 (2026-11-27)
+- Kanonische Schema-Defaults in `orchestrator-defaults.json` ergänzt, ohne `config.json` oder `profiles.json` zu überschreiben.
+- Wiederverwendbare Vorlagen `templates/worker-contract.template.md` und `templates/handover-report.template.md` ergänzt.
+
+### 1.4.1 (2026-11-22)
+- Sprachhinweis korrigiert
+
 ### 1.4.0 (2026-10-11)
 - Abschnitt „Operator-Regime: denken und delegieren, nie selbst ausführen"
   ergänzt: Der Operator denkt, entscheidet, prüft und integriert, jede
@@ -330,7 +335,7 @@ Stoppe die gesamte Delegation, wenn:
   der Skill `budgetierung` regelt (Profile selbst begrenzen nur die Parallelität).
 
 ### 1.3.0 (2026-08-24)
-- Delta zu Ticket T-20260824-552689035 (Ist-Stand 1.2.0 hatte bereits
+- Delta (Ist-Stand 1.2.0 hatte bereits
   Ressourcenprofile inkl. Token-Automatik — hier nur das Delta gebaut, siehe
   Vorab-Befund im Ticket):
   - `profiles.json`: `operating_mode` + `mode_label` je Profil ergänzt — macht

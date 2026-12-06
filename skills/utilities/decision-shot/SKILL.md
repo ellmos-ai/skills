@@ -1,25 +1,11 @@
 ---
 name: decision-shot
-version: 1.2.0
+version: 1.3.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-08-24
-updated: 2026-09-18
-description: >
-  Extrem kurzes, substantielles Ausgabe-FORMAT fuer EINE Entscheidung oder
-  Entscheidungsgruppe, wenn die dahinterstehende Analyse bereits existiert (im
-  Chat entstanden, aus `decide`, aus `decision-briefing`, aus einem Ticket
-  oder Dokument): Kontext in 2-3 Zeilen, Pro/Contra je Option als Stichpunkte
-  im paveman/caveman-reduzierten Stil, Talking Points, eine begruendete
-  Empfehlung, und ein Pfad/Link zur Vollanalyse zum Komplett-Nachlesen. Nutze
-  diesen Skill bei "gib mir das kurz mit Pro Contra und Empfehlung", "executive
-  summary zur Entscheidung", "kurzkontext zu <Thema>", "fass die Entscheidung
-  X in einer Kurzform zusammen", /decision-shot, oder wenn ein Ergebnis an
-  jemanden weitergereicht werden soll, der nur die Essenz braucht, nicht die
-  volle Herleitung. NICHT nutzen, um viele offene Entscheidungen zu SAMMELN
-  und per Buchstabe abzufragen -- das macht decision-briefing; NICHT nutzen,
-  um eine Entscheidung erst zu ANALYSIEREN -- das macht decide. decision-shot
-  setzt eine fertige Analyse voraus und komprimiert nur deren Praesentation.
+updated: 2026-11-27
+description: "Verwenden, wenn eine bereits analysierte Entscheidung extrem kompakt und substanziell aufbereitet werden soll (z. B. 'gib mir das kurz mit Pro Contra und Empfehlung', 'executive summary zur Entscheidung', 'fass die Entscheidung X in einer Kurzform zusammen', /decision-shot). Liefert Kontext in 2-3 Zeilen, stichpunktartige Pro/Contra-Punkte im reduzierten Stil, Talking Points, eine begründete Empfehlung und den Beleglink zur Vollanalyse. NICHT verwenden zum Sammeln offener Entscheidungen (dafür decision-briefing) oder zur Erstanalyse einer Frage (dafür decide)."
 visibility: public
 language: de
 standalone: true
@@ -38,8 +24,9 @@ dependencies:
 
 provenance:
   origin: "custom"
-  decision_ref: "T-20260824-673115956 (Ticket-Master, User-Auftrag 2026-08-24)"
+  decision_ref: "User-Auftrag 2026-08-24"
 ---
+
 
 <img src="banner.png" width="100%" alt="decision-shot banner">
 
@@ -155,14 +142,14 @@ READMEs und Altdateien werden nicht pauschal gestempelt oder nachgestempelt.
 ## Wo laeuft der naechtliche Backup-Job?
 
 **Kontext:** Ich beobachte wiederholte Ausfälle auf dem Laptop, weil das Gerät nachts
-schläft. Ich schlage vor, den Job auf den Mac Studio umzuziehen, der rund um die Uhr läuft.
+schläft. Ich schlage vor, den Job auf einen Always-on-Server umzuziehen, der rund um die Uhr läuft.
 
 **Laptop (Status quo)**
 + Keine Netzwerkabhaengigkeit
 - Job faellt regelmaessig aus, wenn das Geraet schlaeft
 - Kein zentraler Log-Ueberblick
 
-**Mac Studio**
+**Always-on-Server**
 + Laeuft 24/7, keine Ausfaelle durch Schlafmodus
 + Zentrale Logs an einem Ort
 - Braucht funktionierendes Tailscale/SSH als Voraussetzung
@@ -171,16 +158,23 @@ schläft. Ich schlage vor, den Job auf den Mac Studio umzuziehen, der rund um di
 - "Der Ausfall ist kein Bug im Skript, sondern eine Standortfrage."
 - "Tailscale laeuft schon fuer andere Jobs stabil -- kein neues Risiko."
 
-**Empfehlung:** Mac Studio -- einzige Option ohne den bekannten Schlafmodus-
+**Empfehlung:** Always-on-Server -- einzige Option ohne den bekannten Schlafmodus-
 Ausfall, und die Abhaengigkeit (Tailscale) ist bereits im Betrieb bewaehrt.
 
-**Vollanalyse:** `.SYNC/MAC_STUDIO_COMPUTE_HANDOFF.md`, Abschnitt "Backup-Jobs" (Ticket T-20260620-42)
+**Vollanalyse:** interner Compute-Übergabebericht, Abschnitt "Backup-Jobs"
 ```
+
+## Konfiguration & Vorlage (`shot-config.json`, `templates/`)
+
+Budgets, Stilregeln und Standardformat sind nutzerneutral in [shot-config.json](shot-config.json) ausgelagert (`context_max_lines: 3`, `option_bullets_max: 4`, `talking_points_max: 3`, `recommendation_sentences: 1`). Die kompakte Fünf-Teile-Struktur liegt zusätzlich als wiederverwendbare Vorlage unter [templates/decision-shot.template.md](templates/decision-shot.template.md).
 
 ## Changelog
 
+### 1.3.0 (2026-11-27)
+- Budgets, Stilparameter und Ausgabedefinitionen in `shot-config.json` ausgelagert sowie kompakte Markdown-Vorlage `templates/decision-shot.template.md` ergänzt.
+
 ### 1.2.0 (2026-09-18)
-- Stilregel für verständliche Entscheidungstexte verankert (T-20260913-883789445, Nutzeranweisung 2026-09-13):
+- Stilregel für verständliche Entscheidungstexte verankert (Nutzeranweisung 2026-09-13):
   - Keine Ticketnummern, D-Kennungen oder internen Pfade im sichtbaren Text (Titel, Kontext, Talking Points).
   - Kontext und Empfehlung in natürlicher Alltagssprache in Ich-Form.
   - Technische Ticket- und Pfadreferenzen strikt auf die abschließende Vollanalyse-Zeile begrenzt.

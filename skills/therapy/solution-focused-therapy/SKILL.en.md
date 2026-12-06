@@ -1,12 +1,11 @@
 ---
 name: solution-focused-therapy
-version: 1.0.0
+version: 1.0.1
 type: skill
 author: Lukas Geiger
 created: 2026-03-15
-updated: 2026-03-15
-description: "Solution-Focused Brief Therapy according to de Shazer and Berg: Miracle question, exception exploration, scaling, resource activation."
-
+updated: 2026-11-22
+description: "Use when shifting focus rapidly from problem causes to workable solutions and existing strengths (e.g. 'miracle question', 'explore exceptions to problems', 'scaling progress', /solution-focused-therapy). Applies Steve de Shazer and Insoo Kim Berg's solution-focused brief therapy tools: miracle question, scaling, and exception hunting. Do NOT use for analyzing deep historical origins."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -19,10 +18,10 @@ dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
 provenance: {'origin': 'bach', 'origin_path': 'system/skills/therapie/loesungsfokussierte_therapie.md', 'origin_version': '1.0.0', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-03-15', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
 
+
 <img src="banner.png" width="100%" alt="solution-focused-therapy banner">
 
-> **English** — Offizielle English-Version / Documento Oficial en English.
-
+> **English** — Official English version of `solution-focused-therapy`.
 
 # Solution-Focused Therapy (English)
 

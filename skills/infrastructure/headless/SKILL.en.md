@@ -115,7 +115,7 @@ Nächster sinnvoller Schritt:
 ## Changelog
 
 ### 1.1.1 (2026-09-01)
-- Frontmatter completed per house convention (T-20260830-412369231); content unchanged.
+- Frontmatter completed per house convention; content unchanged.
 
 ### 1.1.0 (2026-07-28)
 - Removed personal avatar, path, command, and provider bindings.

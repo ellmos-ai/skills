@@ -17,11 +17,40 @@ type: skill                         # skill | agent | expert | service | protoco
 author: Name                        # Ersteller (Person oder KI-Partner)
 created: 2026-03-12                 # Erstelldatum (ISO 8601)
 updated: 2026-03-12                 # Letzte Aenderung (ISO 8601)
-description: >
-  Kurze Beschreibung der Faehigkeit.
+description: "Verwenden, wenn ... (Ausloeser zuerst, siehe unten). Tut ... NICHT verwenden fuer ... (anderer-skill)."
 visibility: public                  # public | public potential | private profile | private-only
 ---
 ```
+
+### `description` -- Beschreibung = Ausloeser, nicht Inhaltsangabe [2026-11-06]
+
+Ausgewaehlt wird ein Skill **nur ueber `description`**. Der Rumpf der SKILL.md -- auch ein Abschnitt
+„Trigger words: …“ -- ist fuer die Auswahl unsichtbar; er wird erst gelesen, wenn der Skill schon gewaehlt ist.
+Eine Beschreibung, die nur sagt, WAS ein Skill ist („Structured decision making: Pro/Con matrix, …“), fuehrt
+dazu, dass er nie aufgerufen wird.
+
+1. **Das WANN steht vorn:** „Use when/for …“ bzw. „Verwenden, wenn …“, dann was der Skill tut. Der Ausloeser
+   (mit 2-3 Beispielphrasen) steht in den **ersten 250 Zeichen** -- die Skill-Liste kuerzt jeden Eintrag
+   (`skillListingMaxDescChars`, hier 300, Standard 1536) und laesst bei Ueberlauf des Gesamtbudgets
+   (`skillListingBudgetFraction`) **ganze Beschreibungen weg**, zuerst die der am seltensten aufgerufenen Skills
+   (code.claude.com/docs/en/skills, Abschnitt „Skill descriptions are cut short“). Ein Skill ohne Beschreibung in
+   der Liste wird kaum noch gewaehlt und damit noch seltener aufgerufen.
+2. **Typische Formulierungen** der Nutzerin oder des Nutzers in einfachen Anfuehrungszeichen und der
+   Slash-Befehl (`/decide`).
+3. **Abgrenzung** zu Nachbarskills: „Do NOT use for … (anderer-skill)“.
+4. **Draengend, wo Claude sonst selbst loslegt:** Bei Aufgaben, die Claude fuer sein Kerngeschaeft haelt
+   (Bugs beheben, entscheiden), „for ANY …, before changing code, even if the cause seems obvious“. Das
+   offizielle `skill-creator`-Plugin empfiehlt dasselbe („a little bit pushy“, Claude „undertriggers“).
+5. **Doppelte Anfuehrungszeichen** um den YAML-Wert; der unabhaengige Leser in
+   `testing/skill_frontmatter_gate.py` dekodiert keine einfach gequoteten Skalare. Hoechstens 1024 Zeichen.
+6. **Alle Sprachfassungen** bekommen dieselbe Beschreibung in ihrer Sprache.
+
+**Belegt** mit `claude plugin eval` (Sonnet, je 3 Laeufe mit/ohne Plugin, skills#92): `decide` wurde mit reiner
+Inhaltsangabe 0/3-mal aufgerufen, mit Ausloeser 3/3 (Δ +1,00); `bugfix-protocol` 2/6 im ersten Entwurf, 4/4 mit
+der draengenden Fassung (Δ +0,56). **Messen an einem echten Fall** (Zielkonflikt, Ursache weit vom Symptom),
+nicht an einer trivialen Frage -- bei offensichtlichen Aufgaben ruft Claude keinen Skill auf, und das ist richtig.
+`testing/skill_frontmatter_gate.py` nennt Skills ohne erkennbaren Ausloeser als Hinweis (blockiert nicht) und
+ebenso Skills, deren Ausloeser erst nach den ersten 250 Zeichen steht (`skills_ausloeser_zu_spaet`).
 
 ### `visibility` -- wie weit darf der Skill nach aussen?
 
@@ -82,7 +111,7 @@ Details, Lizenz-Allow-Liste und der Umgang mit Treffern des Content-Scans:
 `skills/third-party/README.md`.
 
 Fremdmaterial, das wir nur **nutzen und gut finden**, gehoert nicht hierher,
-sondern nach `skills/_reference/` (gitignored, lebt in der OneDrive-Bibliothek).
+sondern nach `skills/_reference/` (gitignored, lebt in der privaten Bibliothek).
 Etwas zu benutzen und etwas weiterzugeben sind verschiedene Fragen; nur die
 zweite braucht eine Erlaubnis.
 
@@ -180,10 +209,10 @@ BACH (Quelle)  ──export──>  .SKILLS (Bibliothek)  ──publish──>  
 
 ## Private Forks und Branch-Metadaten (ohne History-Rewrite)
 
-> Modell aus T-20260830-577766355 (Nachfolger von T-20260730-02, Nutzerentscheid B:
+> Modell (Nachfolger eines früheren Entscheids, Nutzerentscheid B:
 > kein History-Rewrite/Force-Push). Private Varianten oeffentlicher Skills leben NIE
-> in diesem Repository, sondern im lokalen No-Push-Maintainer-Stand
-> (`skills-maintainer-private`, Remote `no_push://private-content`).
+> in diesem Repository, sondern in einem separaten, nicht oeffentlichen
+> Maintainer-Repository.
 
 **Drei Variant-Arten** (kontrollierte Werte fuer `variant_kind`):
 
@@ -348,6 +377,21 @@ language: de            # de, en, es, zh, ja, ru, fr, hi, ar, bn, pt, multi
 
 ### Umsetzungsmodelle
 
+**Discovery-Vertrag (2026-11-02):** Pro Skill-Familie gibt es genau einen
+installierbaren Einstieg `SKILL.md`. Übersetzungen verwenden das bestehende flache
+Format `SKILL.<code>.md`, denselben technischen `name` und einen sprechenden
+nativen H1-Titel. Sprachcodes wie `en`, `zh` oder `zn` sind keine Skill-Namen.
+Die öffentliche Registry gruppiert benannte Fassungen unter `localizations`;
+dieses additive Feld ist unsere Erweiterung, kein allgemeiner Agent-Skills-Standard.
+Marker-Stubs ohne vollständige Metadaten werden darin nicht beworben.
+
+Alte Sprachordner-Einstiege werden in `README.md` umbenannt und bytegenau als
+abweichende Altstände erhalten. Sie sind keine zusätzlichen installierbaren
+Skills und keine geprüften Synonyme der flachen Fassung. CI verhindert neue
+aktive Sprachordner-Einstiege und neue Metadatenlücken. Konzept, Recherche,
+Migrationsvorschau und Grenzen fremder Crawler:
+[MULTILINGUAL-DISCOVERY.md](MULTILINGUAL-DISCOVERY.md).
+
 | Modell | Struktur | Wann verwenden |
 |--------|----------|----------------|
 | **Einsprachig** | `SKILL.md` (eine Sprache) | Standard, einfachste Variante |
@@ -423,7 +467,7 @@ still einen falschen Katalog: Ein dort veraltetes `SKILL.md` ohne `visibility`
 lässt einen öffentlichen Skill fail-closed herausfallen. Der Generator
 verweigert das Schreiben darum außerhalb eines Git-Checkouts; `--check` bleibt
 dort erlaubt und meldet den Rückstand als „stale". Gespiegelte Kopien (etwa die
-OneDrive-Bibliothek) bekommen den Katalog aus dem Klon, sie bauen ihn nicht neu.
+private Bibliothek) bekommen den Katalog aus dem Klon, sie bauen ihn nicht neu.
 
 `python build_skills_map.py` erzeugt daraus die öffentliche `SKILLS-MAP.md`.
 

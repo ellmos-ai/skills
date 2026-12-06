@@ -1,12 +1,11 @@
 ---
 name: dev-cycle
-version: 1.1.0
+version: 1.3.0
 type: protocol
 author: Lukas Geiger
 created: 2026-03-12
-updated: 2026-06-13
-description: "8-phase development cycle: Feature requests, current state, functional planning, frontend, backend planning, backend code, tests, use cases. Iterative framework for systematic software development."
-
+updated: 2026-11-27
+description: "Use when implementing software features through an iterative, structured 8-phase development cycle (e.g. 'develop feature systematically', 'start development cycle', '8-phase engineering', /dev-cycle). Guides engineering teams through requirements, current state, functional specs, frontend, backend, and testing. Do NOT use for small isolated bug fixes (use bugfix-protocol)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -19,10 +18,10 @@ dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
 provenance: {'origin': 'bach', 'origin_path': 'system/skills/workflows/dev-zyklus.md', 'origin_version': '1.0.0', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-03-12', 'last_sync_to_origin': None, 'local_changes_since_sync': True}
 ---
 
+
 <img src="banner.png" width="100%" alt="dev-cycle banner">
 
-> **English** — Offizielle English-Version / Documento Oficial en English.
-
+> **English** — Official English version of `dev-cycle`.
 
 # Development Cycle (Dev Cycle) (English)
 
@@ -277,7 +276,19 @@ If your skill collection has a skill index, search it for further phase-specific
 
 ---
 
+## Configuration & Templates
+
+- **External Defaults:** [dev-cycle-config.json](dev-cycle-config.json) defines all 8 phases, control-loop cadences (`< 10 min` commit-to-feedback, `20 min` bugfix escalation threshold), and `B`/`O`/`E` test-type defaults.
+- **Templates:** [templates/phase-checklist.template.md](templates/phase-checklist.template.md) and [templates/use-case-test.template.md](templates/use-case-test.template.md).
+
 ## Changelog
+
+### 1.3.0 (2026-11-27)
+- Externalized phase, control-loop, and test-type parameters into `dev-cycle-config.json`.
+- Added `templates/phase-checklist.template.md` and `templates/use-case-test.template.md`.
+
+### 1.1.1 (2026-11-22)
+- Language notice corrected
 
 ### 1.1.0 (2026-06-13)
 - New "Phase-specific skills" table with references to project-onboarding, docs-analysis, pipeline-optimizer, bugfix-protocol, and bugsweep

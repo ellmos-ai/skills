@@ -102,7 +102,7 @@ Write only to the actor's own system slot or an explicitly global channel. State
 
 ### 1.1.0 (2026-09-13)
 
-- Added the per-host participation mark STATE (field `pingpong` in `agents/registry/<slot>.state.json`) and addressed CALL files `call-<from>-to-<target|all>.txt` with expiry; `pingpong_runtime.py` gained `state`, `call` and the two-stage `check` with a three-valued result. Old `pull-` names are still read during the transition. Implements T-20260830-425388998 after the user decision of 2026-09-11 (smallest cut: STATE, CALL and expiry only).
+- Added the per-host participation mark STATE (field `pingpong` in `agents/registry/<slot>.state.json`) and addressed CALL files `call-<from>-to-<target|all>.txt` with expiry; `pingpong_runtime.py` gained `state`, `call` and the two-stage `check` with a three-valued result. Old `pull-` names are still read during the transition. Implemented after the user decision of 2026-09-11 (smallest cut: STATE, CALL and expiry only).
 
 ### 1.0.1 (2026-09-09)
 

@@ -6,7 +6,7 @@ Registry-Eintrag, kein neuer Rollen-Name über die Serie hinaus.
 
 ## Primärquelle des Musters
 
-`_control-center/_TICKETS/README.md`, Abschnitt „Leitprinzip
+`<CONTROL_DIR>/_TICKETS/README.md`, Abschnitt „Leitprinzip
 (Kontext-Ökonomie)": „Der TICKET-MASTER ist ein dünner, langlebiger **Router**
 und hält seinen Kontext klein. Ausführung + Verifikation werden ausgelagert;
 Subagenten melden kompakt zurück (Hash + 1 Zeile). Für Ticket-Serien einen

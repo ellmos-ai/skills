@@ -1,13 +1,12 @@
 ---
 name: mermaid-lint
-version: 1.0.0
+version: 1.1.0
 type: tool
 author: Lukas Geiger + Claude
 created: 2026-09-20
-updated: 2026-09-20
+updated: 2026-11-27
 aliases: [mermaid, mermaid-error, diagram-render-error, unable-to-render-rich-display]
-description: Finds and fixes Mermaid diagrams that GitHub refuses to render ("Unable to render rich display"). Checks every ```mermaid block with the real Mermaid parser without a browser, then proves the result against the live GitHub page.
-
+description: "Use when linting, validating, or fixing Mermaid diagram blocks in Markdown files that fail to render on GitHub (e.g. 'lint mermaid diagrams', 'fix diagram syntax on GitHub', 'unable to render rich display', /mermaid-lint). Checks and repairs special characters, unquoted labels, and invalid arrow notations using exact parser rules. Do NOT use for general code review unrelated to diagrams."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -19,6 +18,7 @@ status: active
 visibility: public
 dependencies: {'tools': ['node', 'git'], 'services': ['GitHub'], 'protocols': [], 'python': [], 'npm': ['mermaid', 'jsdom', 'playwright-core']}
 ---
+
 
 <img src="banner.png" width="100%" alt="mermaid-lint banner">
 
@@ -128,7 +128,7 @@ identical.
    the same clone, or you check one repository nine times. On a name collision, clone
    shallow into `<org>__<repo>` and lint the fresh copy.
 4. Check locks before any change (`lock_scan.py`, `LOCK*.txt` in the clone **and** at
-   the OneDrive project path), set your own lock, remove it after the push.
+   the cloud-synced project path), set your own lock, remove it after the push.
    **Read the scope, not just the file's existence:** a `LOCK.team.*` whose
    `expires_after` has passed can be ignored; `LOCK.user.zenodo-upload.txt` blocks only
    the external Zenodo write and explicitly permits documentation changes. A
@@ -136,6 +136,10 @@ identical.
    a repository read-only and file the finding as a ticket.
 5. Fix, lint until green, commit, `git pull --rebase`, push.
 6. Readback with a negative control. Only then is it done.
+
+## Configuration & Self-Healing
+
+All scanner and browser readback settings (`ignore_dirs`, `file_extensions`, `security_level`, `env_error_patterns`, browser `channel`, `retries`, timeouts) live in [mermaid-lint-config.json](mermaid-lint-config.json) and load via the shared helper [lint_config.mjs](lint_config.mjs) (`mermaid-lint-config.json` -> `config.json` -> `--config <file.json>`). Corrupt JSON overlays automatically fall back to defaults and create `.corrupt.<ts>.bak` backups when `--repair` is passed; verified by `tests/test_mermaid_lint_config.py`.
 
 ## Setup
 

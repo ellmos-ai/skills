@@ -1,12 +1,11 @@
 ---
 name: piggyback-hosting
-version: 1.0.0
+version: 1.1.0
 type: skill
 author: Lukas Geiger + Claude
 created: 2026-08-02
-updated: 2026-08-07
-description: Hosting-Muster, um eine lokal gebaute Anwendung (eigene Datenbank, eigener API-Key, In-Process-State) sicher hostbar zu machen, ohne Nutzerverwaltung zu bauen. Kernzug — der Host speichert nichts, der Browser des Besuchers speichert alles — sodass Pro-Besucher-Accounts, Zugriffsprüfungen und Löschfristen gegenstandslos werden, statt gelöst werden zu müssen. Nutzen, wenn eine lokal gebaute App für mehrere Besucher gehostet werden soll, bei "mach das ohne Login hostbar", "keine Nutzerkonten bauen", "Datenschutzerklärung für ein gehostetes Tool verkleinern", "wer ist verantwortlich, wenn wir nichts speichern" oder beim Wählen/Implementieren eines Server-Modus (`local`, `huckepack-gift`, `huckepack-only-host`, `pay-membership`). Liefert eine Data-Flow-Plan-Vorlage, eine Datenschutz-Vorlage und eine rechtliche Ersteinschätzung (DSGVO/TDDDG/UWG, deutsch) als Referenzen.
-
+updated: 2026-11-27
+description: "Nutzen, wenn eine lokal gebaute App für mehrere Besucher gehostet werden soll, bei \"mach das ohne Login hostbar\", \"keine Nutzerkonten bauen\", \"Datenschutzerklärung für ein gehostetes Tool verkleinern\", \"wer ist verantwortlich, wenn wir nichts speichern\" oder beim Wählen/Implementieren eines Server-Modus (`local`, `huckepack-gift`, `huckepack-only-host`, `pay-membership`). Hosting-Muster, um eine lokal gebaute Anwendung (eigene Datenbank, eigener API-Key, In-Process-State) sicher hostbar zu machen, ohne Nutzerverwaltung zu bauen. Kernzug — der Host speichert nichts, der Browser des Besuchers speichert alles — sodass Pro-Besucher-Accounts, Zugriffsprüfungen und Löschfristen gegenstandslos werden, statt gelöst werden zu müssen. Liefert eine Data-Flow-Plan-Vorlage, eine Datenschutz-Vorlage und eine rechtliche Ersteinschätzung (DSGVO/TDDDG/UWG, deutsch) als Referenzen."
 standalone: true
 anthropic_compatible: true
 bach_compatible: false
@@ -182,8 +181,10 @@ nicht in ihrer Art — was zugleich die ehrlichere Aussage über das Muster ist.
    Checkliste behandeln, nicht als Freigabe — vor dem ersten öffentlichen
    Lauf einen Anwalt einbeziehen.
 
-## Referenzen
+## Referenzen & Konfiguration
 
+- `piggyback-config.json` — ausgelagerte Server-Modi (`local`, `huckepack-gift`, `huckepack-only-host`, `pay-membership`-Stub), Browser-Speicherstufen und Sicherheits-/DSGVO-Invarianten.
+- `templates/deployment-audit.template.md` — kompakte Deployment-Audit-Checkliste für Moduswahl, Key-Maskierung und Export/Import-Nachweise.
 - `references/DATA-FLOW-TEMPLATE.md` — Vorlage und Verfahren für einen
   Data-Flow-Plan: jede Zeile braucht ein file:line, sonst ist es eine
   Vermutung, kein Befund.

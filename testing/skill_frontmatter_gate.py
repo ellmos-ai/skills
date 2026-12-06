@@ -28,9 +28,8 @@ die zwei oben beschriebenen Bruchmuster. Es ist keine vollstaendige
 YAML-Engine und erkennt keine beliebige Fehlform -- fuer diesen Zweck reicht
 das nicht, war aber auch nie das Ziel.
 
-Dieses Skript ist bewusst wiederverwendbar an drei Stellen gedacht (Ticket
-T-20260927-518399776, Nutzerwunsch): (1) als CI-/Pre-Commit-Gate in diesem
-Repo, (2) als Vorabpruefung in `skill_sync.py deploy` (OneDrive-Mirror,
+Dieses Skript ist bewusst wiederverwendbar an drei Stellen gedacht (Nutzerwunsch): (1) als CI-/Pre-Commit-Gate in diesem
+Repo, (2) als Vorabpruefung in `skill_sync.py deploy` (Bibliotheks-Mirror,
 bricht das Deployment eines kaputten Skills ab statt ihn live zu schalten),
 (3) als Pruefschritt im Skill `repo-publish-check`.
 
@@ -47,7 +46,7 @@ Aufruf:
         erneut; eine Datei, die auch nach dem Fix nicht sauber ist, wird als
         Fehler gemeldet statt still "repariert".
     ... --repo <pfad>
-        Andere Wurzel als dieses Skript pruefen (z. B. der OneDrive-Mirror).
+        Andere Wurzel als dieses Skript pruefen (z. B. der Bibliotheks-Mirror).
 """
 from __future__ import annotations
 
@@ -69,6 +68,60 @@ IGNORIERTE_TEILE = {"_archive", "__pycache__"}
 
 REQUIRED_FIELDS = ("name", "description")
 BLOCK_SCALAR_VALUES = (">", "|", ">-", "|-", ">+", "|+")
+TOP_LEVEL_STANDARD_FIELDS = frozenset({"name", "description", "license", "compatibility", "allowed-tools"})
+
+# Hinweis, kein Fehler (2026-11-06): Ausgewaehlt wird ein Skill nur ueber `description`; der Rumpf ist fuer
+# die Auswahl unsichtbar. Beschreibungen, die nur sagen WAS ein Skill ist, wurden in `claude plugin eval` nie
+# aufgerufen (decide 0/3 -> 3/3, bugfix-protocol 2/6 -> 4/4 nach Umformulierung, skills#92). Grobe
+# Stichwortsuche nach einem WANN-Satz in Englisch/Deutsch; geprueft wird je Skill die englische Fassung,
+# sonst die Hauptfassung. Regel: docs/CONVENTIONS.md, Abschnitt "Beschreibung = Ausloeser".
+# ponytail: Stichwortliste statt Sprachverstaendnis; uebersieht kreative Formulierungen, genuegt als Erinnerung.
+AUSLOESER = re.compile(
+    r"\b(use (when|for|this|whenever|it|to)|when the user|when you|trigger|invoke|"
+    r"verwenden|verwende|nutzen|nutze|einsetzen|aktiviert sich|immer wenn|wenn der nutzer)\b"
+    r"|(?:^|\s)/[a-z][\w-]+",
+    re.IGNORECASE,
+)
+
+
+def skills_ohne_ausloeser(repo: Path) -> list[str]:
+    """Skill-Ordner (relativ, mit /), deren description keinen erkennbaren Ausloeser nennt."""
+    ohne = []
+    for md in gefundene_skill_dateien(repo):
+        if md.name != "SKILL.md":
+            continue
+        quelle = md.with_name("SKILL.en.md") if md.with_name("SKILL.en.md").exists() else md
+        split = split_frontmatter(quelle.read_text(encoding="utf-8", errors="replace"))
+        beschreibung = extract_scalar(split[0], "description") if split else None
+        if beschreibung and not AUSLOESER.search(beschreibung):
+            ohne.append(str(md.parent.relative_to(repo)).replace("\\", "/"))
+    return sorted(ohne)
+
+# Hinweis, kein Fehler (2026-11-15): Die Skill-Liste kuerzt jeden Eintrag (hier 300 Zeichen
+# eingestellt, Standard 1536) und laesst bei Ueberlauf ganze Beschreibungen weg, zuerst die der am seltensten
+# aufgerufenen Skills. Ein Ausloeser, der erst hinter dem Fenster steht, erreicht das Modell dann nicht. Quelle:
+# code.claude.com/docs/en/skills (Abschnitt "Skill descriptions are cut short"). Regel: docs/CONVENTIONS.md.
+AUSLOESER_FENSTER = 250
+
+
+def skills_ausloeser_zu_spaet(repo: Path, fenster: int = AUSLOESER_FENSTER) -> list[str]:
+    """Skill-Ordner, deren description einen Ausloeser nennt, aber erst NACH den ersten `fenster` Zeichen.
+
+    Skills ganz ohne Ausloeser meldet `skills_ohne_ausloeser`; hier stehen nur die uebrigen mit zu spaetem WANN.
+    """
+    zu_spaet = []
+    for md in gefundene_skill_dateien(repo):
+        if md.name != "SKILL.md":
+            continue
+        quelle = md.with_name("SKILL.en.md") if md.with_name("SKILL.en.md").exists() else md
+        split = split_frontmatter(quelle.read_text(encoding="utf-8", errors="replace"))
+        beschreibung = extract_scalar(split[0], "description") if split else None
+        if not beschreibung or not AUSLOESER.search(beschreibung):
+            continue
+        if not AUSLOESER.search(beschreibung[:fenster]):
+            zu_spaet.append(str(md.parent.relative_to(repo)).replace("\\", "/"))
+    return sorted(zu_spaet)
+
 
 TOP_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*):(.*)$")
 DESC_LINE = re.compile(r"^description:(.*)$")
@@ -190,36 +243,28 @@ def _top_level_field_presence(fm: str) -> dict[str, bool]:
     return presence
 
 
-def extract_scalar(fm: str, key: str) -> str | None:
-    """Decodes one top-level scalar's resolved value, or None if absent.
-
-    Independent of build_public_registry.py's own frontmatter reader -- used
-    by test_public_registry.py as a second-opinion cross-check so a bug
-    shared by both readers doesn't silently pass. Handles the three shapes
-    this repo actually uses: double-quoted (JSON-compatible escaping, see
-    the module docstring), a `>`/`|` (+ chomping variants) folded block, and
-    a bare unquoted scalar.
-    """
-    lines = fm.splitlines()
+def _extract_block_scalar(lines: list[str], key: str, base_indent: int = 0) -> str | None:
+    """Extract one scalar from lines at `base_indent`, supporting block/quoted/bare scalars."""
     n = len(lines)
     i = 0
     while i < n:
         line = lines[i]
-        if not line.strip() or line[0] in " \t":
+        if not line.strip() or line.lstrip().startswith("#"):
             i += 1
             continue
-        m = TOP_KEY.match(line)
-        if not m:
+        indent = len(line) - len(line.lstrip(" "))
+        if indent != base_indent:
             i += 1
             continue
-        if m.group(1) != key:
+        m = TOP_KEY.match(line.lstrip(" "))
+        if not m or m.group(1) != key:
             i += 1
             continue
         value = m.group(2).strip()
         if value in BLOCK_SCALAR_VALUES:
             body: list[str] = []
             j = i + 1
-            while j < n and (lines[j].strip() == "" or lines[j][0] in " \t"):
+            while j < n and (not lines[j].strip() or (len(lines[j]) - len(lines[j].lstrip(" "))) > base_indent):
                 if lines[j].strip():
                     body.append(lines[j].strip())
                 j += 1
@@ -229,8 +274,56 @@ def extract_scalar(fm: str, key: str) -> str | None:
                 return json.loads(value)
             except json.JSONDecodeError:
                 return value[1:-1] if value.endswith('"') else value
+        if len(value) >= 2 and value[0] == "'" and value[-1] == "'":
+            return value[1:-1].replace("''", "'")
         return value
     return None
+
+
+def _metadata_block_lines(lines: list[str]) -> tuple[list[str], int]:
+    """Return indented lines belonging to the top-level `metadata:` block and its child indent."""
+    for i, line in enumerate(lines):
+        if not line.strip() or line[0] in " \t":
+            continue
+        m = TOP_KEY.match(line)
+        if not m or m.group(1) != "metadata":
+            continue
+        if m.group(2).strip():
+            return [], 2
+        block: list[str] = []
+        child_indent: int | None = None
+        for sub in lines[i + 1 :]:
+            if not sub.strip():
+                block.append(sub)
+                continue
+            if sub[0] not in " \t":
+                break
+            if child_indent is None and not sub.lstrip().startswith("#"):
+                child_indent = len(sub) - len(sub.lstrip(" "))
+            block.append(sub)
+        return block, (child_indent if child_indent is not None else 2)
+    return [], 2
+
+
+def extract_scalar(fm: str, key: str) -> str | None:
+    """Decodes one scalar's resolved value, or None if absent.
+
+    Standard top-level fields (`name`, `description`, `license`, `compatibility`,
+    `allowed-tools`) check top-level first with `metadata:` fallback; all other
+    fields check `metadata:` first with top-level fallback.
+    """
+    lines = fm.splitlines()
+    meta_lines, meta_indent = _metadata_block_lines(lines)
+    if key in TOP_LEVEL_STANDARD_FIELDS:
+        top_val = _extract_block_scalar(lines, key, 0)
+        if top_val is not None:
+            return top_val
+        return _extract_block_scalar(meta_lines, key, meta_indent) if meta_lines else None
+    if meta_lines:
+        meta_val = _extract_block_scalar(meta_lines, key, meta_indent)
+        if meta_val is not None:
+            return meta_val
+    return _extract_block_scalar(lines, key, 0)
 
 
 def pruefe(md: Path) -> list[str]:
@@ -247,6 +340,7 @@ def pruefe(md: Path) -> list[str]:
         return struktur_befunde
 
     presence = _top_level_field_presence(fm)
+    has_meta_language = bool(extract_scalar(fm, "language"))
 
     # Uebersetzungs-/Marker-Stubs (z.B. skills/assist/dev/SKILL.fr.md: nur
     # `language: fr`, Inhalt bleibt die englische Primaerfassung mit
@@ -256,7 +350,7 @@ def pruefe(md: Path) -> list[str]:
     # dieses Gates gemessen; kein einziger echter Primaer-Skill hat `language`
     # ohne `name`. Pflichtfelder gelten deshalb nur, wenn die Datei ueberhaupt
     # einen eigenen `name`-Schluessel deklariert.
-    if "name" not in presence and "language" in presence:
+    if "name" not in presence and ("language" in presence or has_meta_language):
         return []
 
     befunde = []
@@ -373,6 +467,27 @@ def main(argv: list[str] | None = None) -> int:
     for md in dateien:
         for fehler in pruefe(md):
             befunde.append((str(md.relative_to(repo)).replace("\\", "/"), fehler))
+
+    ohne_ausloeser = skills_ohne_ausloeser(repo)
+    if ohne_ausloeser:
+        print(f"Hinweis (blockiert nicht): {len(ohne_ausloeser)} Skill(s) ohne erkennbaren Ausloeser in "
+              "`description` -- docs/CONVENTIONS.md, Abschnitt \"Beschreibung = Ausloeser\":")
+        for pfad in ohne_ausloeser[:10]:
+            print(f"  {pfad}")
+        if len(ohne_ausloeser) > 10:
+            print(f"  ... und {len(ohne_ausloeser) - 10} weitere")
+        print()
+
+    zu_spaet = skills_ausloeser_zu_spaet(repo)
+    if zu_spaet:
+        print(f"Hinweis (blockiert nicht): {len(zu_spaet)} Skill(s), deren Ausloeser erst nach den ersten "
+              f"{AUSLOESER_FENSTER} Zeichen der `description` steht -- docs/CONVENTIONS.md, Abschnitt "
+              "\"Beschreibung = Ausloeser\":")
+        for pfad in zu_spaet[:10]:
+            print(f"  {pfad}")
+        if len(zu_spaet) > 10:
+            print(f"  ... und {len(zu_spaet) - 10} weitere")
+        print()
 
     if befunde:
         print(f"FEHLER: {len(befunde)} Befund(e) in SKILL*.md-Frontmatter "

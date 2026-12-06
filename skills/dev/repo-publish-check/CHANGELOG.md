@@ -1,9 +1,25 @@
 # Changelog — repo-publish-check
 
+## 1.7.1 (2026-12-05)
+
+- Schritt 7 (Pflicht-Banner-Prüfung): Der Skill erzeugt kein Banner mehr und nennt keine
+  Erzeugungsroute. Ein fehlendes Banner wird als Befund gemeldet; der Owner stellt es bereit oder
+  entscheidet ausdrücklich, ohne Banner zu veröffentlichen. Anlass: Die Claude-Plugin-Richtlinie lehnte
+  ein Plugin ab, dessen Skill Medien mit einem KI-Modell erzeugt und als Datei zurückgibt.
+  DE und EN angepasst; ES/JA/RU/ZH enthalten Schritt 7 nicht.
+
+## 1.7.0 (2026-11-28)
+
+- Public-Gate-Standard "LLM-Installationshilfe & Kopier-Prompt" in Schritt 7 wieder
+  aufgenommen (DE und EN): maschinenlesbare Installationshilfe in `llms.txt`/`SKILL.md`/`AGENTS.md` und
+  README-Abschnitt `Mit deinem LLM installieren / Install with your LLM` mit sicherem Prompt ohne `curl|sh`.
+  Der Stand 1.7.0 vom 2026-10-31 war in einer nicht übernommenen lokalen Fassung verblieben und wurde
+  zurückgeführt (Reißverschluss-Merge mit dem späteren 1.6.0-Stand). Die übrigen Sprachfassungen (ES/JA/RU/ZH) folgen separat.
+
 ## 1.6.0 (2026-09-27)
 
-- Neuer dritter Pflichtschritt nach der Umschaltung auf public (T-20260926-299328659):
-  eigenen Stern setzen (`.GITHUBBOT` `run.py --self-star --repo <org>/<name>`, neu gebaut).
+- Neuer dritter Pflichtschritt nach der Umschaltung auf public:
+  eigenen Stern setzen (`--self-star --repo <org>/<name>` des Repo-Pflege-Bots, neu gebaut).
   Verweis auf `github-repo-care` Schritt 14, keine eigene Beschreibung — dieselbe
   Nicht-Duplizieren-Logik wie beim Org-Profil-Schritt.
 
@@ -42,15 +58,15 @@
 
 ## 1.3.0 (2026-09-26)
 
-- Neuer Pflichtschritt vor jeder Umschaltung auf public: Banner-Prüfung/-Generierung
-  (Default: agy, Ersatzweg: Codex), Datei-Verifikation auf der Platte statt der
-  Erfolgsmeldung.
+- Neuer Pflichtschritt vor jeder Umschaltung auf public: Banner-Prüfung, Datei-Verifikation
+  auf der Platte statt der Erfolgsmeldung (die damals beschriebene Banner-Erzeugung ist seit 1.7.1
+  entfernt).
 - Neuer Abschnitt für zwei Pflichtfolgen nach der Umschaltung: Banner-Vollständigkeit
   im finalen Commit verifizieren, Eintrag im Org-Profil-README per PR — Letzteres
   verweist bewusst auf `github-repo-care` Schritt 14 + `org_profile_gate.py`
-  (T-20260926-796851315, am selben Tag parallel entstanden) statt den Ablauf
+  (am selben Tag parallel entstanden) statt den Ablauf
   ein zweites Mal zu beschreiben.
-- Anlass: Nutzerauftrag 2026-09-26 (Ticket T-20260926-943955506), erste Anwendung
+- Anlass: Nutzerauftrag 2026-09-26, erste Anwendung
   auf `ellmos-ai/doc-services`.
 
 ## 1.2.0 (2026-09-05)

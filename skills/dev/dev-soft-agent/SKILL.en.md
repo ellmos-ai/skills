@@ -1,12 +1,11 @@
 ---
 name: dev-soft-agent
-version: 0.1.0
+version: 0.1.1
 type: agent
 author: BACH Team
 created: 2026-02-21
-updated: 2026-03-12
-description: Automated software development pipeline. Scans projects, prioritizes tasks, analyzes code, and orchestrates development loops. Zero dependencies (Python stdlib only).
-
+updated: 2026-11-22
+description: "Use when scanning, prioritizing, and executing autonomous software development loops on a repository (e.g. 'autonomous dev loop', 'scan project and work on backlog', 'run dev agent', /dev-soft-agent). Orchestrates project scanning, backlog prioritization, and iterative coding loops with zero external dependencies. Do NOT use for quick single-file ad-hoc edits."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -19,10 +18,10 @@ dependencies: {'tools': [], 'services': [], 'protocols': [], 'python': []}
 provenance: {'origin': 'bach', 'origin_path': 'MODULAR_AGENTS/devSoftAgent', 'origin_version': '0.1.0', 'origin_repo': 'github.com/ellmos-ai/bach', 'last_sync_from_origin': '2026-03-12', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 ---
 
+
 <img src="banner.png" width="100%" alt="dev-soft-agent banner">
 
-> **English** — Offizielle English-Version / Documento Oficial en English.
-
+> **English** — Official English version of `dev-soft-agent`.
 
 # Dev Soft Agent (English)
 
@@ -130,6 +129,9 @@ Quality policies that can be automatically checked against code:
 - **PathPolicy:** Detect and report hardcoded absolute paths
 
 ## Changelog
+
+### 0.1.1 (2026-11-22)
+- Language notice corrected
 
 ### 0.1.0 (2026-03-12)
 - Migration from MODULAR_AGENTS/devSoftAgent to skill library

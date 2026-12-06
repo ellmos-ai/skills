@@ -1,24 +1,11 @@
 ---
 name: file-collect-sort-action
-version: 1.0.0
+version: 1.0.1
 type: skill
 author: Lukas Geiger
 created: 2026-08-18
-updated: 2026-08-18
-description: >
-  Recognizes user requests of the form "always pull certain files from a
-  folder and collect them at a destination" and sets up the module
-  file-collect-sort-action (CLI fcsa) for it — a configuration-driven agent
-  that scans folders, categorizes files by template and applies staged
-  actions (move/copy/duplicate-check/delete/OCR/place-information). Use
-  this skill for sentences like "always pull <file type> from <folder> and
-  collect them in <destination>", "automatically sort folder X by ...",
-  "collect incoming files from ... into ...", "clean up this folder based
-  on rules", or "automatically move all <file type> from <folder>". ALWAYS
-  sets up a dry run first and only arms it after explicit user go-ahead;
-  deletion always stays in `_trash` mode by default.
-
-# Compatibility
+updated: 2026-11-27
+description: "Use this skill for sentences like \"always pull <file type> from <folder> and collect them in <destination>\", \"automatically sort folder X by ...\", \"collect incoming files from ... into ...\", \"clean up this folder based on rules\", or \"automatically move all <file type> from <folder>\". Recognizes user requests of the form \"always pull certain files from a folder and collect them at a destination\" and sets up the module file-collect-sort-action (CLI fcsa) for it — a configuration-driven agent that scans folders, categorizes files by template and applies staged actions (move/copy/duplicate-check/delete/OCR/place-information). ALWAYS sets up a dry run first and only arms it after explicit user go-ahead; deletion always stays in `_trash` mode by default."
 standalone: false
 anthropic_compatible: true
 bach_compatible: false
@@ -55,7 +42,7 @@ provenance:
 # File Collect Sort Action
 
 > The user has deliberately parked this module passively until a concrete
-> order needs it (ticket T-20260818-916568570, user verbatim: *"at some
+> order needs it (user verbatim: *"at some
 > point I'll say pull such-and-such files from the folder and collect them
 > there -> then you recognize the skill for our module and set it up"*).
 > This skill IS the recognition it has been waiting for.
@@ -152,7 +139,7 @@ runs **twice**; `false` = a set (duplicates collapse into one execution).
    fingerprint, every extension needs a dry run again before the next
    live run.
 
-## Boundaries / known open points (as of ticket T-20260818-916568570)
+## Boundaries / known open points
 
 - The module is pass 1, status "development" — the core pipeline, CLI and
   safety gates are finished and tested (63/63 tests), but **never yet
@@ -171,7 +158,7 @@ runs **twice**; `false` = a set (duplicates collapse into one execution).
 
 ## Origin
 
-Module built in ticket T-20260818-916568570 (pass 1, fcsa-worker), at the
+Module built (pass 1, fcsa-worker), at the
 user's request deliberately parked passively (PARKED/until-trigger) until
 exactly the trigger described above occurs. This skill implements exactly
 that parking note.

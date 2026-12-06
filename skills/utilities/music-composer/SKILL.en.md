@@ -4,9 +4,12 @@ version: 1.1.0
 type: tool
 author: ellmos contributors
 created: 2026-07-31
-updated: 2026-10-18
+updated: 2026-11-27
 description: >
-  Compose video-synced background music with local synthesis (numpy + scipy,
+  Use when background music should be composed for a video (e.g. "background
+  music for this video", "soundtrack from a storyline", "generate
+  chiptune/ambient/electronic music"). Compose video-synced background music
+  with local synthesis (numpy + scipy,
   ffmpeg optional). Recommended: the score mode (a hand-written score on the
   speech time axis, fixed level steps without ducking, a novelty proof against
   earlier pieces). Alongside it the fast storyline mode as a sketch (chiptune,

@@ -41,7 +41,7 @@ provenance:
 
 ## 规范数据源（请勿重复创建）
 
-- **技能族列表：** `<USER_HOME>\OneDrive\.USR\SKILL-MAP.md`（权威的技能族/路由映射图）。
+- **技能族列表：** `<USER_DOCS>\SKILL-MAP.md`（权威的技能族/路由映射图）。
 - **技能清单（当前状态）：** `skill-explorer/scripts/inventory_skills.py`。
 - **设置/删除路由：** `skill-explorer/scripts/inject_family_header.py`。
 - **配置（已链接的技能族）：** `~/.claude/skills/skill-explorer/config.json`。

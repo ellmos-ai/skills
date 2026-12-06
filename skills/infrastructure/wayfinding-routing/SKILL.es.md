@@ -4,8 +4,8 @@ version: 1.0.0
 type: skill
 author: Lukas Geiger + Gemini (Antigravity)
 created: 2026-07-29
-updated: 2026-07-29
-description: Habilidad universal de navegación, orientación y resiliencia de emergencia para agentes LLM. Proporciona heurísticas activas de navegación, autoorientación y recuperación cuando los agentes enfrentan desviación de contexto, herramientas fallidas, bucles o caminos sin salida.
+updated: 2026-11-09
+description: "Usar cuando un agente sufra deriva de contexto, bucles repetitivos, fallos de herramientas o callejones sin salida cognitivos (ej. 'contexto perdido', 'atrapado en bucle', 'recuperar orientación y enfoque', /wayfinding-routing). Proporciona heurísticas de reorientación activa, navegación por estima y anclaje a hitos para retomar el rumbo. NO usar para la navegación habitual de directorios (usar staircase-routing)."
 standalone: true
 anthropic_compatible: true
 bach_compatible: true
@@ -14,6 +14,7 @@ tags: [wayfinding, wayfinding-routing, survival-routing, dead-reckoning, pathfin
 language: es
 status: active
 ---
+
 
 <img src="banner.png" width="100%" alt="wayfinding-routing banner">
 
@@ -73,6 +74,6 @@ Equipa a los agentes con heurísticas proactivas de orientación durante la ejec
 - **Disparador (Trigger):** Se alcanzan los límites de ejecución, se detecta un bucle infinito o se produce un error crítico del sistema.
 - **Regla Heurística:** Ejecutar la secuencia de apagado de emergencia:
   1. Liberar todos los bloqueos de archivos y git adquiridos (`python -m workflowhooker check`).
-  2. Guardar el estado parcial actual en `.SYNC/SURVIVAL_STATE.json` o `AUTOMATIONS-MEMORY.md`.
+  2. Guardar el estado parcial actual en `<SYNC_DIR>/SURVIVAL_STATE.json` o `AUTOMATIONS-MEMORY.md`.
   3. Registrar el incidente en `ANTIGRAVITY-LOG.txt`.
   4. Salir de forma segura con un resumen ejecutable para el usuario o el orquestador.

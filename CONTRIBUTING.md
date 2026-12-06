@@ -17,7 +17,7 @@ Welcome! We welcome contributions to `ellmos-skills` (`ellmos-ai/skills` - Porta
 8. **Multi-OS Parity & Platform Independence (`INV-PLATFORM-08`)**: All features, scripts, and skills must pass automated testing across Linux, Windows, macOS, and Python 3.10 through 3.13.
 9. **Multi-Host Cloud Sync & Lock Resilience (`INV-SYNC-09`)**: Hardened `.gitignore` and cooperative lock protocols prevent cloud sync races, conflict copies, and data corruption across distributed workstations.
 10. **48h Security Response & Triage Commitment (`INV-SLA-10`)**: We commit to a 48h initial acknowledgment SLA and a 5-business-day triage commitment for security disclosures pursuant to [SECURITY.md](SECURITY.md).
-11. **Version Freeze Discipline (`T-20260920-167562623`)**: Package version `1.4.4` is strictly frozen across `pyproject.toml`, manifests, and badges. Do not bump the version string. Document all advancements under `## [Unreleased]` in `CHANGELOG.md`.
+11. **Version Freeze Discipline**: Package version `1.4.4` is strictly frozen across `pyproject.toml`, manifests, and badges. Do not bump the version string. Document all advancements under `## [Unreleased]` in `CHANGELOG.md`.
 12. **Statutory Limitation of Liability (§ 521 BGB)**: This open-source repository is provided free of charge under the MIT License. In accordance with statutory German law for gratuitous services (§ 521 BGB - *Gefälligkeitsrecht*), the author and maintainers are liable only for intent (*Vorsatz*) and gross negligence (*grobe Fahrlässigkeit*).
 
 ### 2. Local Development Workflow (Plan D)
@@ -69,7 +69,7 @@ By contributing to `ellmos-skills`, you agree that your contributions will be li
 8. **Plattformunabhängigkeit & Multi-OS-Parität (`INV-PLATFORM-08`)**: Alle Skripte und Skills müssen die automatisierte GitHub Actions CI-Matrix unter Linux, Windows, macOS und Python 3.10 bis 3.13 fehlerfrei bestehen.
 9. **Multi-Host Cloud-Sync & Lock-Resilienz (`INV-SYNC-09`)**: Gehärtete `.gitignore`-Muster und kooperative Lock-Protokolle verhindern Cloud-Synchronisations-Races, Konfliktkopien und Datenkorruption über verteilte Arbeitsstationen.
 10. **48h Sicherheits-Reaktions- & Triage-Zusage (`INV-SLA-10`)**: Verbindliche Zusage einer 48h-Erstbestätigung und 5-Werktage-Triage für gemeldete Sicherheitsvorfälle gemäß [SECURITY.md](SECURITY.md).
-11. **Version-Freeze-Disziplin (`T-20260920-167562623`)**: Paketversion `1.4.4` ist über alle Manifeste, Badges und Konfigurationen hinweg strikt eingefroren. Kein Versions-Bump. Alle Neuerungen werden unter `## [Unreleased]` in `CHANGELOG.md` dokumentiert.
+11. **Version-Freeze-Disziplin**: Paketversion `1.4.4` ist über alle Manifeste, Badges und Konfigurationen hinweg strikt eingefroren. Kein Versions-Bump. Alle Neuerungen werden unter `## [Unreleased]` in `CHANGELOG.md` dokumentiert.
 12. **Gesetzlicher Haftungsausschluss (§ 521 BGB - Gefälligkeitsrecht)**: Dieses Open-Source-Projekt wird unentgeltlich unter der MIT-Lizenz bereitgestellt. Gemäß § 521 BGB haften Autor und Betreuer bei unentgeltlicher Leistung nur für Vorsatz und grobe Fahrlässigkeit.
 
 ### 2. Lokaler Entwicklungs-Workflow (Plan D)
