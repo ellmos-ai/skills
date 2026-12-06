@@ -146,7 +146,7 @@ def main() -> int:
     parser.add_argument("--retire-legacy", action="store_true", help="Rename legacy SKILL.md to README.md, preserving bytes")
     parser.add_argument("--apply", action="store_true", help="Apply the explicit retirement plan (default: dry run)")
     parser.add_argument("--jsonld", action="store_true", help="Write Schema.org graph to stdout")
-    parser.add_argument("--base-url", default="https://github.com/ellmos-ai/skills/blob/master/")
+    parser.add_argument("--base-url", default="https://github.com/open201miles/skills/blob/master/")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     files, _ = resolve_source_files(repository_root=root)

@@ -11,7 +11,7 @@ standalone: true
 anthropic_compatible: true
 bach_compatible: false
 bach_origin: false
-provenance: {'origin': 'external', 'origin_repo': 'https://github.com/ellmos-ai/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
+provenance: {'origin': 'external', 'origin_repo': 'https://github.com/open201miles/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 category: utilities
 tags: [tax, germany, receipts, finance, wrapper, pointer-skill]
 language: zh
@@ -26,7 +26,7 @@ status: active
 # steuer-assistent -- Pointer Skill (中文)
 
 本 skill 是指向独立公共模块仓库
-[`ellmos-ai/steuer-assistent`](https://github.com/ellmos-ai/steuer-assistent)
+[`open201miles/steuer-assistent`](https://github.com/open201miles/steuer-assistent)
 （MIT 许可证，公开）的**轻量级指针（wrapper）**。实际的 skill 保存在该仓库中 —— 本仓库仅建立链接并记录安装说明。
 
 注意：`steuer-assistent` 仅适用于德国税法（雇员相关收入费用，"Werbungskosten"）；其 CLI 和文档按设计均为德语。
@@ -50,7 +50,7 @@ status: active
 
 1. 克隆模块：
    ```bash
-   git clone https://github.com/ellmos-ai/steuer-assistent.git <clone-path>
+   git clone https://github.com/open201miles/steuer-assistent.git <clone-path>
    ```
 2. 安装并验证：
    ```bash
@@ -64,9 +64,9 @@ status: active
 
 ## 此 pointer skill 的来源
 
-此 wrapper 于 2026-07-23 添加，作为 `ellmos-ai/skills` 仓库的展示条目。**无代码重复** —— 维护和版本控制仅保留在 `ellmos-ai/steuer-assistent` 模块仓库中。
+此 wrapper 于 2026-07-23 添加，作为 `open201miles/skills` 仓库的展示条目。**无代码重复** —— 维护和版本控制仅保留在 `open201miles/steuer-assistent` 模块仓库中。
 
 ## 变更日志
 
 ### 0.1.0 (2026-07-23)
-- `ellmos-ai/steuer-assistent` 的初始 pointer skill。
+- `open201miles/steuer-assistent` 的初始 pointer skill。

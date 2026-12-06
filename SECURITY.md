@@ -8,7 +8,7 @@
 
 ### Supported Versions
 
-We actively support the latest release of `ellmos-ai/skills` on the default branch (`master`).
+We actively support the latest release of `open201miles/skills` on the default branch (`master`).
 
 | Version | Supported | Notes |
 | ------- | --------- | ----- |
@@ -19,7 +19,7 @@ We actively support the latest release of `ellmos-ai/skills` on the default bran
 
 ### Local-First & Zero-Egress Guarantees
 
-`ellmos-ai/skills` is an offline-first, portable AI skill library designed for Claude Code, Codex, AGY/Gemini, BACH, and other local-first agent runtimes:
+`open201miles/skills` is an offline-first, portable AI skill library designed for Claude Code, Codex, AGY/Gemini, BACH, and other local-first agent runtimes:
 
 1. **Zero-Egress by Default**: Public skills contain pure Markdown (`SKILL.md`), YAML frontmatter, and local automation scripts. No telemetry, background tracking, or unsolicited outbound network requests are embedded in canonical public skills.
 2. **Fail-Closed Privacy Boundary**: Automated privacy gates (`testing/privacy_gate.py` and `testing/test_public_private_boundary.py`) run in CI to ensure that personal data, host-scoped device names, private tokens (API keys, tokens), and internal directories are strictly prevented from entering tracked public repositories.
@@ -65,7 +65,7 @@ This repository is an unpaid open-source contribution provided free of charge. U
 
 ### Unterstützte Versionen
 
-Wir unterstützen aktiv die neueste Version von `ellmos-ai/skills` auf dem Standard-Branch (`master`).
+Wir unterstützen aktiv die neueste Version von `open201miles/skills` auf dem Standard-Branch (`master`).
 
 | Version | Unterstützt | Hinweise |
 | ------- | ----------- | -------- |
@@ -76,7 +76,7 @@ Wir unterstützen aktiv die neueste Version von `ellmos-ai/skills` auf dem Stand
 
 ### Local-First- & Zero-Egress-Garantien
 
-`ellmos-ai/skills` ist eine Offline-First-, portable KI-Skill-Bibliothek für Claude Code, Codex, AGY/Gemini, BACH und andere Local-First-Agenten-Laufzeiten:
+`open201miles/skills` ist eine Offline-First-, portable KI-Skill-Bibliothek für Claude Code, Codex, AGY/Gemini, BACH und andere Local-First-Agenten-Laufzeiten:
 
 1. **Zero-Egress standardmäßig**: Öffentliche Skills bestehen aus reinem Markdown (`SKILL.md`), YAML-Frontmatter und lokalen Automationsskripten. Es gibt keinerlei Telemetrie, Hintergrund-Tracking oder unaufgeforderte ausgehende Netzwerkverbindungen in kanonischen öffentlichen Skills.
 2. **Fail-Closed Privacy-Boundary**: Automatisierte Privacy-Gates (`testing/privacy_gate.py` und `testing/test_public_private_boundary.py`) stellen in der CI sicher, dass keine personenbezogenen Daten, gerätespezifischen Hostnamen, privaten Tokens (API-Keys) oder internen Verzeichnisse in öffentliche Repositories gelangen.
@@ -112,7 +112,7 @@ Wenn Sie ein mögliches Sicherheitsproblem, ein Datenleck oder eine Schwachstell
    - Betroffene(r) Skill(s) oder Skriptpfad(e).
    - Minimale Schritte zur Reproduktion (Proof-of-Concept).
    - Einschätzung der potenziellen Auswirkungen.
-4. Alternativ können Sie private Sicherheitsberichte über [GitHub Security Advisories](https://github.com/ellmos-ai/skills/security/advisories) einreichen.
+4. Alternativ können Sie private Sicherheitsberichte über [GitHub Security Advisories](https://github.com/open201miles/skills/security/advisories) einreichen.
 5. Reaktions-SLA: Wir garantieren eine Bestätigung des Eingangs innerhalb von 48 Stunden sowie eine erste Triage-Einstufung innerhalb von 5 Werktagen.
 
 ### Gesetzlicher Hinweis & Haftungsbeschränkung (§ 521 BGB)

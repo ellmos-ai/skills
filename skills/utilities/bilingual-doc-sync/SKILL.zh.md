@@ -34,7 +34,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
   last_sync_from_origin: null
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -57,7 +57,7 @@ provenance:
 差异并不总是意味着"过时"——有时它是**目前只存在于一个版本中的新的、真实的内容**（非主
 语言版本的外部贡献/PR、先出现在次要版本中的更改，或因历史重写等原因丢失的内容）。原始
 流程只知道"在 EN 或 DE 中录入，然后向所有版本发布"——没有考虑内容仅存在于一个版本的情
-况。参考案例：`ellmos-ai/skills` 的 PR #1 仅在 README.md 中添加了一个中文发现链接；随
+况。参考案例：`open201miles/skills` 的 PR #1 仅在 README.md 中添加了一个中文发现链接；随
 后的历史重写又将其丢失，因为没有任何步骤检查是否存在在其他任何版本中都没有对应内容的内
 容。
 

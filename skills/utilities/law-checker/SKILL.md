@@ -76,7 +76,7 @@ Recht:
 ## Herkunft dieses Verweis-Skills
 
 Dieser Wrapper wurde am 2026-07-23 als Showcase-Eintrag fuer das
-`ellmos-ai/skills`-Repository angelegt. Es findet **keine Code-Duplikation**
+`open201miles/skills`-Repository angelegt. Es findet **keine Code-Duplikation**
 statt -- Pflege und Versionierung bleiben allein im Modul-Repo
 `ellmos-ai/law-checker`.
 

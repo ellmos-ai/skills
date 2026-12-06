@@ -10,7 +10,7 @@ standalone: true
 anthropic_compatible: true
 bach_compatible: false
 bach_origin: false
-provenance: {'origin': 'external', 'origin_repo': 'https://github.com/ellmos-ai/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
+provenance: {'origin': 'external', 'origin_repo': 'https://github.com/open201miles/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 category: utilities
 tags: [tax, germany, receipts, finance, wrapper, pointer-skill]
 language: fr
@@ -24,7 +24,7 @@ visibility: public
 
 # steuer-assistent — Compétence de renvoi
 
-Cette compétence est un **renvoi léger (wrapper)** vers le dépôt de module autonome et public [`ellmos-ai/steuer-assistent`](https://github.com/ellmos-ai/steuer-assistent) (licence MIT, public). La véritable compétence réside là-bas — ce dépôt ne fait que référencer et documenter l'installation.
+Cette compétence est un **renvoi léger (wrapper)** vers le dépôt de module autonome et public [`open201miles/steuer-assistent`](https://github.com/open201miles/steuer-assistent) (licence MIT, public). La véritable compétence réside là-bas — ce dépôt ne fait que référencer et documenter l'installation.
 
 ## Ce que fait le module
 
@@ -45,7 +45,7 @@ Cette compétence est un **renvoi léger (wrapper)** vers le dépôt de module a
 
 1. Cloner le module :
    ```bash
-   git clone https://github.com/ellmos-ai/steuer-assistent.git <chemin-clone>
+   git clone https://github.com/open201miles/steuer-assistent.git <chemin-clone>
    ```
 2. Installer et vérifier le module :
    ```bash
@@ -59,7 +59,7 @@ Cette compétence est un **renvoi léger (wrapper)** vers le dépôt de module a
 
 ## Origine de cette compétence de renvoi
 
-Ce wrapper a été préparé le 2026-07-23 comme entrée vitrine pour le dépôt `ellmos-ai/skills`. Il n'y a **aucune duplication de code** — la maintenance et le versionnement restent exclusivement dans le dépôt du module `ellmos-ai/steuer-assistent`.
+Ce wrapper a été préparé le 2026-07-23 comme entrée vitrine pour le dépôt `open201miles/skills`. Il n'y a **aucune duplication de code** — la maintenance et le versionnement restent exclusivement dans le dépôt du module `open201miles/steuer-assistent`.
 
 ## Journal des modifications
 
@@ -67,4 +67,4 @@ Ce wrapper a été préparé le 2026-07-23 comme entrée vitrine pour le dépôt
 - Indication de langue corrigée
 
 ### 0.1.0 (2026-07-23)
-- Compétence de renvoi initiale vers `ellmos-ai/steuer-assistent`.
+- Compétence de renvoi initiale vers `open201miles/steuer-assistent`.

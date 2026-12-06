@@ -31,7 +31,7 @@ provenance:
   origin: "fork of automation-self-care"
   origin_path: "skills/infrastructure/automation-self-care"
   origin_version: "1.0.0"
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
 ---
 
 <img src="banner.png" width="100%" alt="letter-hooker banner">

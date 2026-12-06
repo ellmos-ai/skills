@@ -11,7 +11,7 @@ standalone: true
 anthropic_compatible: true
 bach_compatible: false
 bach_origin: false
-provenance: {'origin': 'external', 'origin_repo': 'https://github.com/ellmos-ai/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
+provenance: {'origin': 'external', 'origin_repo': 'https://github.com/open201miles/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 category: utilities
 tags: [tax, germany, receipts, finance, wrapper, pointer-skill]
 language: en
@@ -26,7 +26,7 @@ status: active
 
 This skill is a **thin pointer (wrapper)** to the standalone, public module
 repository
-[`ellmos-ai/steuer-assistent`](https://github.com/ellmos-ai/steuer-assistent)
+[`open201miles/steuer-assistent`](https://github.com/open201miles/steuer-assistent)
 (MIT license, public). The actual skill lives there -- this repository only
 links to it and documents installation.
 
@@ -60,7 +60,7 @@ self-categorized receipts for German employee income-related expenses
 
 1. Clone the module:
    ```bash
-   git clone https://github.com/ellmos-ai/steuer-assistent.git <clone-path>
+   git clone https://github.com/open201miles/steuer-assistent.git <clone-path>
    ```
 2. Install and verify:
    ```bash
@@ -78,8 +78,8 @@ self-categorized receipts for German employee income-related expenses
 ## Origin of this pointer skill
 
 This wrapper was added on 2026-07-23 as a showcase entry for the
-`ellmos-ai/skills` repository. There is **no code duplication** -- maintenance
-and versioning stay solely in the `ellmos-ai/steuer-assistent` module repo.
+`open201miles/skills` repository. There is **no code duplication** -- maintenance
+and versioning stay solely in the `open201miles/steuer-assistent` module repo.
 
 ## Changelog
 
@@ -87,4 +87,4 @@ and versioning stay solely in the `ellmos-ai/steuer-assistent` module repo.
 - Language notice corrected
 
 ### 0.1.0 (2026-07-23)
-- Initial pointer skill for `ellmos-ai/steuer-assistent`.
+- Initial pointer skill for `open201miles/steuer-assistent`.

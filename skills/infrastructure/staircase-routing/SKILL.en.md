@@ -23,7 +23,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
 ---
 
 

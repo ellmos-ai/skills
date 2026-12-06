@@ -21,7 +21,7 @@ lookup.
   answers is "can a stranger reading this public doc actually reach the
   linked repo?" `GET https://api.github.com/repos/<org>/<repo>` with NO
   token returns 200 for a public repo and 404 for a private one (measured:
-  `ellmos-ai/ellmos-core` -> 404, `ellmos-ai/usmc` -> 200) -- and 404 also
+  `ellmos-ai/ellmos-core` -> 404, `open201miles/usmc` -> 200) -- and 404 also
   means "does not exist", but a public-facing link pointing at a
   nonexistent repo is equally wrong, so both cases are a confirmed finding,
   not "unknown". Unauthenticated GitHub API calls are capped at 60/hour per

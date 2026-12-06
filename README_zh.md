@@ -15,7 +15,7 @@
 
 > 面向 Claude Code 风格 `SKILL.md` 工作流、兼容 Codex 的智能体配置、BACH 以及其他 local-first LLM 智能体运行环境的可移植 AI skill 库。
 
-[![CI: Tests](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/skills/actions/workflows/tests.yml)
+[![CI: Tests](https://github.com/open201miles/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/open201miles/skills/actions/workflows/tests.yml)
 [![许可证: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Skills: 120](https://img.shields.io/badge/Skills-120%20Tracked-brightgreen.svg)](SKILLS-MAP.md)
 [![Python: >=3.10 | 3.13](https://img.shields.io/badge/Python->=3.10%20|%203.13-3776AB.svg?logo=python&logoColor=white)](https://python.org)
@@ -28,7 +28,7 @@
 
 > [!IMPORTANT]
 > **正在阅读副本？** 权威且始终最新的版本位于
-> **[github.com/ellmos-ai/skills](https://github.com/ellmos-ai/skills)**。
+> **[github.com/open201miles/skills](https://github.com/open201miles/skills)**。
 > fork 和 mirror 不会自动更新，使用前请核对权威来源。
 
 **快速链接：** [开始使用](#开始使用) · [精选-skills](#精选-skills) · [Skills](skills/) · [技能地图](SKILLS-MAP.md) · [规范](docs/CONVENTIONS.md) · [更新日志](CHANGELOG.md)
@@ -145,7 +145,7 @@ flowchart TD
 
 公开 skill 文件夹只包含可移植方法和中立资源。特定应用或 host 的适配器、账户、数据库、本地路径、真实数据和个人默认设置必须放在独立私有档案或 fork 中。Privacy Gate 会拒绝具体用户路径、已知私有 host、token 模式以及误纳入跟踪的 ignored 文件。
 
-`foerderplaner` 只负责教学和支持规划。通用报告生成位于 [`report-forge`](https://github.com/ellmos-ai/report-forge)，个人支持报告模板保持私有。
+`foerderplaner` 只负责教学和支持规划。通用报告生成位于 [`report-forge`](https://github.com/open201miles/report-forge)，个人支持报告模板保持私有。
 
 `build-your-users-mind` 和 `decision-avatar` 是公开用户模型核心；具名个人头像保持私有。Store 运营 workflow 仅供私用，不随仓库发布。`law-checker` 是公开法律指引模块，私有法律部门 workflow 同样不发布。
 
@@ -189,18 +189,18 @@ python testing/skill_tester.py batch --type static --ci
 
 ## 搜索与相关项目
 
-链接或建立索引时请使用权威名称 `ellmos-ai/skills`。本项目是可复用目录，不是 MCP 服务器、SaaS、marketplace 或私有 skills 安装器。
+链接或建立索引时请使用权威名称 `open201miles/skills`。本项目是可复用目录，不是 MCP 服务器、SaaS、marketplace 或私有 skills 安装器。
 
 | 项目 | 组织 | 作用 |
 |---|---|---|
 | [BACH](https://github.com/ellmos-ai/bach) | `ellmos-ai` | 完整的文本型 LLM 操作系统 |
-| [ellmos-controlcenter-mcp](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | `ellmos-ai` | 统一的工具与配置文件网关 MCP 服务器 |
-| [system-explorer](https://github.com/ellmos-ai/system-explorer) | `ellmos-ai` | 智能体集群组合与系统探索 |
-| [workflowhooker](https://github.com/ellmos-ai/workflowhooker) | `ellmos-ai` | 事务性工作流钩子调度器 |
-| [sqlite-transit-sync](https://github.com/ellmos-ai/sqlite-transit-sync) | `ellmos-ai` | 离线优先的传输同步与快照保留 |
-| [MarbleRun](https://github.com/ellmos-ai/MarbleRun) | `ellmos-ai` | 面向自主 LLM 智能体链的本地优先自动化框架 |
-| [gardener](https://github.com/ellmos-ai/gardener) | `ellmos-ai` | 面向智能体系统的策展式跨来源记忆索引 |
-| [usmc](https://github.com/ellmos-ai/usmc) | `ellmos-ai` | 本地 SQLite 记忆与跨智能体上下文共享 |
+| [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) | `ellmos-ai` | 统一的工具与配置文件网关 MCP 服务器 |
+| [system-explorer](https://github.com/open201miles/system-explorer) | `ellmos-ai` | 智能体集群组合与系统探索 |
+| [workflowhooker](https://github.com/open201miles/workflowhooker) | `ellmos-ai` | 事务性工作流钩子调度器 |
+| [sqlite-transit-sync](https://github.com/open201miles/sqlite-transit-sync) | `ellmos-ai` | 离线优先的传输同步与快照保留 |
+| [MarbleRun](https://github.com/open201miles/marblerun) | `ellmos-ai` | 面向自主 LLM 智能体链的本地优先自动化框架 |
+| [gardener](https://github.com/open201miles/gardener) | `ellmos-ai` | 面向智能体系统的策展式跨来源记忆索引 |
+| [usmc](https://github.com/open201miles/usmc) | `ellmos-ai` | 本地 SQLite 记忆与跨智能体上下文共享 |
 | [DevCenter](https://github.com/dev-bricks/DevCenter) | `dev-bricks` | 桌面开发者工作站套件 |
 | [CodeBox](https://github.com/dev-bricks/CodeBox) | `dev-bricks` | 多语言代码编辑器与沙盒环境 |
 

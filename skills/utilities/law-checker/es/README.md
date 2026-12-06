@@ -53,7 +53,7 @@ Esta habilidad es un **puntero ligero (wrapper)** hacia el repositorio del módu
 
 ## Origen de esta habilidad puntero
 
-Este wrapper se añadió el 23-07-2026 como una entrada de demostración para el repositorio `ellmos-ai/skills`. No hay **duplicación de código** — el mantenimiento y el control de versiones permanecen exclusivamente en el repositorio del módulo `ellmos-ai/law-checker`.
+Este wrapper se añadió el 23-07-2026 como una entrada de demostración para el repositorio `open201miles/skills`. No hay **duplicación de código** — el mantenimiento y el control de versiones permanecen exclusivamente en el repositorio del módulo `ellmos-ai/law-checker`.
 
 ## Registro de cambios
 

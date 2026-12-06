@@ -56,20 +56,20 @@ classifiers = [
 dev = ["pytest>=7.0", "jsonschema", "ruff"]
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/skills#readme"
-Documentation = "https://github.com/ellmos-ai/skills/blob/master/README.md"
-Contributing = "https://github.com/ellmos-ai/skills/blob/master/CONTRIBUTING.md"
-Repository = "https://github.com/ellmos-ai/skills.git"
-"Bug Tracker" = "https://github.com/ellmos-ai/skills/issues"
-Changelog = "https://github.com/ellmos-ai/skills/blob/master/CHANGELOG.md"
-Security = "https://github.com/ellmos-ai/skills/blob/master/SECURITY.md"
-Notice = "https://github.com/ellmos-ai/skills/blob/master/NOTICE"
+Homepage = "https://github.com/open201miles/skills#readme"
+Documentation = "https://github.com/open201miles/skills/blob/master/README.md"
+Contributing = "https://github.com/open201miles/skills/blob/master/CONTRIBUTING.md"
+Repository = "https://github.com/open201miles/skills.git"
+"Bug Tracker" = "https://github.com/open201miles/skills/issues"
+Changelog = "https://github.com/open201miles/skills/blob/master/CHANGELOG.md"
+Security = "https://github.com/open201miles/skills/blob/master/SECURITY.md"
+Notice = "https://github.com/open201miles/skills/blob/master/NOTICE"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
-"Third-Party Licenses" = "https://github.com/ellmos-ai/skills/blob/master/THIRD_PARTY_LICENSES.md"
-"Plain-Text Licenses" = "https://github.com/ellmos-ai/skills/blob/master/THIRD_PARTY_LICENSES.txt"
-"Level 1 SBOM" = "https://github.com/ellmos-ai/skills/blob/master/THIRD_PARTY_LICENSES.txt"
-"LLM Context" = "https://github.com/ellmos-ai/skills/blob/master/llms.txt"
+"Third-Party Licenses" = "https://github.com/open201miles/skills/blob/master/THIRD_PARTY_LICENSES.md"
+"Plain-Text Licenses" = "https://github.com/open201miles/skills/blob/master/THIRD_PARTY_LICENSES.txt"
+"Level 1 SBOM" = "https://github.com/open201miles/skills/blob/master/THIRD_PARTY_LICENSES.txt"
+"LLM Context" = "https://github.com/open201miles/skills/blob/master/llms.txt"
 
 [tool.setuptools]
 # Skill library, not an importable package (tests use pytest pythonpath). The empty

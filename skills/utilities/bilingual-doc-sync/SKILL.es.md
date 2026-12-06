@@ -36,7 +36,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
   last_sync_from_origin: null
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -62,7 +62,7 @@ genuino que hasta ahora solo existe en una versión** (una contribución externa
 idioma no principal, un cambio que llegó primero a la versión secundaria, o pérdida de
 contenido por una reescritura de historial, etc.). El proceso original solo conocía
 "añadirlo en EN o DE y luego distribuirlo a todos" — ningún caso para contenido que existe
-solo en una versión. Caso de referencia: el PR #1 de `ellmos-ai/skills` añadió un enlace de
+solo en una versión. Caso de referencia: el PR #1 de `open201miles/skills` añadió un enlace de
 descubrimiento en chino solo en README.md; una reescritura de historial posterior lo
 volvió a perder porque ningún paso comprobaba si existía contenido sin equivalente en
 ninguna otra versión.

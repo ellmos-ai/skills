@@ -49,7 +49,7 @@ _MODE_ALIAS: dict[str, str] = {
 }
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
-USER_AGENT = "reiseroute-skill/1.0 (github.com/ellmos-ai/skills)"
+USER_AGENT = "reiseroute-skill/1.0 (github.com/open201miles/skills)"
 
 _last_nominatim_call: float = 0.0
 

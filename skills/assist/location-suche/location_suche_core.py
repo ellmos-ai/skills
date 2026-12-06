@@ -21,7 +21,7 @@ from typing import Optional
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
-USER_AGENT = "location-suche-skill/1.0 (github.com/ellmos-ai/skills)"
+USER_AGENT = "location-suche-skill/1.0 (github.com/open201miles/skills)"
 
 # Bekannte OSM-Amenity-Kategorien (Overpass-Typ)
 OVERPASS_CATEGORIES = {

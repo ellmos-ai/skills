@@ -23,7 +23,7 @@ class ExtractLinksTests(unittest.TestCase):
         self.assertEqual({("ellmos-ai", "ellmos-core")}, gate.extract_github_repo_links(text))
 
     def test_extracts_link_with_trailing_path(self) -> None:
-        text = "CI: https://github.com/ellmos-ai/skills/actions/workflows/tests.yml"
+        text = "CI: https://github.com/open201miles/skills/actions/workflows/tests.yml"
         self.assertEqual({("ellmos-ai", "skills")}, gate.extract_github_repo_links(text))
 
     def test_deduplicates_repeated_links(self) -> None:
@@ -89,7 +89,7 @@ class CheckVisibilityTests(unittest.TestCase):
         self.assertIn("ellmos-ai/ellmos-core", cache)
 
     def test_cached_result_skips_prober(self) -> None:
-        cache = {"ellmos-ai/skills": {"visibility": "public", "checked_at": __import__("time").time()}}
+        cache = {"open201miles/skills": {"visibility": "public", "checked_at": __import__("time").time()}}
         calls: list[tuple[str, str]] = []
 
         def fake_prober(org: str, repo: str) -> str:
@@ -102,7 +102,7 @@ class CheckVisibilityTests(unittest.TestCase):
 
     def test_stale_cache_entry_is_refreshed(self) -> None:
         stale_time = __import__("time").time() - gate._CACHE_TTL_SECONDS - 10
-        cache = {"ellmos-ai/skills": {"visibility": "public", "checked_at": stale_time}}
+        cache = {"open201miles/skills": {"visibility": "public", "checked_at": stale_time}}
         calls: list[tuple[str, str]] = []
 
         def fake_prober(org: str, repo: str) -> str:

@@ -9,7 +9,7 @@ nicht propagierter neuer Inhalt einer Fassung, oder (b) ein verlorener Inhalt
 (z.B. durch einen History-Rewrite) -- in beiden Faellen ein Fall fuer einen
 Menschen/Agenten, nicht fuer eine stille Loeschung.
 
-Belegfall: ellmos-ai/skills PR #1 fuegte "[Skills宝](https://skilery.com)"
+Belegfall: open201miles/skills PR #1 fuegte "[Skills宝](https://skilery.com)"
 nur in README.md ein; ein spaeterer History-Rewrite verlor die Zeile in allen
 Sprachfassungen, weil kein Sync-Schritt geprueft hat, ob Inhalt existiert, der
 in keiner anderen Fassung steht.

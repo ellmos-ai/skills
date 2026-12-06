@@ -54,9 +54,9 @@ reasoner (no API key needed). It calls `capture` (screenshot), sees the
 image, and acts via `do`/`click_name`/`invoke`/`tree` -- all coordinates
 normalized `0..1` relative to the virtual desktop.
 
-- **Source (Python engine):** `github.com/ellmos-ai/open-compute`, local
+- **Source (Python engine):** `github.com/open201miles/open-compute`, local
   clone `<PROJECTS_DIR>\.AI\.MODULES\.TOOLS\open-compute\`
-- **MCP launcher (npm wrapper):** `github.com/ellmos-ai/open-compute-mcp`,
+- **MCP launcher (npm wrapper):** `github.com/open201miles/open-compute-mcp`,
   local clone
   `<PROJECTS_DIR>\.AI\.MCP\open-compute-mcp\`
   (README/README_de/llms.txt there are the canonical docs -- this skill
@@ -216,7 +216,7 @@ claude mcp add --scope user open-compute -- "%USERPROFILE%/.venvs/open-compute-m
 
 (create the venv once if needed: `python -m venv
 ~/.venvs/open-compute-mcp` then
-`~/.venvs/open-compute-mcp/Scripts/pip install "open-compute[mcp,local,uia] @ git+https://github.com/ellmos-ai/open-compute.git"`).
+`~/.venvs/open-compute-mcp/Scripts/pip install "open-compute[mcp,local,uia] @ git+https://github.com/open201miles/open-compute.git"`).
 Whoever wants to permanently equip a specific MCP profile
 (`base`/`research`/`software`/…) with open-compute also adds the server
 there (`<PROJECTS_DIR>/.AI/.MCP/MCP-PROFILE-MANAGEMENT.md`).

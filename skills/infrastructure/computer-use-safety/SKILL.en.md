@@ -39,9 +39,9 @@ provenance:
 
 A behaviour protocol for every use where an agent sees a real screen and operates the mouse
 or keyboard. The skill does not replace a tool: it describes **how the model behaves** when
-a tool such as [open-compute](https://github.com/ellmos-ai/open-compute) (perception, UIA
+a tool such as [open-compute](https://github.com/open201miles/open-compute) (perception, UIA
 element clicks, safety-gated actions) and, optionally,
-[clirec](https://github.com/ellmos-ai/clirec) (recording) is available to it. The tool
+[clirec](https://github.com/open201miles/clirec) (recording) is available to it. The tool
 wiring itself is described by `open-compute-bridge`.
 
 Basic stance: a GUI action is real, takes effect immediately and is often irreversible.

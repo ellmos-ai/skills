@@ -52,7 +52,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/utilities/lebende-verfassung",
         "org": "ellmos-ai",
         "name": "lebende-verfassung",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/utilities/lebende-verfassung",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/utilities/lebende-verfassung",
         "stars": 0,
         "summary": "Operationalisierte Verfassungs-Superposition: Räumt künftigen Generationen und Ungeborenen über "
         "einen algorithmischen Rawls-Schleier ein formales Veto-Recht gegen kurzfristige "
@@ -86,7 +86,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/dev/software-in-worten",
         "org": "ellmos-ai",
         "name": "software-in-worten",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/dev/software-in-worten",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/dev/software-in-worten",
         "stars": 0,
         "summary": "Software in Worten & Blueprint-Architektur: Verschmilzt GUI und Instruktionsraum ('Der Klick ist "
         "der Prompt') über typisierte ASCII-Screens als buildfreie Brücke zwischen Mensch und KI-Agent.",
@@ -113,7 +113,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/infrastructure/agents-bridge",
         "org": "ellmos-ai",
         "name": "agents-bridge",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/agents-bridge",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/agents-bridge",
         "stars": 0,
         "summary": "Brokerloser Multi-Agenten-Konsens auf synchronisierten Dateisystemen: Koordiniert heterogene "
         "KI-Agenten (Claude, Codex, Gemini) über Cloud-Sync-Ordner mit Fail-Closed Locks, TTL und Null "
@@ -142,7 +142,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/infrastructure/work-autonomous",
         "org": "ellmos-ai",
         "name": "work-autonomous",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/work-autonomous",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/work-autonomous",
         "stars": 0,
         "summary": "Beweisbasierte Nicht-Abbruch-Prüfkette für autonome Loops (WAAFAP): Invertiert die Beweislast "
         "gegen Agentic Laziness – ein Loop darf erst enden, wenn formal bewiesen ist, dass keine Aufgabe "
@@ -170,7 +170,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/dev/piggyback-hosting",
         "org": "ellmos-ai",
         "name": "piggyback-hosting",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/dev/piggyback-hosting",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/dev/piggyback-hosting",
         "stars": 0,
         "summary": "Zero-State / Zero-User-Management Privacy-Architektur: Transformiert Web-Apps in eine "
         "haftungsfreie Zero-State-Infrastruktur via Client-Side SQLite (WASM/OPFS) und Client-Side BYOK.",
@@ -197,7 +197,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/utilities/paveman",
         "org": "ellmos-ai",
         "name": "paveman",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/utilities/paveman",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/utilities/paveman",
         "stars": 0,
         "summary": "Deterministische, modellfreie Regelkompression (Paveman / Knappform): Reduziert "
         "Markdown-Regelwerke um bis zu 40% Token ohne Modell-Inferenz, ohne Halluzinationsrisiko und bei "
@@ -225,7 +225,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/infrastructure/metacognitive-injectors",
         "org": "ellmos-ai",
         "name": "metacognitive-injectors",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/metacognitive-injectors",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/metacognitive-injectors",
         "stars": 0,
         "summary": "Kognitionspsychologisches Selbst-Auditing & Rehearsal-Loop: Implementiert exekutive "
         "Kontrollfunktionen (Miyake-Inhibition) als synchrone Preflight-Checks vor risikobehafteten "
@@ -253,7 +253,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/infrastructure/condition",
         "org": "ellmos-ai",
         "name": "condition",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/condition",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/condition",
         "stars": 0,
         "summary": "Condition-Gate-Sprache für Prompts: Leichtgewichtige, deklarative Syntax für deterministische "
         "Teilblockaden und Fail-Closed Vorbedingungen direkt in Standard-Markdown.",
@@ -279,7 +279,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/infrastructure/wayfinding-routing",
         "org": "ellmos-ai",
         "name": "wayfinding-routing",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/infrastructure/wayfinding-routing",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/infrastructure/wayfinding-routing",
         "stars": 0,
         "summary": "Nautische Notfall-Navigation für KI-Agenten: Überträgt nautische Prinzipien (Celestial Fix, Dead "
         "Reckoning, Landfall-Protokoll) als Resilienz-System gegen semantische Desorientierung in großen "
@@ -306,7 +306,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/dev/pipeline-optimizer",
         "org": "ellmos-ai",
         "name": "pipeline-optimizer",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/dev/pipeline-optimizer",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/dev/pipeline-optimizer",
         "stars": 0,
         "summary": "Deterministisches 6-Schritte-Verfahren zur schrittweisen Modernisierung und Optimierung "
         "bestehender Software- und Agent-Pipelines.",
@@ -332,7 +332,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/game-dev/using-blender",
         "org": "ellmos-ai",
         "name": "using-blender",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/game-dev/using-blender",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/game-dev/using-blender",
         "stars": 0,
         "summary": "Spezifischer Skill für automatisierte Blender 3D-Asset-QA, Headless FBX/GLTF-Exporte und "
         "Python-Steuerung für Game-Developer.",
@@ -354,7 +354,7 @@ SPECIFIC_SKILL_PROFILES = [
         "id": "skills/utilities/video-transcriber",
         "org": "ellmos-ai",
         "name": "video-transcriber",
-        "url": "https://github.com/ellmos-ai/skills/tree/master/skills/utilities/video-transcriber",
+        "url": "https://github.com/open201miles/skills/tree/master/skills/utilities/video-transcriber",
         "stars": 0,
         "summary": "Lokaler Transkriptions-Skill für Video- und Audio-Dateien mit segmentierten Timestamps ohne "
         "Cloud-Kosten und ohne API-Limits.",
@@ -537,7 +537,7 @@ def classify_repo(
         return RepoClassification(is_active=False, reason="foreign_fork", is_fork=True)
 
     # Deactivate generic monolithic skills hub -- specific skills are promoted individually
-    if id_lower == "ellmos-ai/skills":
+    if id_lower == "open201miles/skills":
         return RepoClassification(is_active=False, reason="generic_hub_promoted_via_specific_skills")
 
     # Check duplicate personal mirrors under lukisch/ if canonical org repo exists

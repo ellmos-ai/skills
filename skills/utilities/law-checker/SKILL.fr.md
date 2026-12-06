@@ -70,7 +70,7 @@ droit allemand :
 
 ## Origine de cette compétence de renvoi
 
-Ce wrapper a été créé le 2026-07-23 comme entrée vitrine pour le dépôt `ellmos-ai/skills`.
+Ce wrapper a été créé le 2026-07-23 comme entrée vitrine pour le dépôt `open201miles/skills`.
 Aucune **duplication de code** n'a lieu — maintenance et versionnage restent exclusivement dans
 le dépôt du module `ellmos-ai/law-checker`.
 

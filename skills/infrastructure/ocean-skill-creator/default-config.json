@@ -14,8 +14,8 @@
     "haus_frontmatter_vorlagen": "../../../templates/",
     "konventionen": "../../../docs/CONVENTIONS.md",
     "delegiert_an_plugin": "skill-creator:skill-creator",
-    "grounding_seed_repo": "https://github.com/ellmos-ai/grounding-seed",
-    "source_resolver_repo": "https://github.com/ellmos-ai/source-resolver",
+    "grounding_seed_repo": "https://github.com/open201miles/grounding-seed",
+    "source_resolver_repo": "https://github.com/open201miles/source-resolver",
     "lern_und_abdeckungs_schemas": [
       "../../../schemas/user-usecases-v1.schema.json",
       "../../../schemas/usecase-gaps-v1.schema.json",

@@ -83,7 +83,7 @@ def test_parse_traffic_report_extracts_metrics_and_exclusions() -> None:
     from githubbot_bridge import parse_traffic_report
 
     sample_md = """## GitHub Traffic Report -- 2026-09-08
-**ellmos-ai/skills**
+**open201miles/skills**
   Views (14d): 215 gesamt / 63 unique
   Clones (14d): 1767 gesamt / 513 unique
 
@@ -100,11 +100,11 @@ def test_parse_traffic_report_extracts_metrics_and_exclusions() -> None:
 """
     traffic_map, private_set, archived_set = parse_traffic_report(sample_md)
 
-    assert "ellmos-ai/skills" in traffic_map
-    assert traffic_map["ellmos-ai/skills"].clones_total == 1767
-    assert traffic_map["ellmos-ai/skills"].clones_unique == 513
-    assert traffic_map["ellmos-ai/skills"].views_unique == 63
-    assert traffic_map["ellmos-ai/skills"].traffic_score() == 513 * 2 + 63
+    assert "open201miles/skills" in traffic_map
+    assert traffic_map["open201miles/skills"].clones_total == 1767
+    assert traffic_map["open201miles/skills"].clones_unique == 513
+    assert traffic_map["open201miles/skills"].views_unique == 63
+    assert traffic_map["open201miles/skills"].traffic_score() == 513 * 2 + 63
 
     assert "internal-core" in private_set
     assert "ellmos-ai/internal-core" in private_set

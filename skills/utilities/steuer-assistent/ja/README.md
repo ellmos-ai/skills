@@ -11,7 +11,7 @@ standalone: true
 anthropic_compatible: true
 bach_compatible: false
 bach_origin: false
-provenance: {'origin': 'external', 'origin_repo': 'https://github.com/ellmos-ai/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
+provenance: {'origin': 'external', 'origin_repo': 'https://github.com/open201miles/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 category: utilities
 tags: [tax, germany, receipts, finance, wrapper, pointer-skill]
 language: ja
@@ -26,7 +26,7 @@ status: active
 # steuer-assistent -- Pointer Skill (日本語)
 
 この skill は、独立したパブリックモジュールリポジトリ
-[`ellmos-ai/steuer-assistent`](https://github.com/ellmos-ai/steuer-assistent)
+[`open201miles/steuer-assistent`](https://github.com/open201miles/steuer-assistent)
 （MITライセンス、公開）への**軽量なポインター（wrapper）**です。実際の skill はそこに存在し、このリポジトリはそこへのリンクとインストール手順の文書化のみを行っています。
 
 注: `steuer-assistent` はドイツの税法（従業員の所得関連経費、「Werbungskosten」）を対象としており、その CLI およびドキュメントは設計上ドイツ語となっています。
@@ -50,7 +50,7 @@ status: active
 
 1. モジュールのクローン:
    ```bash
-   git clone https://github.com/ellmos-ai/steuer-assistent.git <clone-path>
+   git clone https://github.com/open201miles/steuer-assistent.git <clone-path>
    ```
 2. インストールと検証:
    ```bash
@@ -64,9 +64,9 @@ status: active
 
 ## この pointer skill の起源
 
-この wrapper は 2026-07-23 に `ellmos-ai/skills` リポジトリの展示エントリとして追加されました。**コードの重複はありません** —— メンテナンスとバージョン管理は `ellmos-ai/steuer-assistent` モジュールリポジトリでのみ行われます。
+この wrapper は 2026-07-23 に `open201miles/skills` リポジトリの展示エントリとして追加されました。**コードの重複はありません** —— メンテナンスとバージョン管理は `open201miles/steuer-assistent` モジュールリポジトリでのみ行われます。
 
 ## 変更履歴
 
 ### 0.1.0 (2026-07-23)
-- `ellmos-ai/steuer-assistent` の初期 pointer skill。
+- `open201miles/steuer-assistent` の初期 pointer skill。

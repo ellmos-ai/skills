@@ -11,7 +11,7 @@ standalone: true
 anthropic_compatible: true
 bach_compatible: false
 bach_origin: false
-provenance: {'origin': 'external', 'origin_repo': 'https://github.com/ellmos-ai/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
+provenance: {'origin': 'external', 'origin_repo': 'https://github.com/open201miles/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 category: utilities
 tags: [tax, germany, receipts, finance, wrapper, pointer-skill]
 language: es
@@ -26,7 +26,7 @@ status: active
 # steuer-assistent -- Pointer Skill (Español)
 
 Este skill es un **indicador ligero (wrapper)** hacia el repositorio del módulo público e independiente
-[`ellmos-ai/steuer-assistent`](https://github.com/ellmos-ai/steuer-assistent)
+[`open201miles/steuer-assistent`](https://github.com/open201miles/steuer-assistent)
 (licencia MIT, público). El skill real reside allí; este repositorio solo
 enlaza a él y documenta su instalación.
 
@@ -60,7 +60,7 @@ en Alemania (Werbungskosten):
 
 1. Clonar el módulo:
    ```bash
-   git clone https://github.com/ellmos-ai/steuer-assistent.git <clone-path>
+   git clone https://github.com/open201miles/steuer-assistent.git <clone-path>
    ```
 2. Instalar y verificar:
    ```bash
@@ -78,10 +78,10 @@ en Alemania (Werbungskosten):
 ## Origen de este pointer skill
 
 Este wrapper se añadió el 23-07-2026 como una entrada de demostración para el
-repositorio `ellmos-ai/skills`. **No hay duplicación de código**: el mantenimiento
-y el control de versiones se realizan exclusivamente en el repositorio del módulo `ellmos-ai/steuer-assistent`.
+repositorio `open201miles/skills`. **No hay duplicación de código**: el mantenimiento
+y el control de versiones se realizan exclusivamente en el repositorio del módulo `open201miles/steuer-assistent`.
 
 ## Historial de cambios
 
 ### 0.1.0 (2026-07-23)
-- Pointer skill inicial para `ellmos-ai/steuer-assistent`.
+- Pointer skill inicial para `open201miles/steuer-assistent`.

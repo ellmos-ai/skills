@@ -11,7 +11,7 @@ standalone: true
 anthropic_compatible: true
 bach_compatible: false
 bach_origin: false
-provenance: {'origin': 'external', 'origin_repo': 'https://github.com/ellmos-ai/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
+provenance: {'origin': 'external', 'origin_repo': 'https://github.com/open201miles/steuer-assistent', 'origin_path': 'SKILL.md, steuer_assistent/ (CLI module)', 'origin_version': None, 'last_sync_from_origin': '2026-07-23', 'last_sync_to_origin': None, 'local_changes_since_sync': False}
 category: utilities
 tags: [tax, germany, receipts, finance, wrapper, pointer-skill]
 language: ru
@@ -26,7 +26,7 @@ status: active
 # steuer-assistent -- Pointer Skill (Русский)
 
 Этот skill является **легким указателем (wrapper)** на репозиторий автономного публичного модуля
-[`ellmos-ai/steuer-assistent`](https://github.com/ellmos-ai/steuer-assistent)
+[`open201miles/steuer-assistent`](https://github.com/open201miles/steuer-assistent)
 (лицензия MIT, публичный). Сам skill находится там -- этот репозиторий лишь
 ссылается на него и документирует установку.
 
@@ -60,7 +60,7 @@ status: active
 
 1. Клонируйте модуль:
    ```bash
-   git clone https://github.com/ellmos-ai/steuer-assistent.git <clone-path>
+   git clone https://github.com/open201miles/steuer-assistent.git <clone-path>
    ```
 2. Установите и проверьте:
    ```bash
@@ -78,4 +78,4 @@ status: active
 ## История изменений
 
 ### 0.1.0 (2026-07-23)
-- Начальный pointer skill для `ellmos-ai/steuer-assistent`.
+- Начальный pointer skill для `open201miles/steuer-assistent`.

@@ -27,7 +27,7 @@ provenance:
   origin: "custom"
   origin_path: null
   origin_version: null
-  origin_repo: "github.com/ellmos-ai/skills"
+  origin_repo: "github.com/open201miles/skills"
   last_sync_from_origin: null
   last_sync_to_origin: null
   local_changes_since_sync: false
@@ -53,7 +53,7 @@ nur in einer Fassung existiert** (externer Beitrag/PR in einer Nicht-Leitsprache
 Änderung, die zuerst in der Nebenfassung ankam, oder Content-Verlust durch einen
 History-Rewrite o. ä.). Das ursprüngliche Verfahren kannte nur „in EN oder DE eintragen,
 dann an alle ausliefern" — keinen Fall, in dem etwas nur in einer Fassung steht. Belegfall:
-`ellmos-ai/skills` PR #1 fügte einen chinesischsprachigen Discovery-Link nur in README.md
+`open201miles/skills` PR #1 fügte einen chinesischsprachigen Discovery-Link nur in README.md
 ein; ein späterer History-Rewrite verlor ihn wieder, weil kein Schritt geprüft hat, ob
 Inhalt existiert, der in keiner anderen Fassung steht.
 

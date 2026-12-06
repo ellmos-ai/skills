@@ -53,7 +53,7 @@ status: active
 
 ## 此指针技能的来源
 
-此封装于 2026-07-23 作为 `ellmos-ai/skills` 仓库的展示条目添加。不存在**代码重复**——维护和版本控制仅保留在 `ellmos-ai/law-checker` 模块仓库中。
+此封装于 2026-07-23 作为 `open201miles/skills` 仓库的展示条目添加。不存在**代码重复**——维护和版本控制仅保留在 `ellmos-ai/law-checker` 模块仓库中。
 
 ## 变更日志
 

@@ -77,7 +77,7 @@ German law:
 ## Origin of this pointer skill
 
 This wrapper was added on 2026-07-23 as a showcase entry for the
-`ellmos-ai/skills` repository. There is **no code duplication** -- maintenance
+`open201miles/skills` repository. There is **no code duplication** -- maintenance
 and versioning stay solely in the `ellmos-ai/law-checker` module repo.
 
 ## Changelog
